@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { SpellChecker } from "@ferrolex/node";
 
-import { formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
+import { flagsOf, formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
 import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
 
 let failed = false;
@@ -27,7 +27,7 @@ function* checkEntries({ aff, dic, words }) {
       yield `"${entry}" must be before "${previous}", or it is there twice`;
     }
     if (existing.has(entry)) yield `"${entry}" is in the original already`;
-    for (const flag of entry.split("/")[1] ?? "") {
+    for (const flag of flagsOf(entry, affixes)) {
       if (!isKnownFlag(flag, affixes)) yield `"${entry}" has the unknown flag ${flag}`;
     }
   }
@@ -47,7 +47,7 @@ function* checkDictionary(language) {
   const affixes = readAffixes(language.aff);
   for (const entry of words) {
     // `tablet/Smoz` is only good for words like "Firmentablet"; `correct.txt` has those.
-    if (entry.split("/")[1]?.includes(affixes.options.get("ONLYINCOMPOUND"))) continue;
+    if (flagsOf(entry, affixes).includes(affixes.options.get("ONLYINCOMPOUND"))) continue;
     const forms = formsOf(entry, affixes);
     const missing = forms.filter((form) => !after.check(form));
     if (missing.length > 0) yield `${entry} does not accept ${missing.join(", ")}`;

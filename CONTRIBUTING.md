@@ -34,18 +34,20 @@ rules never double a consonant, so "hashtagged" is an entry of its own.
 
 Common flags for Spanish:
 
-| Flag    | Forms                                                          | Example                          |
-| ------- | -------------------------------------------------------------- | -------------------------------- |
-| `S`     | the plural: -s or -es, depending on the last letter            | `tuit/S`                         |
-| `G`     | the feminine, singular and plural                              | `viróloga` from `virólogo/GS`    |
-| `RED`   | a regular verb with its participle                             | `teletrabajar/RED`               |
-| `IRD`   | the same with a change in the stem: "actúa", "puebla"          | `superpoblar/IRDÀ`               |
-| `À` `Ä` | with -lo, -la, -los, -las after the infinitive, and the gerund | `hackear/REDÀ` for "hackearlo"   |
-| `Â` `Æ` | the same with -le, -les                                        | `recordar/ÂÆ` for "recordándole" |
-| `Á`     | with -me, -te, -nos, -os after the infinitive                  | `trolear/REDÀÁ` for "trolearme"  |
+| Flag     | Forms                                                         | Example                                        |
+| -------- | ------------------------------------------------------------- | ---------------------------------------------- |
+| `S`      | the plural, also with a change such as z to c or a new accent | `tuit/S`, `exjuez/S` for "exjueces"            |
+| `G`      | the feminine, singular and plural                             | `virólogo/GS` for "viróloga"                   |
+| `RED`    | a regular verb with its participle                            | `teletrabajar/RED`                             |
+| `IRD`    | the same with a change in the stem                            | `superpoblar/IRDÀ` for "superpuebla"           |
+| `À`      | the infinitive with -lo, -la, -los, -las                      | `hackear/REDÀ` for "hackearlo"                 |
+| `Ä`      | the gerund with -lo, -la, -los, -las                          | `geolocalizar/REDÀÄ` for "geolocalizándolo"    |
+| `Â`, `Æ` | the infinitive and the gerund with -le, -les                  | `recordar/ÂÆ` for "recordarle", "recordándole" |
+| `Á`      | the infinitive with -me, -te, -nos, -os                       | `trolear/REDÀÁ` for "trolearme"                |
 
 The plural of many borrowed words does not follow the rule, so "routers" and "bitcoins" are entries of
-their own.
+their own. So are commands such as "olvídame": their flags would also add "publicadlo", which looks like
+a typo of "publicado".
 
 ## Which words belong here
 

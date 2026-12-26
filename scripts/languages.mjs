@@ -85,7 +85,9 @@ export function buildLanguage(language) {
   for (const id of license.split(/ (?:AND|OR) /)) {
     // The text of a `LicenseRef-` is in the readme of the original.
     if (id.startsWith("LicenseRef-")) continue;
-    copyFileSync(join(root, "LICENSES", `${id}.txt`), join(directory, `${id}.txt`));
+    // `MPL-1.1+` stands for this version or a later one.
+    const text = `${id.replace(/\+$/, "")}.txt`;
+    copyFileSync(join(root, "LICENSES", text), join(directory, text));
   }
   return paths;
 }

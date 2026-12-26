@@ -1,4 +1,5 @@
 # Words that the dictionary must accept: forms of our entries.
+actualízalo
 aerotermia
 alcoholímetros
 altísimas
@@ -15,10 +16,11 @@ biocombustibles
 biodegradables
 bioética
 bitcoins
+bizum
 blockchain
 bloguearon
-brexit
 Brexit
+brexit
 bronquiolitis
 burritos
 calabacines
@@ -32,7 +34,9 @@ ChatGPT
 chequeos
 ciberacoso
 ciberataques
+cibercrímenes
 ciberdelincuencia
+ciberespionaje
 ciberseguridad
 cicloturismo
 cisgénero
@@ -49,9 +53,11 @@ complots
 conspiranoicos
 cookies
 copagos
+copresidenta
 covid
 criptoactivos
 cuarentenados
+cuórum
 córner
 debuts
 descarbonicen
@@ -66,6 +72,7 @@ dislexia
 divertidísima
 domótica
 doulas
+ecoansiedad
 edadismo
 electrolineras
 emojis
@@ -73,6 +80,7 @@ empoderamiento
 endometriosis
 euroescépticos
 exalcaldesa
+exconcejala
 exentrenador
 exmarido
 exministra
@@ -102,6 +110,8 @@ hashtags
 heteropatriarcal
 homófobos
 hípster
+hípsteres
+IA
 ibuprofeno
 ictus
 influencers
@@ -111,11 +121,13 @@ intrafamiliar
 invisibilizan
 iPhone
 islamofobia
+JavaScript
 kebabs
 kombucha
 Kosovo
 kéfir
 ludopatía
+lumbalgia
 macrogranjas
 maratoniano
 mascarpone
@@ -135,6 +147,7 @@ neurodivergentes
 obligarle
 offline
 okupación
+olvídame
 oncológicos
 oncóloga
 online
@@ -150,8 +163,10 @@ postureo
 posverdad
 Praga
 prejuiciosa
+prepago
 probióticos
 provocarle
+pruébalo
 pádel
 pódcast
 quinoa
@@ -159,6 +174,7 @@ racializadas
 rankings
 recordarle
 recordándoles
+recuérdame
 rediseñaron
 reels
 referéndums
@@ -173,11 +189,13 @@ revictimización
 reíd
 rojiblancos
 routers
+rúter
 selfies
 selfis
 seropositivas
 sexi
 smartphones
+sobrecostes
 sonreíd
 sororidad
 spam
@@ -190,7 +208,10 @@ supermanzanas
 superordenadores
 surfeando
 surfear
+suscríbete
 sushi
+séniores
+TDAH
 teletrabajando
 teletrabajar
 tests
@@ -200,15 +221,19 @@ tokens
 transfobia
 transfóbicos
 transgénero
+trenecitos
 triatletas
 troleando
 trolear
 trumpista
 turistificación
+táper
+ultraprocesados
 vapeadores
 vapear
 videollamada
 videollamadas
+videorreunión
 viralizó
 virólogas
 virólogo
@@ -219,6 +244,7 @@ wasapear
 wasaps
 webcam
 WhatsApp
+wásaps
 yihadistas
 yoga
 YouTube

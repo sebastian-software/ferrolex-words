@@ -25,6 +25,7 @@ it is and adds the words that it lacks.
 
 ```text
 languages/de_DE/
+  README.md         what we add, with typical examples
   language.json     where the original comes from, and its license
   original/         the original files, never changed
   words.dic         our words
@@ -34,21 +35,46 @@ languages/de_DE/
 `pnpm build` puts the original and our words together and writes `dist/de_DE/de_DE.aff` and
 `dist/de_DE/de_DE.dic` in UTF-8, with the notices of the original next to them.
 
+## What was missing
+
+The gaps are similar in every language:
+
+| Kind                                | Examples                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| Things and events of the last years | German "Lockdown", French "vélotafeur", Italian "overtourism"                 |
+| Internet and computers              | English "chatbot", French "phishing", Spanish "ciberseguridad"                |
+| Everyday words                      | German "Lavalampe", Spanish "calabacín", Italian "portascarpe"                |
+| Regular forms of known words        | German "runterladen", Spanish "carísimo" and "recordándole"                   |
+| Compounds and words with a prefix   | German "Cloudanbieter", French "surtransposer", Italian "riallocare"          |
+| Science and medicine                | English "phosphorylate", German "Makuladegeneration", French "oncopédiatrie"  |
+| Society and politics                | German "gendern", French "LGBTphobie", Italian "leghismo"                     |
+| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                |
+| Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone |
+
+Some words are missing on purpose:
+
+- **Words that look like a typo of a much more frequent one.** German "matchen" would hide the typo in
+  "wir _matchen_ das", and Italian "vlog" one in "blog".
+- **Misspellings**, even common ones, and spellings or words of another country, such as "colour" in
+  `en_US` or "Jänner" in `de_DE`.
+- **Insults and vulgar words.** If the original has some, they stay.
+
+Each language has a page with its typical cases: [German](languages/de_DE/README.md),
+[English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
+[French](languages/fr_FR/README.md), and [Italian](languages/it_IT/README.md).
+
 ## Where our words come from
 
 - The inflected forms come from the [lexemes of Wikidata](https://www.wikidata.org/wiki/Wikidata:Lexicographical_data),
   which are in the public domain (CC0).
 - Word frequencies and recent Wikipedia articles showed which of these words people use. We only
   counted words there and copied nothing.
-- Other words were written for this repository, most of them by an AI model. In French these are
-  nearly all, because the original already has the frequent words of Wikidata.
+- Other words were written for this repository, most of them by an AI model. In French and Italian
+  these are nearly all, because the originals already have the frequent words of Wikidata.
 
 An AI model selected every word, other models read the whole list, and the tests below ran. No
 native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)
 are welcome.
-
-A word is left out if it looks like a typo of a much more frequent one. For example, German
-`matchen` is missing because it would hide the typo in "wir _matchen_ das".
 
 ## Commands
 

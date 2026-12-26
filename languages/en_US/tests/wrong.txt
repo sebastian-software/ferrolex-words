@@ -1,5 +1,6 @@
 # Words that the dictionary must report: misspellings and wrong forms close to our entries.
 abliest
+airfrier
 autocorected
 barrista
 blockhain
@@ -13,6 +14,7 @@ criptocurrency
 cyberatack
 cybersecurty
 decarbonise
+declutering
 deepfaked's
 doomscroling
 dependant
@@ -24,6 +26,12 @@ hackaton
 hashtaged
 hashtaging
 finteches
+kettelbell
+misgenderd
+paddelboard
+perimenapause
+photobom
+pickelball
 walkthroughes
 hastag
 influencor

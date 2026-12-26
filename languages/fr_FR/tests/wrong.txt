@@ -76,9 +76,11 @@ pseudonimiser
 psykonaute
 racisassion
 ransomeware
+rançonlogiciel
 rooftope
 roublogue
 réseauteure
+samoanne
 scooteriste
 shonenne
 skroll
@@ -104,6 +106,7 @@ webdesigneure
 whokiste
 workchop
 workflo
+wébinaire
 écoanxieus
 écoconcevé
 écoconcut

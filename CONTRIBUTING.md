@@ -98,6 +98,23 @@ its own. They do not know accented letters either: "l'équipe" is an entry of it
 Italian does not add -s to borrowed words: the plural of "influencer" is "influencer". The exceptions are
 words that Italian took over with it, such as "tacos" and "desaparecidos".
 
+Common flags for Brazilian Portuguese:
+
+| Flag     | Forms                                                     | Example                         |
+| -------- | --------------------------------------------------------- | ------------------------------- |
+| `p`      | the plural, also -ões for -ão, -ns for -m, and -is for -l | `burrata/p`, `conurbação/p`     |
+| `a`      | the plural -s after a consonant, and -ãos for -ão         | `chatbot/a`, `guarda-mão/a`     |
+| `f`      | the feminine and its plural                               | `cisgênero/fp`, `sojicultor/fp` |
+| `b`      | the feminine -ã for -ão                                   | `octacampeão/pb`                |
+| `H`, `m` | the adverb in -mente, `H` for words in -ico and -ário     | `antiemético/fpH`               |
+| `XYPL`   | a regular verb with its participle and pronouns           | `gamificar/XYPL`                |
+| `ZYPL`   | the same for -ear, -uzir, and -erir                       | `taguear/ZYPL`                  |
+| `KPL`    | the same for -por, -air, and -uir                         | `superexpor/KPL`                |
+
+Words in -s and -x, and borrowed words in -l such as "pitbull", get no flag. Their plural is an entry of
+its own if it is different: "pitbulls". The apostrophe in an entry is ’, because the affix file turns
+every ' into it: `queda-d’água`.
+
 ## Which words belong here
 
 - Words that people use in ordinary texts and that dictionaries of the language accept, or would

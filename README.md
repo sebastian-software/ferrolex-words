@@ -14,12 +14,14 @@ it is and adds the words that it lacks.
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
+| `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
 [es]: https://github.com/sbosio/rla-es/releases/tag/v2.9
 [fr]: https://grammalecte.net/
 [it]: https://github.com/flodolo/dizionario-it/releases/tag/5.2.0
+[pt]: https://addons.mozilla.org/firefox/addon/corretor/
 
 ## What is in a language
 
@@ -39,29 +41,30 @@ languages/de_DE/
 
 The gaps are similar in every language:
 
-| Kind                                | Examples                                                                      |
-| ----------------------------------- | ----------------------------------------------------------------------------- |
-| Things and events of the last years | German "Lockdown", French "vélotafeur", Italian "overtourism"                 |
-| Internet and computers              | English "chatbot", French "phishing", Spanish "ciberseguridad"                |
-| Everyday words                      | German "Lavalampe", Spanish "calabacín", Italian "portascarpe"                |
-| Regular forms of known words        | German "runterladen", Spanish "carísimo" and "recordándole"                   |
-| Compounds and words with a prefix   | German "Cloudanbieter", French "surtransposer", Italian "riallocare"          |
-| Science and medicine                | English "phosphorylate", German "Makuladegeneration", French "oncopédiatrie"  |
-| Society and politics                | German "gendern", French "LGBTphobie", Italian "leghismo"                     |
-| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                |
-| Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone |
+| Kind                                | Examples                                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------- |
+| Things and events of the last years | German "Lockdown", French "vélotafeur", Italian "overtourism"                    |
+| Internet and computers              | English "chatbot", French "phishing", Spanish "ciberseguridad"                   |
+| Everyday words                      | German "Lavalampe", Spanish "calabacín", Portuguese "almoxarife"                 |
+| Regular forms of known words        | German "runterladen", Spanish "carísimo" and "recordándole"                      |
+| Compounds and words with a prefix   | German "Cloudanbieter", French "surtransposer", Portuguese "hora-aula"           |
+| Science and medicine                | English "phosphorylate", German "Makuladegeneration", Portuguese "cromatografia" |
+| Society and politics                | German "gendern", French "LGBTphobie", Portuguese "gordofobia"                   |
+| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                   |
+| Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone    |
 
 Some words are missing on purpose:
 
 - **Words that look like a typo of a much more frequent one.** German "matchen" would hide the typo in
   "wir _matchen_ das", and Italian "vlog" one in "blog".
 - **Misspellings**, even common ones, and spellings or words of another country, such as "colour" in
-  `en_US` or "Jänner" in `de_DE`.
+  `en_US` or "autocarro" in `pt_BR`.
 - **Insults and vulgar words.** If the original has some, they stay.
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
 [English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
-[French](languages/fr_FR/README.md), and [Italian](languages/it_IT/README.md).
+[French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md), and
+[Brazilian Portuguese](languages/pt_BR/README.md).
 
 ## Where our words come from
 
@@ -69,8 +72,8 @@ Each language has a page with its typical cases: [German](languages/de_DE/README
   which are in the public domain (CC0).
 - Word frequencies and recent Wikipedia articles showed which of these words people use. We only
   counted words there and copied nothing.
-- Other words were written for this repository, most of them by an AI model. In French and Italian
-  these are nearly all, because the originals already have the frequent words of Wikidata.
+- Other words were written for this repository, most of them by an AI model. In French, Italian,
+  and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
 
 An AI model selected every word, other models read the whole list, and the tests below ran. No
 native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)

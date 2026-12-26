@@ -19,6 +19,7 @@ const FLAG_OPTIONS = new Set([
 export function readAffixes(aff) {
   const rules = new Map();
   const options = new Map();
+  const flagType = /^FLAG\s+(\S+)/m.exec(aff)?.[1];
   let combines = false;
   for (const line of aff.split("\n")) {
     const [kind, flag, strip, add, condition] = line.trim().split(/\s+/);
@@ -36,12 +37,17 @@ export function readAffixes(aff) {
       combines,
       strip: strip === "0" ? "" : strip,
       add: text === "0" ? "" : text,
-      flags,
+      flags: splitFlags(flags, flagType),
       condition: new RegExp(kind === "SFX" ? `(?:${condition})$` : `^(?:${condition})`, "u"),
     });
     rules.set(flag, list);
   }
-  return { rules, options };
+  return { rules, options, flagType };
+}
+
+/** The flags of an entry like `Computer/NS`. */
+export function flagsOf(entry, { flagType }) {
+  return splitFlags(entry.split("/")[1] ?? "", flagType);
 }
 
 /** Whether the affix file says what a flag means. */
@@ -50,22 +56,27 @@ export function isKnownFlag(flag, { rules, options }) {
 }
 
 /** Whether an entry has rules that `formsOf` leaves out, such as those for compounds. */
-export function hasOtherRules(entry, { rules }) {
-  return flagsOf(entry).some((flag) => (rules.get(flag) ?? []).some(isOther));
+export function hasOtherRules(entry, affixes) {
+  const { rules, options } = affixes;
+  return flagsOf(entry, affixes).some((flag) =>
+    (rules.get(flag) ?? []).some((rule) => isOther(rule, options)),
+  );
 }
 
 /**
  * All forms of an entry like `Computer/NS`, without compounds.
  *
- * Rules that only make parts of compounds are left out, and so are those that apply to
- * another rule. This is for people who review an entry, not for checking words.
+ * Rules that only make parts of compounds are left out. So are rules that apply to the result of
+ * another one, such as those for "l'abeille" in French. This is for people who review an entry,
+ * not for checking words.
  */
-export function formsOf(entry, { rules, options }) {
+export function formsOf(entry, affixes) {
+  const { rules, options } = affixes;
   const [word] = entry.split("/");
-  const flags = flagsOf(entry);
+  const flags = flagsOf(entry, affixes);
   const fitting = flags
     .flatMap((flag) => rules.get(flag) ?? [])
-    .filter((rule) => !isOther(rule) && rule.condition.test(word));
+    .filter((rule) => !isOther(rule, options) && rule.condition.test(word));
   const suffixes = fitting.filter(({ kind, strip }) => kind === "SFX" && word.endsWith(strip));
   const prefixes = fitting.filter(({ kind, strip }) => kind === "PFX" && word.startsWith(strip));
 
@@ -82,13 +93,17 @@ export function formsOf(entry, { rules, options }) {
   return [...forms];
 }
 
-/** The flags of an entry. */
-function flagsOf(entry) {
-  return [...(entry.split("/")[1] ?? "")];
+/** An affix file can say with `FLAG` how it writes flags. Without it, each character is one. */
+function splitFlags(flags, type) {
+  if (type === "long") return flags.match(/../gu) ?? [];
+  if (type === "num") return flags.split(",").filter(Boolean);
+  return [...flags];
 }
 
-function isOther({ flags, add }) {
-  return flags !== "" || add.startsWith("-");
+/** Whether a rule makes no word that stands on its own. */
+function isOther({ flags, add }, options) {
+  const special = [...options.values()];
+  return add.startsWith("-") || flags.some((flag) => special.includes(flag));
 }
 
 function withSuffix(word, { strip, add }) {

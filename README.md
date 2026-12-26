@@ -36,8 +36,8 @@ languages/de_DE/
   counted words there and copied nothing.
 - Other words were written for this repository, most of them by an AI model.
 
-Every word was then selected by an AI model, and the tests below ran. No native speaker has read
-the whole list yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)
+An AI model selected every word, a second one read the whole list, and the tests below ran. No
+native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)
 are welcome.
 
 A word is left out if it looks like a typo of a much more frequent one. For example, German

@@ -20,10 +20,9 @@ export function readLanguage(locale) {
   const directory = join(root, "languages", locale);
   const read = (path) => readFileSync(join(directory, path), "utf8");
   const { original, ...settings } = JSON.parse(read("language.json"));
+  const decoder = new TextDecoder(original.encoding, { fatal: true });
   const decode = (file) =>
-    readFileSync(join(directory, "original", file))
-      .toString(original.encoding)
-      .replaceAll("\r\n", "\n");
+    decoder.decode(readFileSync(join(directory, "original", file))).replaceAll("\r\n", "\n");
   return {
     ...settings,
     locale,

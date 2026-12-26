@@ -5,6 +5,7 @@ abiotic
 ableism/M
 ableist/MS
 absorbable
+acai/M
 açaí/M
 acceptor/MS
 accreditation/MS
@@ -546,7 +547,7 @@ GitLab/M
 glamping/M
 glial
 glioblastoma/MS
-glitchy
+glitchy/RT
 glucocorticoid/MS
 glucosamine/MS
 glutamate/MS
@@ -998,7 +999,7 @@ overtourism/M
 oxycodone/M
 oxytocin/M
 Ozempic/M
-paddleboard/GMS
+paddleboard/DGMS
 paddleboarder/MS
 pageview/MS
 paleontological
@@ -1066,7 +1067,9 @@ photometry/M
 photonic
 photonics/M
 photoreceptor/MS
-Photoshop/M
+photoshop/MS
+photoshopped
+photoshopping
 photosphere/MS
 photovoltaics/M
 Phrygian/MS

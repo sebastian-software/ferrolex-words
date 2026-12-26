@@ -1,6 +1,7 @@
 # Words that the dictionary must report: misspellings and wrong forms close to our entries.
 antibacunas
 antisistéma
+biometáno
 bitcoines
 calabacin
 carisimo
@@ -10,6 +11,7 @@ ciberataqes
 ciberseguridá
 clickar
 clicé
+coctel
 covit
 desescalda
 empoderamineto
@@ -23,6 +25,7 @@ gentrificacion
 gentrificé
 geolocalizacion
 gángster
+hackaton
 hackearón
 hackéo
 hashtaj
@@ -37,7 +40,10 @@ ludopatia
 microplastico
 micropástico
 mojíto
+nanoparticula
+omeprazól
 oncologo
+osteopata
 pandemico
 pansexsual
 podcastes
@@ -56,11 +62,14 @@ selfys
 seropositibo
 spoileres
 streameres
+tablest
 teletabajo
 teletrabajár
+terraplanísta
 tictoker
 tokenes
 transfovia
+transfuga
 triatléta
 vapeár
 videollamda

@@ -1,0 +1,11 @@
+{
+  "name": "Italian",
+  "original": {
+    "aff": "it_IT.aff",
+    "dic": "it_IT.dic",
+    "encoding": "utf8",
+    "origin": "https://github.com/flodolo/dizionario-it/releases/tag/5.2.0"
+  },
+  "license": "GPL-3.0-only",
+  "changed": "2026-12-26"
+}

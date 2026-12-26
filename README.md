@@ -13,11 +13,13 @@ it is and adds the words that it lacks.
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
+| `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
 [es]: https://github.com/sbosio/rla-es/releases/tag/v2.9
 [fr]: https://grammalecte.net/
+[it]: https://github.com/flodolo/dizionario-it/releases/tag/5.2.0
 
 ## What is in a language
 

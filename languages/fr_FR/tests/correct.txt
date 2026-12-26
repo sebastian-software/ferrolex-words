@@ -24,6 +24,7 @@ bioinspirée
 biométhane
 biphobie
 brexit
+bunkérisation
 burn-outs
 burnouts
 canelés
@@ -44,6 +45,7 @@ coworking
 coécrirait
 coécrivent
 crowdfunding
+crushes
 cryptoactifs
 cyberattaquants
 cyberharceleuse
@@ -52,6 +54,7 @@ cyberharcèlent
 cyberincidents
 cyberintimidation
 cyberrésilience
+cyclosportif
 d'urbexeurs
 d'écoféminisme
 datacenters
@@ -138,7 +141,6 @@ milkshakes
 millennials
 misophonie
 modding
-moletonnée
 moodboards
 mooks
 multiaccueils
@@ -147,7 +149,6 @@ multiprofessionnelle
 multiutilisateurs
 mégadonnée
 mégatempêtes
-métaverses
 nanocristaux
 narchomicides
 neurodivergence
@@ -167,6 +168,7 @@ paddleboard
 padel
 pancetta
 panrusses
+papouanes
 parentification
 phishing
 photobiomodulation
@@ -203,6 +205,7 @@ roguelike
 rooftops
 réacosphère
 réseauteuse
+samoane
 satays
 scones
 scoring
@@ -211,12 +214,14 @@ scrolls
 sexting
 shonens
 showrunners
+sierra-léonaise
 sinophobie
 skicross
 slackline
 smartwatch
 sneakers
 solastalgie
+solastalgique
 spoilé
 stablecoins
 stalkeuse
@@ -280,6 +285,5 @@ workshops
 écoféministe
 écoresponsabilité
 écovillages
-égoportraits
 électrohypersensible
 œnotourisme

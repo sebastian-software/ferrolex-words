@@ -93,9 +93,12 @@ export function formsOf(entry, affixes) {
   return [...forms];
 }
 
-/** An affix file can say with `FLAG` how it writes flags. Without it, each character is one. */
+/**
+ * An affix file can say with `FLAG` how it writes flags. Without it, each character is one.
+ * If a flag of two characters has lost one, the rest is kept, so that the check can report it.
+ */
 function splitFlags(flags, type) {
-  if (type === "long") return flags.match(/../gu) ?? [];
+  if (type === "long") return flags.match(/..?/gu) ?? [];
   if (type === "num") return flags.split(",").filter(Boolean);
   return [...flags];
 }

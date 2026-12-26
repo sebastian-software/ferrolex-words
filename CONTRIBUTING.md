@@ -49,6 +49,27 @@ The plural of many borrowed words does not follow the rule, so "routers" and "bi
 their own. So are commands such as "olvídame": their flags would also add "publicadlo", which looks like
 a typo of "publicado".
 
+Common flags for French. A flag has two characters, and most of them also add the forms with l', d', and
+qu':
+
+| Flag           | Forms                                                      | Example                                |
+| -------------- | ---------------------------------------------------------- | -------------------------------------- |
+| `S.`           | the plural with -s                                         | `podcast/S.`                           |
+| `X.`           | the plural with -x                                         | `microréseau/X.`, `nanocristal/X.`     |
+| `F.`           | the feminine and the plurals                               | `écoconstruit/F.`, `réfractif/F.`      |
+| `F+`           | the same with a doubled consonant                          | `néopaysan/F+` for "néopaysanne"       |
+| `W.`           | the feminine and the plurals of words in -al and -eux      | `phygital/W.`, `écoanxieux/W.`         |
+| `Fs`, `Fc`     | -eur with -euse, -teur with -trice                         | `vélotafeur/Fs`, `superpropagateur/Fc` |
+| `a0p+`         | a regular verb in -er with its participle                  | `ubériser/a0p+`                        |
+| `b0p+`, `c0p+` | the same with a change of e or é to è                      | `cyberharceler/b0p+`, `autogérer/c0p+` |
+| `L'D'Q'`       | only l', d', and qu', for names and words without a plural | `iOS/L'D'Q'`                           |
+
+`S.` does nothing for a word in -s, -x, or -z. Such a word is an entry without a flag, or with `L'D'Q'` if it
+begins with a vowel. A word with two flags is two entries: `streamer/S.` and `streamer/a0p+`.
+
+The original is the "classique" edition. It leaves out most spellings of the reform of 1990, such as
+"connaitre", and so do we.
+
 ## Which words belong here
 
 - Words that people use in ordinary texts and that dictionaries of the language accept, or would

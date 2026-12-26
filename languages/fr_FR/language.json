@@ -1,0 +1,11 @@
+{
+  "name": "French",
+  "original": {
+    "aff": "fr-classique.aff",
+    "dic": "fr-classique.dic",
+    "encoding": "utf8",
+    "origin": "https://grammalecte.net/dic/hunspell-french-dictionaries-v7.7.zip"
+  },
+  "license": "MPL-2.0",
+  "changed": "2026-12-26"
+}

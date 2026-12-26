@@ -12,10 +12,12 @@ it is and adds the words that it lacks.
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
+| `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
 [es]: https://github.com/sbosio/rla-es/releases/tag/v2.9
+[fr]: https://grammalecte.net/
 
 ## What is in a language
 
@@ -36,9 +38,10 @@ languages/de_DE/
   which are in the public domain (CC0).
 - Word frequencies and recent Wikipedia articles showed which of these words people use. We only
   counted words there and copied nothing.
-- Other words were written for this repository, most of them by an AI model.
+- Other words were written for this repository, most of them by an AI model. In French these are
+  nearly all, because the original already has the frequent words of Wikidata.
 
-An AI model selected every word, a second one read the whole list, and the tests below ran. No
+An AI model selected every word, other models read the whole list, and the tests below ran. No
 native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)
 are welcome.
 

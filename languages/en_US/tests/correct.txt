@@ -111,3 +111,11 @@ webhooks
 WhatsApp
 whistleblowers
 YouTubers
+webpages
+VPNs
+shadowbanned
+geofenced
+hotfixes
+greenwashing
+strawmen
+quorums

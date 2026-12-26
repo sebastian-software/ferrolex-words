@@ -3,12 +3,13 @@
 This repository has parts with different licenses. The full texts are in [LICENSES](LICENSES) and
 next to the original files.
 
-| Part                                            | License                                                                                                                                                   |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `languages/*/words.dic` and `languages/*/tests` | [CC0-1.0](LICENSES/CC0-1.0.txt)                                                                                                                           |
-| `languages/de_DE/original`                      | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt) or [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), see [its readme](languages/de_DE/original/README_de_DE_frami.txt) |
-| `languages/en_US/original`                      | The permissive terms of SCOWL and Ispell in [its readme](languages/en_US/original/README_en_US.txt)                                                       |
-| Everything else                                 | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                     |
+| Part                                            | License                                                                                                                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `languages/*/words.dic` and `languages/*/tests` | [CC0-1.0](LICENSES/CC0-1.0.txt)                                                                                                                                                                         |
+| `languages/de_DE/original`                      | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt) or [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), see [its readme](languages/de_DE/original/README_de_DE_frami.txt)                                               |
+| `languages/en_US/original`                      | The permissive terms of SCOWL and Ispell in [its readme](languages/en_US/original/README_en_US.txt)                                                                                                     |
+| `languages/es_ES/original`                      | [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt), [LGPL-3.0-or-later](LICENSES/LGPL-3.0-or-later.txt), or [MPL-1.1](LICENSES/MPL-1.1.txt), see [its license note](languages/es_ES/original/LICENSE.md) |
+| Everything else                                 | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                                                                   |
 
 A dictionary that `pnpm build` writes contains the original. The license of the original therefore
 applies to it, not CC0-1.0. The build puts the license texts, the notices of the original, and a note

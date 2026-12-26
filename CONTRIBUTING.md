@@ -32,6 +32,21 @@ Common flags for German:
 Common flags for English: `S` for the plural or -s, `M` for 's, `D` for -ed, `G` for -ing. English
 rules never double a consonant, so "hashtagged" is an entry of its own.
 
+Common flags for Spanish:
+
+| Flag    | Forms                                                          | Example                          |
+| ------- | -------------------------------------------------------------- | -------------------------------- |
+| `S`     | the plural: -s or -es, depending on the last letter            | `tuit/S`                         |
+| `G`     | the feminine, singular and plural                              | `viróloga` from `virólogo/GS`    |
+| `RED`   | a regular verb with its participle                             | `teletrabajar/RED`               |
+| `IRD`   | the same with a change in the stem: "actúa", "puebla"          | `superpoblar/IRDÀ`               |
+| `À` `Ä` | with -lo, -la, -los, -las after the infinitive, and the gerund | `hackear/REDÀ` for "hackearlo"   |
+| `Â` `Æ` | the same with -le, -les                                        | `recordar/ÂÆ` for "recordándole" |
+| `Á`     | with -me, -te, -nos, -os after the infinitive                  | `trolear/REDÀÁ` for "trolearme"  |
+
+The plural of many borrowed words does not follow the rule, so "routers" and "bitcoins" are entries of
+their own.
+
 ## Which words belong here
 
 - Words that people use in ordinary texts and that dictionaries of the language accept, or would

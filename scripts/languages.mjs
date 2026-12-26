@@ -80,7 +80,7 @@ export function buildLanguage(language) {
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
   const originals = join(root, "languages", locale, "original");
   for (const file of readdirSync(originals)) {
-    if (file.endsWith(".txt")) copyFileSync(join(originals, file), join(directory, file));
+    if (/\.(txt|md)$/.test(file)) copyFileSync(join(originals, file), join(directory, file));
   }
   for (const id of license.split(/ (?:AND|OR) /)) {
     // The text of a `LicenseRef-` is in the readme of the original.

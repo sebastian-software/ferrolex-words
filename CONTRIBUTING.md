@@ -119,7 +119,8 @@ of ours that the new version already has.
 ## Add a language
 
 Copy the layout of an existing language. The license of the original must allow changes, and all of
-its notices go to `original`.
+its notices go to `original`. Add a `README.md` that explains what the original lacks, what you left out,
+and why, with examples.
 
 ## Pull requests
 

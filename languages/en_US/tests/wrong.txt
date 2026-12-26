@@ -42,7 +42,6 @@ organise
 paywaled
 podcaster's's
 quinioa
-quora
 ransomeware
 refactorred
 retweetted
@@ -57,7 +56,6 @@ superspreder
 symposias
 telehelth
 tokenisation
-tranquillity
 Typescipt
 unboxxing
 unfolow
@@ -67,3 +65,8 @@ vloging
 webhok
 WhatApp
 wistleblower
+travelling
+gimballed
+telehealths
+strawmans
+woah

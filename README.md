@@ -7,10 +7,10 @@ Many free dictionaries are good, but old. The German one that LibreOffice includ
 it does not know "Lockdown", "Chatbot", or "gendern". This repository keeps such a dictionary as
 it is and adds the words that it lacks.
 
-| Language | Original                                                                          | Its last word update |
-| -------- | --------------------------------------------------------------------------------- | -------------------- |
+| Language | Original                                                                           | Its last word update |
+| -------- | ---------------------------------------------------------------------------------- | -------------------- |
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
-| `en_US`  | [SCOWL][en]                                                                       | 2026                 |
+| `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
@@ -41,7 +41,7 @@ the whole list yet, so [reports of wrong words](https://github.com/sebastian-sof
 are welcome.
 
 A word is left out if it looks like a typo of a much more frequent one. For example, German
-`matchen` is missing because it would hide the typo in "wir *matchen* das".
+`matchen` is missing because it would hide the typo in "wir _matchen_ das".
 
 ## Commands
 

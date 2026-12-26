@@ -5,7 +5,10 @@ const root = join(import.meta.dirname, "..");
 
 /** The locales in the arguments of the program, or all of them. */
 export function wantedLocales() {
-  const all = readdirSync(join(root, "languages")).sort();
+  const all = readdirSync(join(root, "languages"), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
   const wanted = process.argv.slice(2);
   const unknown = wanted.filter((locale) => !all.includes(locale));
   if (unknown.length > 0) throw new Error(`there is no language ${unknown.join(", ")}`);
@@ -36,35 +39,58 @@ export function readLanguage(locale) {
   };
 }
 
-/** Writes the dictionary with our words and returns the paths of the two files. */
+/**
+ * Writes the dictionary with our words and returns the paths of the two files.
+ *
+ * The licenses want their text and a note about the changes to go along with the files.
+ */
 export function buildLanguage(language) {
-  const { locale, original, changed } = language;
+  const { locale, original, changed, license } = language;
   const directory = join(root, "dist", locale);
   mkdirSync(directory, { recursive: true });
 
+  const notice = [
+    `This is a changed version of ${original.aff} and ${original.dic} from`,
+    original.origin,
+    "",
+    `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
+    `the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
+    `License of the changed version: ${license}`,
+    "",
+  ];
+
   const aff = [
-    `# This is a changed version of ${original.aff} and ${original.dic} from`,
-    `# ${original.origin}`,
-    "#",
-    `# Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
-    `# the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
-    "#",
+    ...notice.map((line) => `# ${line}`.trimEnd()),
     language.aff.replace(/^SET .*$/m, "SET UTF-8"),
   ];
   const [count, ...lines] = language.dic.trimEnd().split("\n");
-  const dic = [Number(count) + language.words.length, ...lines, ...language.words, ""];
+  const dic = [
+    Number(count) + language.words.length,
+    // Word lists have no comments, but the tab makes such a line an entry for "#", which never
+    // matters. We only do this if the original does it as well.
+    ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
+    ...lines,
+    ...language.words,
+    "",
+  ];
 
   const paths = { aff: join(directory, `${locale}.aff`), dic: join(directory, `${locale}.dic`) };
   writeFileSync(paths.aff, aff.join("\n"));
   writeFileSync(paths.dic, dic.join("\n"));
+  writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
   const originals = join(root, "languages", locale, "original");
   for (const file of readdirSync(originals)) {
     if (file.endsWith(".txt")) copyFileSync(join(originals, file), join(directory, file));
+  }
+  for (const id of license.split(/ (?:AND|OR) /)) {
+    // The text of a `LicenseRef-` is in the readme of the original.
+    if (id.startsWith("LicenseRef-")) continue;
+    copyFileSync(join(root, "LICENSES", `${id}.txt`), join(directory, `${id}.txt`));
   }
   return paths;
 }
 
 /** The lines that are neither empty nor a comment. */
 function entries(text) {
-  return text.split("\n").filter((line) => line !== "" && !line.startsWith("#"));
+  return text.split(/\r?\n/).filter((line) => line !== "" && !line.startsWith("#"));
 }

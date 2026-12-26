@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { SpellChecker } from "@ferrolex/node";
 
-import { formsOf, readAffixes } from "./affixes.mjs";
+import { formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
 import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
 
 let failed = false;
@@ -28,9 +28,7 @@ function* checkEntries({ aff, dic, words }) {
     }
     if (existing.has(entry)) yield `"${entry}" is in the original already`;
     for (const flag of entry.split("/")[1] ?? "") {
-      if (!affixes.rules.has(flag) && !affixes.special.has(flag)) {
-        yield `"${entry}" has the unknown flag ${flag}`;
-      }
+      if (!isKnownFlag(flag, affixes)) yield `"${entry}" has the unknown flag ${flag}`;
     }
   }
 }
@@ -49,11 +47,13 @@ function* checkDictionary(language) {
   const affixes = readAffixes(language.aff);
   for (const entry of words) {
     // `tablet/Smoz` is only good for words like "Firmentablet"; `correct.txt` has those.
-    if (entry.split("/")[1]?.includes(affixes.onlyInCompound)) continue;
+    if (entry.split("/")[1]?.includes(affixes.options.get("ONLYINCOMPOUND"))) continue;
     const forms = formsOf(entry, affixes);
     const missing = forms.filter((form) => !after.check(form));
     if (missing.length > 0) yield `${entry} does not accept ${missing.join(", ")}`;
-    if (forms.every((form) => before.check(form))) yield `the original has all forms of ${entry}`;
+    if (!hasOtherRules(entry, affixes) && forms.every((form) => before.check(form))) {
+      yield `the original has all forms of ${entry}`;
+    }
   }
 
   for (const word of tests.correct) {

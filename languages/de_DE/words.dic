@@ -59,7 +59,7 @@ ADHS
 adios
 Admin/Sm
 Adrenalinkick/Sm
-ADS/m
+ADS
 Advokatur/Pm
 Adware/m
 Aerobic/m
@@ -128,7 +128,7 @@ angeschwitzt/A
 Anglaise/m
 angrillen/DIXY
 Anhaftung/Pm
-anhauen/DIX
+anhauen/DIXY
 anhieb/Z
 Anime/Sm
 ankucken/DIXY
@@ -472,7 +472,7 @@ Bruschetta/Sm
 Bruschette/m
 brut
 Brutalismus/m
-BSW/m
+BSW
 Bubble-Tea/Sm
 Bubble/Sm
 Bucintoro/Sm
@@ -542,7 +542,7 @@ Catfishing/m
 Catsuit/Sm
 Caucus/Tm
 Cava/Sm
-CBD/m
+CBD
 Celesta/m
 Cerealien/m
 Chablis/m
@@ -621,7 +621,7 @@ Clowninnen/m
 Clownskostüm/EPSTm
 Clubbing/Sm
 Clustering/Sm
-CO2/m
+CO2
 Coating/Sm
 Cocktailbar/Sm
 coden/DIXY
@@ -701,7 +701,7 @@ Crowdsourcing/Sm
 Crowdworking/Sm
 cruisen/DIY
 Cruisergewicht/EPSm
-CSD/Sm
+CSD/S
 Cup/Sm
 Curler/FNSm
 Curling/Sm
@@ -766,7 +766,7 @@ Detachement/Sm
 Detox/m
 deutschamerikanisch/A
 Deutschpop/Sm
-DHL/m
+DHL
 Diabeteszentren/m
 Diabeteszentrum/Sm
 Diagonalangreifer/NSm
@@ -820,8 +820,8 @@ Divertissement/Sm
 Divestment/Sm
 Divination/Pm
 Divis/EPTm
-DIY/m
-DJ/Sm
+DIY
+DJ/S
 Döbel/NSm
 Doc/Sm
 Docker/NSm
@@ -1011,7 +1011,7 @@ Erythromycin/Sm
 Erzählforschung/Pm
 Erzählprosa/m
 Escape-Room/Sm
-ESG/m
+ESG
 Esker/NSm
 Espressi/m
 Eternit/Sm
@@ -1083,7 +1083,7 @@ Feta/Sm
 Fetus/Qmq
 Feuchttuch/STm
 Feuchttücher/Nm
-FFP2/m
+FFP2
 Fiber/Nm
 Fibrinkleber/NSm
 Ficus/m
@@ -1379,7 +1379,7 @@ Girlgroup/Sm
 Girlie/Sm
 GitHub/Sm
 Giveaway/Sm
-GKV/m
+GKV
 Glacis/m
 Glamping/m
 Glissando/Sm
@@ -1406,7 +1406,7 @@ Gossensprache/Nm
 Gottesgebärerin/m
 gottverdammt/A
 Governance/m
-GPU/Sm
+GPU/S
 grabschen/DIXY
 Grammy/Sm
 Grandezza/m
@@ -1928,8 +1928,8 @@ Leserreporter/NSm
 Leukämie/Nm
 Leukopenie/m
 Levitation/Pm
-LGBTQ/m
-LGBTQIA/m
+LGBTQ
+LGBTQIA
 Liedlein/Sm
 Liedzyklen/m
 Liedzyklus/m
@@ -2133,7 +2133,7 @@ Minijobber/NSm
 Minivan/Sm
 Minotaur/Pm
 Minstrel/Sm
-MINT/m
+MINT
 Minze/Nm
 Miscellanea/m
 Miso/Sm
@@ -2164,7 +2164,7 @@ moppen/DIXY
 Moresca/m
 Mosaizist/Pm
 Mousepad/Sm
-MRT/Sm
+MRT/S
 Muckibude/Nm
 Mucks/EPTm
 müffeln/DIXY
@@ -2237,7 +2237,7 @@ Newsblog/Sm
 Newsfeed/Sm
 Newsticker/NSm
 NFC
-NFT/Sm
+NFT/S
 nichtbinär/A
 Nichtigkeitsbeschwerde/Nm
 Nichtstun/Sm
@@ -2294,7 +2294,7 @@ Okapi/Sm
 Oktagon/EPSm
 Okular/EPSm
 oldschool
-OLED/Sm
+OLED/S
 Olm/EPSTm
 Olymp/Sm
 Olympiazweite/NRm
@@ -2508,8 +2508,8 @@ Playgirl/Sm
 Playlist/Sm
 Playliste/Nm
 Playmate/Sm
+PlayStation/S
 Playstation/Sm
-PlayStation/Sm
 Plazebo/Sm
 Plogging/m
 Plörre/Nm
@@ -2642,13 +2642,13 @@ Pushnachricht/Pm
 Putinversteher/NSm
 Putti/m
 Putto/Sm
-PV/m
+PV
 Pyrenoid/EPSTm
 Pyrethra/m
 Pyrethrum/Sm
 Qigong/Sm
+QR
 QR-Code/Sm
-QR/m
 Quad/Sm
 Quadraturmalerei/Pm
 Quadriennale/Nm
@@ -2954,7 +2954,7 @@ Ringlein/Sm
 Rips/EPTm
 Rittberger/NSm
 Rizin/Sm
-RKI/m
+RKI
 Roadie/Sm
 Roadshow/Sm
 Roadster/NSm
@@ -3371,6 +3371,7 @@ Shoa/m
 Shogunat/STm
 Shooter/NSm
 Shooting/Sm
+shoppen/DIXY
 Shopping/Sm
 Shoppingtour/Pm
 Shortcut/Sm
@@ -3674,7 +3675,7 @@ supporten/DIXY
 Surfbrett/RSm
 Surflehrer/NSm
 Surfstick/Sm
-SUV/Sm
+SUV/S
 swipen/DIXY
 switchen/DIXY
 Syllabus/m
@@ -4103,7 +4104,7 @@ Vorlass/Tmp
 Vorständin/m
 Vorständinnen/m
 Vorteilhaftigkeit/Pm
-VR/m
+VR
 Vulgärlatein/Sm
 Vulkanit/EPSm
 Waagenfabrik/Pm
@@ -4172,7 +4173,7 @@ Wessi/Sm
 Westernreiten/Sm
 Westler/FNSm
 westukrainisch/A
-WG/Sm
+WG/S
 Whataboutism/Sm
 Whataboutismus/m
 Whatsapp/m

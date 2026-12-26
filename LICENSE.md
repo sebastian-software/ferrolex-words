@@ -1,0 +1,14 @@
+# License
+
+This repository has parts with different licenses. The full texts are in [LICENSES](LICENSES) and
+next to the original files.
+
+| Part                                              | License                                        |
+| ------------------------------------------------- | ---------------------------------------------- |
+| `languages/*/words.dic` and `languages/*/tests`   | [CC0-1.0](LICENSES/CC0-1.0.txt)                |
+| `languages/de_DE/original`                        | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt) or [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), see [its readme](languages/de_DE/original/README_de_DE_frami.txt) |
+| `languages/en_US/original`                        | Permissive, see [its readme](languages/en_US/original/README_en_US.txt) |
+| Everything else                                   | [Apache-2.0](LICENSES/Apache-2.0.txt)          |
+
+A dictionary that `pnpm build` writes contains the original. The license of the original therefore
+applies to it, not CC0-1.0.

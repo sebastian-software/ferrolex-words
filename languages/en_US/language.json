@@ -1,0 +1,11 @@
+{
+  "name": "English (US)",
+  "original": {
+    "aff": "en_US.aff",
+    "dic": "en_US.dic",
+    "encoding": "utf8",
+    "origin": "https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25"
+  },
+  "license": "LicenseRef-SCOWL AND BSD-3-Clause",
+  "changed": "2026-12-26"
+}

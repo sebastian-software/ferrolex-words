@@ -1,0 +1,98 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    devDependencies:
+      '@ferrolex/node':
+        specifier: 0.5.0
+        version: 0.5.0
+
+packages:
+
+  '@ferrolex/node-darwin-arm64@0.5.0':
+    resolution: {integrity: sha512-//c2qKOUcv/us4lMIs6VJfwqLx2Mcq0T+RpyLUGULxq+R5pBKUu4JSKWprjVQbZmDxsYYiO3zsVRaUdo4iu4tA==}
+    engines: {node: '>=22.13.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@ferrolex/node-linux-arm64-gnu@0.5.0':
+    resolution: {integrity: sha512-YxaTEKSp20kDPG3yBmNuHuLkqtqefxWOStQVCWjs+/+0x3nqQ3e1iqy2P2eoIjDvu3UolgcBWdx86w7pFQrI0Q==}
+    engines: {node: '>=22.13.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ferrolex/node-linux-arm64-musl@0.5.0':
+    resolution: {integrity: sha512-c8gO6hY6HVpTB+ZA5+GUL4Qrv4lI+NJaOXzEOOpm/yMVI4N0jk9MFxT1JmF4BGje2O/j6TNZrGuxC3lpi8QR5Q==}
+    engines: {node: '>=22.13.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@ferrolex/node-linux-x64-gnu@0.5.0':
+    resolution: {integrity: sha512-awrWfam9mwnXyV2Dhy3yXEQu93GY8MoVPOLtHnMNWziTwvGEGZrneJJQP1YUF91IQfK8ZQQmSw6REvhsnoYk6Q==}
+    engines: {node: '>=22.13.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@ferrolex/node-linux-x64-musl@0.5.0':
+    resolution: {integrity: sha512-8MnOZu+FRPQw7/sirOUtpdxp2m9pnhZZdx9Wj/yKLIFWT26vEYajKJNrR6/02YZkLCVfx/KtNccSFYAybpRVbQ==}
+    engines: {node: '>=22.13.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@ferrolex/node-win32-arm64-msvc@0.5.0':
+    resolution: {integrity: sha512-D1N75vMNRibZFHV0FK6i1aLB52WVvJevUmx+4Kcfq7WIa4XSb8fVSZsUSHCZ8eRAE1wHbvwgJSf3FcpYM8wysA==}
+    engines: {node: '>=22.13.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@ferrolex/node-win32-x64-msvc@0.5.0':
+    resolution: {integrity: sha512-vlBrGla5TSHkqAYHdvigb5yXQiyOz22OObpxUbTg3mYWjMdL3O3B1eH9VH+3njHxIrnO4NQ1reX6w7gInWIRzQ==}
+    engines: {node: '>=22.13.0'}
+    cpu: [x64]
+    os: [win32]
+
+  '@ferrolex/node@0.5.0':
+    resolution: {integrity: sha512-3spgHm7Ge93QrTRkxILNarZ3fF/wZ2igjwA4bdfSwk8pYzBBisgubSUvnl2c0BKx7KIOOCijM6MKDzgPcUmyUw==}
+    engines: {node: '>=22.13.0'}
+
+snapshots:
+
+  '@ferrolex/node-darwin-arm64@0.5.0':
+    optional: true
+
+  '@ferrolex/node-linux-arm64-gnu@0.5.0':
+    optional: true
+
+  '@ferrolex/node-linux-arm64-musl@0.5.0':
+    optional: true
+
+  '@ferrolex/node-linux-x64-gnu@0.5.0':
+    optional: true
+
+  '@ferrolex/node-linux-x64-musl@0.5.0':
+    optional: true
+
+  '@ferrolex/node-win32-arm64-msvc@0.5.0':
+    optional: true
+
+  '@ferrolex/node-win32-x64-msvc@0.5.0':
+    optional: true
+
+  '@ferrolex/node@0.5.0':
+    optionalDependencies:
+      '@ferrolex/node-darwin-arm64': 0.5.0
+      '@ferrolex/node-linux-arm64-gnu': 0.5.0
+      '@ferrolex/node-linux-arm64-musl': 0.5.0
+      '@ferrolex/node-linux-x64-gnu': 0.5.0
+      '@ferrolex/node-linux-x64-musl': 0.5.0
+      '@ferrolex/node-win32-arm64-msvc': 0.5.0
+      '@ferrolex/node-win32-x64-msvc': 0.5.0

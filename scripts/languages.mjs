@@ -1,0 +1,70 @@
+import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = join(import.meta.dirname, "..");
+
+/** The locales in the arguments of the program, or all of them. */
+export function wantedLocales() {
+  const all = readdirSync(join(root, "languages")).sort();
+  const wanted = process.argv.slice(2);
+  const unknown = wanted.filter((locale) => !all.includes(locale));
+  if (unknown.length > 0) throw new Error(`there is no language ${unknown.join(", ")}`);
+  return wanted.length > 0 ? wanted : all;
+}
+
+/** Reads the original dictionary of a language, our words, and the tests. */
+export function readLanguage(locale) {
+  const directory = join(root, "languages", locale);
+  const read = (path) => readFileSync(join(directory, path), "utf8");
+  const { original, ...settings } = JSON.parse(read("language.json"));
+  const decode = (file) =>
+    readFileSync(join(directory, "original", file))
+      .toString(original.encoding)
+      .replaceAll("\r\n", "\n");
+  return {
+    ...settings,
+    locale,
+    original,
+    aff: decode(original.aff),
+    dic: decode(original.dic),
+    words: entries(read("words.dic")),
+    tests: {
+      correct: entries(read("tests/correct.txt")),
+      wrong: entries(read("tests/wrong.txt")),
+      typos: entries(read("tests/typos.tsv")).map((line) => line.split("\t")),
+    },
+  };
+}
+
+/** Writes the dictionary with our words and returns the paths of the two files. */
+export function buildLanguage(language) {
+  const { locale, original, changed } = language;
+  const directory = join(root, "dist", locale);
+  mkdirSync(directory, { recursive: true });
+
+  const aff = [
+    `# This is a changed version of ${original.aff} and ${original.dic} from`,
+    `# ${original.origin}`,
+    "#",
+    `# Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
+    `# the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
+    "#",
+    language.aff.replace(/^SET .*$/m, "SET UTF-8"),
+  ];
+  const [count, ...lines] = language.dic.trimEnd().split("\n");
+  const dic = [Number(count) + language.words.length, ...lines, ...language.words, ""];
+
+  const paths = { aff: join(directory, `${locale}.aff`), dic: join(directory, `${locale}.dic`) };
+  writeFileSync(paths.aff, aff.join("\n"));
+  writeFileSync(paths.dic, dic.join("\n"));
+  const originals = join(root, "languages", locale, "original");
+  for (const file of readdirSync(originals)) {
+    if (file.endsWith(".txt")) copyFileSync(join(originals, file), join(directory, file));
+  }
+  return paths;
+}
+
+/** The lines that are neither empty nor a comment. */
+function entries(text) {
+  return text.split("\n").filter((line) => line !== "" && !line.startsWith("#"));
+}

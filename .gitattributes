@@ -1,0 +1,3 @@
+# These files are exact copies. Git must not change their line endings.
+languages/*/original/** -text
+*.dic linguist-documentation

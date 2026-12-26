@@ -1,0 +1,19 @@
+{
+  "name": "ferrolex-words",
+  "private": true,
+  "description": "Spelling dictionaries for ferrolex and Hunspell, brought up to date",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "forms": "node scripts/forms.mjs"
+  },
+  "devDependencies": {
+    "@ferrolex/node": "0.5.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.28.2"
+}

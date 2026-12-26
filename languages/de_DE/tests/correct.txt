@@ -1,0 +1,1 @@
+# Words that the dictionary must accept: forms of our entries and words made of them.

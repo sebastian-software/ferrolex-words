@@ -70,6 +70,34 @@ begins with a vowel. A word with two flags is two entries: `streamer/S.` and `st
 The original is the "classique" edition. It leaves out most spellings of the reform of 1990, such as
 "connaitre", and so do we.
 
+Common flags for Italian:
+
+| Flag     | Forms                                                            | Example                           |
+| -------- | ---------------------------------------------------------------- | --------------------------------- |
+| `O`      | the plural of a noun in -o, also -chi, -ghi, and -i for -io      | `datterino/O`, `minigioco/O`      |
+| `Q`      | the plural in -e, also -che and -ghe                             | `microplastica/Q`                 |
+| `S`      | the plural of a word in -e                                       | `compostabile/S`                  |
+| `R`      | the plural in -i of a word in -a; `QR` for both genders          | `microbioma/R`, `complottista/QR` |
+| `n`      | the plural in -ci or -gi, also -ce or -ge for a word in -ia      | `neosindaco/n`, `videodenuncia/n` |
+| `o`, `p` | all forms of an adjective in -o, or in -co and -go with -ci, -gi | `divisivo/o`, `domotico/p`        |
+| `ALKh`   | a regular verb in -are, `LKh` for the commands with a pronoun    | `taggare/ALKhI` for "taggalo"     |
+| `I`      | the infinitive with a pronoun                                    | `taggare/ALKhI` for "taggarlo"    |
+| `D`      | the gerund with a pronoun                                        | `taggando/D` for "taggandolo"     |
+| `T`      | l', dell', all', quest', and the like before a vowel or h        | `outfit/T`                        |
+| `U`      | un' and ciascun', only for feminine words                        | `app/TU`                          |
+| `X`      | m', t', s', c', v', and n' before a verb                         | `esternalizzare/ALKhTXI`          |
+| `q`, `s` | bell', and buon' for feminine words                              | `outfit/Tq`, `app/TUqs`           |
+| `r`      | brav', for people                                                | `influencer/TUqrs`                |
+
+The infinitive, the participle, and the gerund of a verb are entries of their own: `taggare/ALKhI`,
+`taggato/o`, `taggando/D`. An adjective in -o that begins with a vowel has one entry for each gender,
+because only the singular takes l': `esodato/OT`, `esodata/QTU`. An adjective in -e has one entry:
+`abbonabile/STU`. The prefix flags look at the first letter, not at the sound, so "l'FBI" is an entry of
+its own. They do not know accented letters either: "l'équipe" is an entry of its own too.
+
+Italian does not add -s to borrowed words: the plural of "influencer" is "influencer". The exceptions are
+words that Italian took over with it, such as "tacos" and "desaparecidos".
+
 ## Which words belong here
 
 - Words that people use in ordinary texts and that dictionaries of the language accept, or would

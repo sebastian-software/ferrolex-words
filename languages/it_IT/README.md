@@ -14,6 +14,8 @@ longest list.
 | Kitchen                      | `guacamole`, `poké`, `macronutriente`                                             |
 | Medicine and energy          | `ecocardiogramma`, `semaglutide`, `rigassificatore`                               |
 | Politics and society         | `leghismo`, `mansplaining`, `disgrafico`                                          |
+| Colloquial and vulgar words  | `minchiata`, `cazzeggiare`, `fancazzista`, `ciaone`                               |
+| Political catchwords         | `gretino`, `pidiota`, `nazifemminismo`                                            |
 | Names and abbreviations      | `MP3`, `PagoPA`                                                                   |
 | Forms with an apostrophe     | `l'influencer`, `un'hotline`, `l'équipe`                                          |
 | Parts of English expressions | `call`, `center`, `hour`                                                          |
@@ -23,10 +25,10 @@ their parts.
 
 ## Left out on purpose
 
-| Reason                               | Examples                                                                   |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| Would hide a typo of a frequent word | `vlog` ("blog"), `espressini` ("espressioni"), `attenziona` ("attenzione") |
-| Plurals with -s                      | `burritos`, `crackers`; `tacos` is an exception                            |
+| Reason                               | Examples                                                                                        |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| Would hide a typo of a frequent word | `vlog` ("blog"), `cagone` ("vagone"), `espressini` ("espressioni"), `attenziona` ("attenzione") |
+| Plurals with -s                      | `burritos`, `crackers`; `tacos` is an exception                                                 |
 
 For the same reason a few verbs have only some of their forms: "attenzionare" and "attenzionando" are
 in the list, "attenziona" is not.

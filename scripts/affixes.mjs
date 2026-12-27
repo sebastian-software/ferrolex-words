@@ -19,11 +19,16 @@ const FLAG_OPTIONS = new Set([
 export function readAffixes(aff) {
   const rules = new Map();
   const options = new Map();
+  const patternFlags = new Set();
   const flagType = /^FLAG\s+(\S+)/m.exec(aff)?.[1];
   let combines = false;
   for (const line of aff.split("\n")) {
     const [kind, flag, strip, add, condition] = line.trim().split(/\s+/);
     if (FLAG_OPTIONS.has(kind)) options.set(kind, flag);
+    if (kind === "CHECKCOMPOUNDPATTERN") {
+      // `a /C1` forbids a compound of a word in -a and a word with the flag C1.
+      for (const part of [flag, strip]) patternFlags.add(part?.split("/")[1]);
+    }
     if (kind !== "SFX" && kind !== "PFX") continue;
     // The header of a group has only four parts, the rules have five.
     if (condition === undefined) {
@@ -42,7 +47,7 @@ export function readAffixes(aff) {
     });
     rules.set(flag, list);
   }
-  return { rules, options, flagType };
+  return { rules, options, patternFlags, flagType };
 }
 
 /** The flags of an entry like `Computer/NS`. */
@@ -51,15 +56,19 @@ export function flagsOf(entry, { flagType }) {
 }
 
 /** Whether the affix file says what a flag means. */
-export function isKnownFlag(flag, { rules, options }) {
-  return rules.has(flag) || [...options.values()].includes(flag);
+export function isKnownFlag(flag, { rules, options, patternFlags }) {
+  return rules.has(flag) || [...options.values()].includes(flag) || patternFlags.has(flag);
 }
 
-/** Whether an entry has rules that `formsOf` leaves out, such as those for compounds. */
+/** Whether an entry allows more than `formsOf` tells, such as compounds. */
 export function hasOtherRules(entry, affixes) {
   const { rules, options } = affixes;
-  return flagsOf(entry, affixes).some((flag) =>
-    (rules.get(flag) ?? []).some((rule) => isOther(rule, options)),
+  const forCompounds = ["COMPOUNDFLAG", "COMPOUNDBEGIN", "COMPOUNDMIDDLE", "COMPOUNDEND"].map(
+    (name) => options.get(name),
+  );
+  return flagsOf(entry, affixes).some(
+    (flag) =>
+      forCompounds.includes(flag) || (rules.get(flag) ?? []).some((rule) => isOther(rule, options)),
   );
 }
 
@@ -103,10 +112,19 @@ function splitFlags(flags, type) {
   return [...flags];
 }
 
-/** Whether a rule makes no word that stands on its own. */
+/**
+ * Whether a rule makes no word that stands on its own.
+ *
+ * A flag that only allows a form in compounds, such as `COMPOUNDBEGIN`, says nothing about the
+ * form itself: the plural "zalen" in Dutch is a word and can also begin a compound.
+ */
 function isOther({ flags, add }, options) {
-  const special = [...options.values()];
-  return add.startsWith("-") || flags.some((flag) => special.includes(flag));
+  const inPartsOnly = ["FORBIDDENWORD", "NEEDAFFIX", "ONLYINCOMPOUND"].map((name) =>
+    options.get(name),
+  );
+  return (
+    add.startsWith("-") || add.endsWith("-") || flags.some((flag) => inPartsOnly.includes(flag))
+  );
 }
 
 function withSuffix(word, { strip, add }) {

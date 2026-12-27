@@ -1,4 +1,11 @@
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
@@ -30,6 +37,8 @@ export function readLanguage(locale) {
     aff: decode(original.aff),
     dic: decode(original.dic),
     words: entries(read("words.dic")),
+    // Entries of the original that are wrong, or that forbid a word of ours. Few languages have any.
+    removed: existsSync(join(directory, "removed.dic")) ? entries(read("removed.dic")) : [],
     tests: {
       correct: entries(read("tests/correct.txt")),
       wrong: entries(read("tests/wrong.txt")),
@@ -48,7 +57,8 @@ export function buildLanguage(language) {
   const directory = join(root, "dist", locale);
   mkdirSync(directory, { recursive: true });
 
-  const [count, ...lines] = language.dic.trimEnd().split("\n");
+  const [count, ...all] = language.dic.trimEnd().split("\n");
+  const lines = all.filter((line) => !language.removed.includes(line));
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
   const apostrophes =
@@ -62,6 +72,9 @@ export function buildLanguage(language) {
     `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
     `the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
+    ...(language.removed.length > 0
+      ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
+      : []),
     `License of the changed version: ${license}`,
     "",
   ];
@@ -72,7 +85,7 @@ export function buildLanguage(language) {
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    Number(count) + language.words.length,
+    Number(count) + lines.length - all.length + language.words.length,
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),

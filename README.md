@@ -15,6 +15,7 @@ it is and adds the words that it lacks.
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
 | `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
+| `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
@@ -23,6 +24,7 @@ it is and adds the words that it lacks.
 [fr]: https://grammalecte.net/
 [it]: https://github.com/flodolo/dizionario-it/releases/tag/5.2.0
 [nl]: https://github.com/OpenTaal/opentaal-hunspell/tree/1c22bc3d61b2735afee5f27a3499b7026cfcf661
+[pl]: https://sjp.pl/sl/ort/
 [pt]: https://addons.mozilla.org/firefox/addon/corretor/
 
 ## What is in a language
@@ -51,10 +53,10 @@ The gaps are similar in every language:
 | Everyday words                      | German "Lavalampe", Spanish "calabacín", Portuguese "almoxarife"              |
 | Regular forms of known words        | German "runterladen", Spanish "recordándole", Dutch "gestreamde"              |
 | Compounds and words with a prefix   | German "Cloudanbieter", Dutch "appgebruiker", Portuguese "hora-aula"          |
-| Science and medicine                | English "phosphorylate", Dutch "trombocyt", Portuguese "cromatografia"        |
+| Science and medicine                | English "phosphorylate", Dutch "trombocyt", Polish "trombocytemia"            |
 | Colloquial and vulgar words         | German "Tussi", English "shitstorm", Spanish "tocapelotas"                    |
 | Society and politics                | German "gendern", French "LGBTphobie", Portuguese "gordofobia"                |
-| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                |
+| Names and abbreviations             | German "DSGVO", French "iPhone", Polish "George'a"                            |
 | Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone |
 
 Some words are missing on purpose:
@@ -67,12 +69,13 @@ Some words are missing on purpose:
 Whether a word is polite does not matter. If people use it and spell it that way, it belongs in the
 dictionary, also if it is vulgar, an insult, or a political catchword. Most dictionaries have a flag
 for words that are correct but never suggested. Strongly vulgar words of ours have it, so nobody
-gets one as a correction for a typo. The Spanish and Italian originals do not have this flag.
+gets one as a correction for a typo. The Spanish, Italian, and Polish originals do not have this flag.
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
 [English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
 [French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
-[Dutch](languages/nl_NL/README.md), and [Brazilian Portuguese](languages/pt_BR/README.md).
+[Dutch](languages/nl_NL/README.md), [Polish](languages/pl_PL/README.md), and
+[Brazilian Portuguese](languages/pt_BR/README.md).
 
 ## Where our words come from
 
@@ -81,7 +84,7 @@ Each language has a page with its typical cases: [German](languages/de_DE/README
 - Word frequencies and recent Wikipedia articles showed which of these words people use. We only
   counted words there and copied nothing.
 - Other words were written for this repository, most of them by an AI model. In French, Italian,
-  Dutch, and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
+  Dutch, Polish, and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
 
 An AI model selected every word, other models read the whole list, and the tests below ran. No
 native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)

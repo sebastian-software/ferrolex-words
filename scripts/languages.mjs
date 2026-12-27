@@ -124,7 +124,10 @@ export function buildLanguage(language) {
   for (const file of readdirSync(originals)) {
     if (/\.(txt|md)$/.test(file)) copyFileSync(join(originals, file), join(directory, file));
   }
-  for (const id of license.split(/ (?:AND|OR) /)) {
+  const ids = license.split(/ (?:AND|OR) /);
+  // The LGPL 3.0 only adds permissions to the GPL 3.0, so both texts go along.
+  if (ids.includes("LGPL-3.0-or-later")) ids.push("GPL-3.0-or-later");
+  for (const id of ids) {
     // The text of a `LicenseRef-` is in the readme of the original.
     if (id.startsWith("LicenseRef-")) continue;
     // `MPL-1.1+` stands for this version or a later one.

@@ -1,0 +1,11 @@
+{
+  "name": "English (UK)",
+  "original": {
+    "aff": "en_GB.aff",
+    "dic": "en_GB.dic",
+    "encoding": "utf8",
+    "origin": "https://github.com/marcoagpinto/aoo-mozilla-en-dict/releases/tag/2026.09.01"
+  },
+  "license": "LGPL-3.0-or-later AND LGPL-2.1-only",
+  "changed": "2026-12-27"
+}

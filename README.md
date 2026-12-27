@@ -12,6 +12,7 @@ it is and adds the words that it lacks.
 | `de_AT`  | The Austrian edition of the one for `de_DE`                                        | 2017                 |
 | `de_CH`  | The Swiss edition of the one for `de_DE`                                           | 2017                 |
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
+| `en_GB`  | [English dictionaries by Marco A.G. Pinto][gb], also in LibreOffice                | 2026                 |
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
@@ -22,6 +23,7 @@ it is and adds the words that it lacks.
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
+[gb]: https://github.com/marcoagpinto/aoo-mozilla-en-dict/releases/tag/2026.09.01
 [es]: https://github.com/sbosio/rla-es/releases/tag/v2.9
 [fr]: https://grammalecte.net/
 [it]: https://github.com/flodolo/dizionario-it/releases/tag/5.2.0
@@ -78,7 +80,7 @@ gets one as a correction for a typo. The Spanish, Italian, and Polish originals 
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
 [Austrian German](languages/de_AT/README.md), [Swiss German](languages/de_CH/README.md),
-[English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
+[British English](languages/en_GB/README.md), [American English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
 [French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
 [Dutch](languages/nl_NL/README.md), [Polish](languages/pl_PL/README.md), and
 [Brazilian Portuguese](languages/pt_BR/README.md).

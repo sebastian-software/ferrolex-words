@@ -32,8 +32,11 @@ Common flags for German:
 Be careful with `ij` and `moz` for short words. "Germ" (yeast) as a first part also allows "Germeinschaft", a typo of
 "Gemeinschaft". Add the compounds that people use instead, such as "Germteig".
 
-Common flags for English: `S` for the plural or -s, `M` for 's, `D` for -ed, `G` for -ing. English
+Common flags for American English: `S` for the plural or -s, `M` for 's, `D` for -ed, `G` for -ing. English
 rules never double a consonant, so "hashtagged" is an entry of its own.
+
+The flags for British English have the same letters, but other rules. `D` and `G` double a consonant after a short vowel.
+This is wrong for a verb such as "blether", which takes `d` for -ed and -ing: `blether/Sd`. Look at `pnpm forms en_GB`.
 
 Common flags for Spanish:
 
@@ -186,7 +189,7 @@ every ' into it: `queda-d’água`.
 - Names only if they are known far beyond their field.
 - Vulgar words, insults, and political catchwords follow the same rules as all others. Do not leave
   one out because of what it says. If it is strongly vulgar, add the flag for words that are never
-  suggested: `n` in `de_DE`, `de_AT`, and `de_CH`, `!` in `en_US` and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
+  suggested: `n` in `de_DE`, `de_AT`, and `de_CH`, `!` in `en_GB`, `en_US`, and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
   affix files of `es_ES`, `it_IT`, and `pl_PL` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By

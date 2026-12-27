@@ -14,6 +14,7 @@ it is and adds the words that it lacks.
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
+| `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
@@ -21,6 +22,7 @@ it is and adds the words that it lacks.
 [es]: https://github.com/sbosio/rla-es/releases/tag/v2.9
 [fr]: https://grammalecte.net/
 [it]: https://github.com/flodolo/dizionario-it/releases/tag/5.2.0
+[nl]: https://github.com/OpenTaal/opentaal-hunspell/tree/1c22bc3d61b2735afee5f27a3499b7026cfcf661
 [pt]: https://addons.mozilla.org/firefox/addon/corretor/
 
 ## What is in a language
@@ -31,6 +33,7 @@ languages/de_DE/
   language.json     where the original comes from, and its license
   original/         the original files, never changed
   words.dic         our words
+  removed.dic       only if needed: entries of the original that we leave out
   tests/            words that must be right or wrong, and typos with their correction
 ```
 
@@ -41,18 +44,18 @@ languages/de_DE/
 
 The gaps are similar in every language:
 
-| Kind                                | Examples                                                                         |
-| ----------------------------------- | -------------------------------------------------------------------------------- |
-| Things and events of the last years | German "Lockdown", French "vélotafeur", Italian "overtourism"                    |
-| Internet and computers              | English "chatbot", French "phishing", Spanish "ciberseguridad"                   |
-| Everyday words                      | German "Lavalampe", Spanish "calabacín", Portuguese "almoxarife"                 |
-| Regular forms of known words        | German "runterladen", Spanish "carísimo" and "recordándole"                      |
-| Compounds and words with a prefix   | German "Cloudanbieter", French "surtransposer", Portuguese "hora-aula"           |
-| Science and medicine                | English "phosphorylate", German "Makuladegeneration", Portuguese "cromatografia" |
-| Colloquial and vulgar words         | German "Tussi", English "shitstorm", Spanish "tocapelotas"                       |
-| Society and politics                | German "gendern", French "LGBTphobie", Portuguese "gordofobia"                   |
-| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                   |
-| Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone    |
+| Kind                                | Examples                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------- |
+| Things and events of the last years | German "Lockdown", French "vélotafeur", Italian "overtourism"                 |
+| Internet and computers              | English "chatbot", Dutch "datingapps", Spanish "ciberseguridad"               |
+| Everyday words                      | German "Lavalampe", Spanish "calabacín", Portuguese "almoxarife"              |
+| Regular forms of known words        | German "runterladen", Spanish "recordándole", Dutch "gestreamde"              |
+| Compounds and words with a prefix   | German "Cloudanbieter", Dutch "appgebruiker", Portuguese "hora-aula"          |
+| Science and medicine                | English "phosphorylate", Dutch "trombocyt", Portuguese "cromatografia"        |
+| Colloquial and vulgar words         | German "Tussi", English "shitstorm", Spanish "tocapelotas"                    |
+| Society and politics                | German "gendern", French "LGBTphobie", Portuguese "gordofobia"                |
+| Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                |
+| Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone |
 
 Some words are missing on purpose:
 
@@ -68,8 +71,8 @@ gets one as a correction for a typo. The Spanish and Italian originals do not ha
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
 [English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
-[French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md), and
-[Brazilian Portuguese](languages/pt_BR/README.md).
+[French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
+[Dutch](languages/nl_NL/README.md), and [Brazilian Portuguese](languages/pt_BR/README.md).
 
 ## Where our words come from
 
@@ -78,7 +81,7 @@ Each language has a page with its typical cases: [German](languages/de_DE/README
 - Word frequencies and recent Wikipedia articles showed which of these words people use. We only
   counted words there and copied nothing.
 - Other words were written for this repository, most of them by an AI model. In French, Italian,
-  and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
+  Dutch, and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
 
 An AI model selected every word, other models read the whole list, and the tests below ran. No
 native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)

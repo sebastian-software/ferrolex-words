@@ -1,0 +1,11 @@
+{
+  "name": "Dutch",
+  "original": {
+    "aff": "nl.aff",
+    "dic": "nl.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/OpenTaal/opentaal-hunspell/tree/1c22bc3d61b2735afee5f27a3499b7026cfcf661 (version 2.20.23)"
+  },
+  "license": "BSD-3-Clause OR CC-BY-3.0",
+  "changed": "2026-12-27"
+}

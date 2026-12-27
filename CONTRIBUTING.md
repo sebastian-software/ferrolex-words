@@ -98,6 +98,39 @@ its own. They do not know accented letters either: "l'équipe" is an entry of it
 Italian does not add -s to borrowed words: the plural of "influencer" is "influencer". The exceptions are
 words that Italian took over with it, such as "tacos" and "desaparecidos".
 
+Common flags for Dutch. A flag has two characters:
+
+| Flag           | Forms                                                                                        | Example                              |
+| -------------- | -------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `Za`           | the plural -s                                                                                | `chatbot/Za`                         |
+| `Zc`           | the plural -'s                                                                               | `burrata/Zc`                         |
+| `Zb`           | the plural -en, also -ën for a word in -ie                                                   | `andesiet/Zb`, `cardiomyopathie/Zb`  |
+| `Ze`           | the same with a doubled consonant                                                            | `klimbos/Ze` for "klimbossen"        |
+| `Zf`           | the same with one vowel instead of two                                                       | `alkaan/Zf` for "alkanen"            |
+| `Zh`           | the same with z for s, or v for f                                                            | `passiefhuis/Zh` for "passiefhuizen" |
+| `Zi`           | the plural -n                                                                                | `kinase/Zi`                          |
+| `Ya`, `Yb`     | the diminutive -tje or -je and its plural                                                    | `drone/ZaYa`, `podcast/ZaYb`         |
+| `Aa`           | the -e of an adjective                                                                       | `cytotoxisch/Aa`                     |
+| `Al`, `Ar`     | the same with one vowel instead of two, or with v for f, z for s                             | `chiraal/Al`, `klimaatpositief/Ar`   |
+| `Vi`           | an infinitive with -d and -de                                                                | `streamen/Vi`                        |
+| `V3Vp`, `V3Vq` | the stem of a verb with -t and -de, or with -t and -te                                       | `livestream/V3Vp`, `swipe/V3Vq`      |
+| `Ve`           | a participle with -e                                                                         | `gestreamd/Ve`                       |
+| `PN`           | the genitive of a name                                                                       | `Agadir/PN`                          |
+| `CaCb`         | the first or a middle part of a compound                                                     | `tweet/ZaCaCb` for "tweetgedrag"     |
+| `Cc`           | the last part of a compound                                                                  | `app/ZaCcC1` for "weerapp"           |
+| `Ce`           | like `CaCb`, for a word that ends in a vowel                                                 | `avocado/ZcCe` for "avocadosalade"   |
+| `ClCw`         | an abbreviation that takes a hyphen in compounds                                             | `ALS/ClCw` for "ALS-patiënt"         |
+| `C1` to `C5`   | with `Cc`, for a word that begins with a vowel: no compound if the vowels would run together | `app/ZaCcC1`                         |
+
+Dutch writes compounds as one word, so give a word compound flags if people combine it freely. Then
+look for new typos: with "bot" as a last part, for example, the checker would accept many wrong words.
+
+The infinitive, the stem, and the participle of a verb are entries of their own. Write ĳ (one character)
+for every ij in an entry, because the affix file turns every ij of a text into it: `dwergnĳlpaard/Zb`.
+
+The original has about 7,900 entries with the flag `Fw`. It forbids these words, even if we add them. Only
+`removed.dic` can allow one, see below.
+
 Common flags for Brazilian Portuguese:
 
 | Flag     | Forms                                                     | Example                         |
@@ -125,8 +158,8 @@ every ' into it: `queda-d’água`.
 - Names only if they are known far beyond their field.
 - Vulgar words, insults, and political catchwords follow the same rules as all others. Do not leave
   one out because of what it says. If it is strongly vulgar, add the flag for words that are never
-  suggested: `n` in `de_DE`, `!` in `en_US` and `pt_BR`, and `--` in `fr_FR`. The affix files of
-  `es_ES` and `it_IT` have no such flag.
+  suggested: `n` in `de_DE`, `!` in `en_US` and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
+  affix files of `es_ES` and `it_IT` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By
 contributing, you agree to put your words under CC0-1.0.
@@ -136,6 +169,10 @@ contributing, you agree to put your words under CC0-1.0.
 The files in `original` are exact copies. If a word in there is wrong, tell its authors. To take a
 newer version, replace the files and update `language.json`. `pnpm check` then reports the entries
 of ours that the new version already has.
+
+If a wrong entry stands in the way of one of our words, list it in `removed.dic`, exactly as it is in the
+original. The build leaves it out. Keep this for words that many people write, and explain it in the
+`README.md` of the language.
 
 ## Add a language
 

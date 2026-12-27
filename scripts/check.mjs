@@ -17,9 +17,12 @@ for (const locale of wantedLocales()) {
 process.exitCode = failed ? 1 : 0;
 
 /** The entries must be sorted, new, and only use flags that the affix file has. */
-function* checkEntries({ aff, dic, words }) {
+function* checkEntries({ aff, dic, words, removed }) {
   const affixes = readAffixes(aff);
   const existing = new Set(dic.split("\n"));
+  for (const entry of removed) {
+    if (!existing.has(entry)) yield `"${entry}" is in removed.dic, but not in the original`;
+  }
   const compare = new Intl.Collator("en", { sensitivity: "variant" }).compare;
   for (const [index, entry] of words.entries()) {
     const previous = words[index - 1];

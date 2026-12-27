@@ -131,6 +131,31 @@ for every ij in an entry, because the affix file turns every ij of a text into i
 The original has about 7,900 entries with the flag `Fw`. It forbids these words, even if we add them. Only
 `removed.dic` can allow one, see below.
 
+Common flags for Polish. Each letter is a flag of its own, and a word needs all letters of its row:
+
+| Flags               | Forms                                                            | Example                                     |
+| ------------------- | ---------------------------------------------------------------- | ------------------------------------------- |
+| `NQTs`              | a masculine thing with the genitive in -u                        | `backlog/NQTs`                              |
+| `NOTs`              | the same with -a; `NOQTs` if people use both                     | `chromebook/NOTs`, `foodtruck/NOQTs`        |
+| `D` in front        | for words in -l, -cz, -sz, -rz, and -ż                           | `esomeprazol/DNQTs`                         |
+| `RSZz`              | the genitive in -u with a change in the stem                     | `superpodatek/RSZz` for "superpodatku"      |
+| `NOTqs`, `NOToqs`   | a man, with the plural in -i or -y, or also in -owie             | `webdeweloper/NOTqs`, `limfolog/NOToqs`     |
+| `NOTos`             | a last name                                                      | `Starmer/NOTos`                             |
+| `X`                 | a name in -i                                                     | `Draghi/X` for "Draghiego"                  |
+| `MNTq`              | a man in -a                                                      | `posthumanista/MNTq`                        |
+| `PSZtz`, `COZtz`    | a man in -owiec, or in -anin                                     | `gravelowiec/PSZtz`, `Ochocianin/COZtz`     |
+| `MNn`, `MNm`        | a feminine word in -a, or in -ka with -ek in the genitive plural | `ubikwityna/MNn`, `prompterka/MNm`          |
+| `AMNn`, `ANnp`      | a feminine word in -cja, -sja, -zja, -la, or -ca, or in -ia      | `refaktoryzacja/AMNn`, `infodemia/ANnp`     |
+| `AMNm`, `AMN`, `MN` | a feminine word in -rnia, in -wnia or -ea, or in -ość            | `sushiarnia/AMNm`, `mutowalność/MN`         |
+| `UV`, `V`           | a neuter word in -o, -anie, or -enie, or in -um                  | `autoskalowanie/UV`, `kwarkonium/V`         |
+| `XYbx`, `XYbxyc`    | an adjective, `b` with nie-; the second one for -ski with -sku   | `chatbotowy/XYbx`, `paralimpijski/XYbxyc`   |
+| `BEGHJej`, `BGHJej` | an imperfective verb in -ować, with or without a passive         | `hodlować/BEGHJej`, `livestreamować/BGHJej` |
+| `BEHJej`            | a perfective verb in -ować                                       | `zadeployować/BEHJej`                       |
+
+The forms of a verb with nie- and those in -wszy are entries of their own: `niehodlowany/XYx`,
+`niehodlowanie/UV`, `zadeployowawszy`. The affix file has no rule for an apostrophe, so every such form is an
+entry: `George'a`, `George'owi`, `George'em`.
+
 Common flags for Brazilian Portuguese:
 
 | Flag     | Forms                                                     | Example                         |
@@ -159,7 +184,7 @@ every ' into it: `queda-d’água`.
 - Vulgar words, insults, and political catchwords follow the same rules as all others. Do not leave
   one out because of what it says. If it is strongly vulgar, add the flag for words that are never
   suggested: `n` in `de_DE`, `!` in `en_US` and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
-  affix files of `es_ES` and `it_IT` have no such flag.
+  affix files of `es_ES`, `it_IT`, and `pl_PL` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By
 contributing, you agree to put your words under CC0-1.0.

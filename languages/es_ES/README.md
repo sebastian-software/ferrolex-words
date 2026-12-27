@@ -5,22 +5,24 @@ forms of words that it knows, and a few everyday words. So a part of this list i
 
 ## What was missing
 
-| Kind                         | Examples                                                   |
-| ---------------------------- | ---------------------------------------------------------- |
-| Pronouns after a verb        | `recordarle`, `recordándole`, `ubicarlo`                   |
-| Commands with a pronoun      | `olvídame`, `suscríbete`                                   |
-| Superlatives and diminutives | `carísimo`, `dificilísima`, `ojito`                        |
-| Plurals and feminine forms   | `desembolsos`, `módems`, `routers`, `exministra`           |
-| Everyday words               | `calabacín`, `champiñón`, `kalimotxo`                      |
-| Modern words                 | `ciberseguridad`, `teletrabajar`, `influencer`, `unboxing` |
-| Medicine                     | `cardiología`, `metapneumovirus`, `lipoproteína`           |
-| Names and abbreviations      | `Praga`, `VPN`                                             |
+| Kind                         | Examples                                                         |
+| ---------------------------- | ---------------------------------------------------------------- |
+| Pronouns after a verb        | `recordarle`, `recordándole`, `ubicarlo`                         |
+| Commands with a pronoun      | `olvídame`, `suscríbete`                                         |
+| Superlatives and diminutives | `carísimo`, `dificilísima`, `ojito`                              |
+| Plurals and feminine forms   | `desembolsos`, `módems`, `routers`, `exministra`                 |
+| Everyday words               | `calabacín`, `champiñón`, `kalimotxo`                            |
+| Modern words                 | `ciberseguridad`, `teletrabajar`, `influencer`, `unboxing`       |
+| Colloquial and vulgar words  | `tocapelotas`, `gilipuertas`, `perroflauta`, `currante`, `guais` |
+| Political catchwords         | `progre`, `fachosfera`, `podemita`, `covidiota`                  |
+| Medicine                     | `cardiología`, `metapneumovirus`, `lipoproteína`                 |
+| Names and abbreviations      | `Praga`, `VPN`                                                   |
 
 ## Left out on purpose
 
-| Reason                               | Examples                             |
-| ------------------------------------ | ------------------------------------ |
-| Would hide a typo of a frequent word | `hubes` ("nubes"), `gripo` ("grupo") |
+| Reason                               | Examples                                                    |
+| ------------------------------------ | ----------------------------------------------------------- |
+| Would hide a typo of a frequent word | `hubes` ("nubes"), `gripo` ("grupo"), `porrero` ("portero") |
 
 Words that are only common in Latin America stay out too, because this is the dictionary for Spain.
 

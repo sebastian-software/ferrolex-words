@@ -49,6 +49,7 @@ The gaps are similar in every language:
 | Regular forms of known words        | German "runterladen", Spanish "carísimo" and "recordándole"                      |
 | Compounds and words with a prefix   | German "Cloudanbieter", French "surtransposer", Portuguese "hora-aula"           |
 | Science and medicine                | English "phosphorylate", German "Makuladegeneration", Portuguese "cromatografia" |
+| Colloquial and vulgar words         | German "Tussi", English "shitstorm", Spanish "tocapelotas"                       |
 | Society and politics                | German "gendern", French "LGBTphobie", Portuguese "gordofobia"                   |
 | Names and abbreviations             | German "DSGVO", French "iPhone", Italian "MP3"                                   |
 | Parts of borrowed expressions       | Italian "call" and "center", because a spell checker looks at each word alone    |
@@ -59,7 +60,11 @@ Some words are missing on purpose:
   "wir _matchen_ das", and Italian "vlog" one in "blog".
 - **Misspellings**, even common ones, and spellings or words of another country, such as "colour" in
   `en_US` or "autocarro" in `pt_BR`.
-- **Insults and vulgar words.** If the original has some, they stay.
+
+Whether a word is polite does not matter. If people use it and spell it that way, it belongs in the
+dictionary, also if it is vulgar, an insult, or a political catchword. Most dictionaries have a flag
+for words that are correct but never suggested. Strongly vulgar words of ours have it, so nobody
+gets one as a correction for a typo. The Spanish and Italian originals do not have this flag.
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
 [English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),

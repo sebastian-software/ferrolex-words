@@ -123,6 +123,10 @@ every ' into it: `queda-d’água`.
   belong in `en_US`.
 - No word that looks like a typo of a much more frequent one.
 - Names only if they are known far beyond their field.
+- Vulgar words, insults, and political catchwords follow the same rules as all others. Do not leave
+  one out because of what it says. If it is strongly vulgar, add the flag for words that are never
+  suggested: `n` in `de_DE`, `!` in `en_US` and `pt_BR`, and `--` in `fr_FR`. The affix files of
+  `es_ES` and `it_IT` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By
 contributing, you agree to put your words under CC0-1.0.

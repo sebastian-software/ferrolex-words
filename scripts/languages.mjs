@@ -48,12 +48,20 @@ export function buildLanguage(language) {
   const directory = join(root, "dist", locale);
   mkdirSync(directory, { recursive: true });
 
+  const [count, ...lines] = language.dic.trimEnd().split("\n");
+  // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
+  // plain one, which is the one in its words.
+  const apostrophes =
+    !/^ICONV /m.test(language.aff) &&
+    [...lines, ...language.words].some((line) => line.includes("'"));
+
   const notice = [
     `This is a changed version of ${original.aff} and ${original.dic} from`,
     original.origin,
     "",
     `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
     `the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
+    ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     `License of the changed version: ${license}`,
     "",
   ];
@@ -61,8 +69,8 @@ export function buildLanguage(language) {
   const aff = [
     ...notice.map((line) => `# ${line}`.trimEnd()),
     language.aff.replace(/^SET .*$/m, "SET UTF-8"),
+    ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
-  const [count, ...lines] = language.dic.trimEnd().split("\n");
   const dic = [
     Number(count) + language.words.length,
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never

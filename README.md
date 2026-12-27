@@ -9,6 +9,8 @@ it is and adds the words that it lacks.
 
 | Language | Original                                                                           | Its last word update |
 | -------- | ---------------------------------------------------------------------------------- | -------------------- |
+| `de_AT`  | The Austrian edition of the one for `de_DE`                                        | 2017                 |
+| `de_CH`  | The Swiss edition of the one for `de_DE`                                           | 2017                 |
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
@@ -38,6 +40,9 @@ languages/de_DE/
   removed.dic       only if needed: entries of the original that we leave out
   tests/            words that must be right or wrong, and typos with their correction
 ```
+
+Austria and Switzerland take over our German words, so their `words.dic` only has what is special there. For
+Switzerland, the build writes "ss" for every "ß".
 
 `pnpm build` puts the original and our words together and writes `dist/de_DE/de_DE.aff` and
 `dist/de_DE/de_DE.dic` in UTF-8, with the notices of the original next to them.
@@ -72,6 +77,7 @@ for words that are correct but never suggested. Strongly vulgar words of ours ha
 gets one as a correction for a typo. The Spanish, Italian, and Polish originals do not have this flag.
 
 Each language has a page with its typical cases: [German](languages/de_DE/README.md),
+[Austrian German](languages/de_AT/README.md), [Swiss German](languages/de_CH/README.md),
 [English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
 [French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
 [Dutch](languages/nl_NL/README.md), [Polish](languages/pl_PL/README.md), and

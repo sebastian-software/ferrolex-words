@@ -1,0 +1,7 @@
+# Entries of the original that we leave out, one per line.
+# They have the flag for words that are never suggested, but they are normal words in Austria.
+# "Paradeiser" and "Schmäh" have a second entry without the flag; words.dic has the others.
+Koloniakübel/nNSm
+Ländle/nSm
+Paradeiser/nNS
+Schmäh/n

@@ -1,0 +1,14 @@
+{
+  "name": "German (Austria)",
+  "original": {
+    "aff": "de_AT_frami.aff",
+    "dic": "de_AT_frami.dic",
+    "encoding": "latin1",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de"
+  },
+  "include": {
+    "from": "de_DE"
+  },
+  "license": "GPL-2.0-only OR GPL-3.0-only",
+  "changed": "2026-12-27"
+}

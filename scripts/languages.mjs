@@ -26,23 +26,45 @@ export function wantedLocales() {
 export function readLanguage(locale) {
   const directory = join(root, "languages", locale);
   const read = (path) => readFileSync(join(directory, path), "utf8");
-  const { original, ...settings } = JSON.parse(read("language.json"));
+  const { original, include, ...settings } = JSON.parse(read("language.json"));
   const decoder = new TextDecoder(original.encoding, { fatal: true });
   const decode = (file) =>
     decoder.decode(readFileSync(join(directory, "original", file))).replaceAll("\r\n", "\n");
+  const dic = decode(original.dic);
   return {
     ...settings,
     locale,
     original,
     aff: decode(original.aff),
-    dic: decode(original.dic),
+    dic,
     words: entries(read("words.dic")),
+    included: include && includeLanguage(include, dic),
     // Entries of the original that are wrong, or that forbid a word of ours. Few languages have any.
     removed: existsSync(join(directory, "removed.dic")) ? entries(read("removed.dic")) : [],
     tests: {
       correct: entries(read("tests/correct.txt")),
       wrong: entries(read("tests/wrong.txt")),
       typos: entries(read("tests/typos.tsv")).map((line) => line.split("\t")),
+    },
+  };
+}
+
+/**
+ * The words and tests that a country takes over from another one with the same language, such as
+ * Austria from Germany. `replace` changes the spelling: Switzerland has "ss" for every "ß".
+ */
+function includeLanguage({ from, replace = {} }, dic) {
+  const { words, tests } = readLanguage(from);
+  const spell = (text) =>
+    Object.entries(replace).reduce((result, [old, now]) => result.replaceAll(old, now), text);
+  const known = new Set(dic.split("\n"));
+  return {
+    from,
+    words: [...new Set(words.map(spell))].filter((entry) => !known.has(entry)),
+    tests: {
+      correct: tests.correct.map(spell),
+      wrong: tests.wrong.map(spell),
+      typos: tests.typos.map((line) => line.map(spell)),
     },
   };
 }
@@ -59,18 +81,18 @@ export function buildLanguage(language) {
 
   const [count, ...all] = language.dic.trimEnd().split("\n");
   const lines = all.filter((line) => !language.removed.includes(line));
+  const words = [...(language.included?.words ?? []), ...language.words];
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
   const apostrophes =
-    !/^ICONV /m.test(language.aff) &&
-    [...lines, ...language.words].some((line) => line.includes("'"));
+    !/^ICONV /m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
 
   const notice = [
     `This is a changed version of ${original.aff} and ${original.dic} from`,
     original.origin,
     "",
     `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
-    `the encoding is UTF-8, and the word list has ${language.words.length} more entries.`,
+    `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     ...(language.removed.length > 0
       ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
@@ -85,12 +107,12 @@ export function buildLanguage(language) {
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    Number(count) + lines.length - all.length + language.words.length,
+    Number(count) + lines.length - all.length + words.length,
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
     ...lines,
-    ...language.words,
+    ...words,
     "",
   ];
 

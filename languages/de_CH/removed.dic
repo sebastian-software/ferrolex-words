@@ -1,0 +1,5 @@
+# Entries of the original that we leave out, one per line.
+# They have the flag for words that are never suggested, but they are normal words in Switzerland.
+# words.dic has them without it.
+Neat/nm
+Suva/nm

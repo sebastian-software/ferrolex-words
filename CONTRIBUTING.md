@@ -29,6 +29,9 @@ Common flags for German:
 | `ij`   | the first part of a compound               | `Cloud/ijm` for "Cloudanbieter"  |
 | `moz`  | the last part of a compound, in lower case | `tablet/Smoz` for "Firmentablet" |
 
+Be careful with `ij` and `moz` for short words. "Germ" (yeast) as a first part also allows "Germeinschaft", a typo of
+"Gemeinschaft". Add the compounds that people use instead, such as "Germteig".
+
 Common flags for English: `S` for the plural or -s, `M` for 's, `D` for -ed, `G` for -ing. English
 rules never double a consonant, so "hashtagged" is an entry of its own.
 
@@ -183,7 +186,7 @@ every ' into it: `queda-d’água`.
 - Names only if they are known far beyond their field.
 - Vulgar words, insults, and political catchwords follow the same rules as all others. Do not leave
   one out because of what it says. If it is strongly vulgar, add the flag for words that are never
-  suggested: `n` in `de_DE`, `!` in `en_US` and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
+  suggested: `n` in `de_DE`, `de_AT`, and `de_CH`, `!` in `en_US` and `pt_BR`, `--` in `fr_FR`, and `NS` in `nl_NL`. The
   affix files of `es_ES`, `it_IT`, and `pl_PL` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By
@@ -204,6 +207,17 @@ original. The build leaves it out. Keep this for words that many people write, a
 Copy the layout of an existing language. The license of the original must allow changes, and all of
 its notices go to `original`. Add a `README.md` that explains what the original lacks, what you left out,
 and why, with examples.
+
+If a country has the same language as another one here, `include` in its `language.json` takes over the words
+and tests of that one. Its own `words.dic` then only has the words of the country. `replace` changes the spelling of the
+words that come from there:
+
+```json
+"include": { "from": "de_DE", "replace": { "ß": "ss" } }
+```
+
+A word that all countries use belongs in the language that the others include: add "Podcast" to `de_DE`, not to
+`de_AT`. This only works if the affix files have the same flags.
 
 ## Pull requests
 

@@ -1,6 +1,4 @@
 // Builds the dictionaries and runs the tests of each language.
-import { join } from "node:path";
-
 import { SpellChecker } from "@ferrolex/node";
 
 import { flagsOf, formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
@@ -17,12 +15,13 @@ for (const locale of wantedLocales()) {
 process.exitCode = failed ? 1 : 0;
 
 /** The entries must be sorted, new, and only use flags that the affix file has. */
-function* checkEntries({ aff, dic, words, removed }) {
+function* checkEntries({ aff, dic, words, removed, included }) {
   const affixes = readAffixes(aff);
   const existing = new Set(dic.split("\n"));
   for (const entry of removed) {
     if (!existing.has(entry)) yield `"${entry}" is in removed.dic, but not in the original`;
   }
+  const taken = new Set(included?.words);
   const compare = new Intl.Collator("en", { sensitivity: "variant" }).compare;
   for (const [index, entry] of words.entries()) {
     const previous = words[index - 1];
@@ -30,6 +29,7 @@ function* checkEntries({ aff, dic, words, removed }) {
       yield `"${entry}" must be before "${previous}", or it is there twice`;
     }
     if (existing.has(entry)) yield `"${entry}" is in the original already`;
+    if (taken.has(entry)) yield `"${entry}" comes from ${included.from} already`;
     for (const flag of flagsOf(entry, affixes)) {
       if (!isKnownFlag(flag, affixes)) yield `"${entry}" has the unknown flag ${flag}`;
     }
@@ -38,24 +38,25 @@ function* checkEntries({ aff, dic, words, removed }) {
 
 /** Checks the built dictionary with ferrolex. */
 function* checkDictionary(language) {
-  const { locale, original, words, tests } = language;
-  const directory = join(import.meta.dirname, "..", "languages", locale, "original");
-  const before = SpellChecker.fromHunspell(
-    join(directory, original.aff),
-    join(directory, original.dic),
-  );
-  const paths = buildLanguage(language);
-  const after = SpellChecker.fromHunspell(paths.aff, paths.dic);
+  const { locale, words, included } = language;
+  const tests = allTests(language);
+  const load = ({ aff, dic }) => SpellChecker.fromHunspell(aff, dic);
+  const before = load(buildLanguage({ ...language, words: [] }));
+  const after = load(buildLanguage(language));
 
   const affixes = readAffixes(language.aff);
-  for (const entry of words) {
+  for (const entry of [...(included?.words ?? []), ...words]) {
     // `tablet/Smoz` is only good for words like "Firmentablet"; `correct.txt` has those.
     if (flagsOf(entry, affixes).includes(affixes.options.get("ONLYINCOMPOUND"))) continue;
     const forms = formsOf(entry, affixes);
     const missing = forms.filter((form) => !after.check(form));
     if (missing.length > 0) yield `${entry} does not accept ${missing.join(", ")}`;
-    if (!hasOtherRules(entry, affixes) && forms.every((form) => before.check(form))) {
-      yield `the original has all forms of ${entry}`;
+    if (
+      words.includes(entry) &&
+      !hasOtherRules(entry, affixes) &&
+      forms.every((form) => before.check(form))
+    ) {
+      yield `all forms of ${entry} are there without it`;
     }
   }
 
@@ -83,4 +84,11 @@ function* checkDictionary(language) {
       `${found.first} corrected with the first suggestion, ${found.any} with any`,
   );
   if (without.length > 0) console.log(`${locale}: no suggestion for ${without.join(", ")}`);
+}
+
+/** The tests of a language, and those of the language whose words it takes over. */
+function allTests({ tests, included }) {
+  if (!included) return tests;
+  const join = (kind) => [...included.tests[kind], ...tests[kind]];
+  return { correct: join("correct"), wrong: join("wrong"), typos: join("typos") };
 }

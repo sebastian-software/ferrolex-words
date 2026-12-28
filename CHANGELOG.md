@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.0 (2026-12-28)
+
+
+### Features
+
+* add Austrian and Swiss German ([65e26c2](https://github.com/sebastian-software/ferrolex-words/commit/65e26c2c84c9fa2a997ea03983da29ca3f601e5a))
+* add colloquial, vulgar, and political words that people use ([bffdddf](https://github.com/sebastian-software/ferrolex-words/commit/bffdddfccebfbcc0ed40b3f686cc3848dbbd1a09))
+* collect the original dictionaries and the tools to extend them ([c877f47](https://github.com/sebastian-software/ferrolex-words/commit/c877f4715fec1097165a76b1bb0b5ed2f4a655f5))
+* **de_DE:** add 4,240 entries for words that the dictionary lacks ([f963dde](https://github.com/sebastian-software/ferrolex-words/commit/f963ddeeac318382c8c4e7a3608bae4c854dc614))
+* **de_DE:** add seven missing forms ([c9b5c64](https://github.com/sebastian-software/ferrolex-words/commit/c9b5c64df4b266e82950f05f920f451b828c7d26))
+* **en_GB:** add British English ([2813838](https://github.com/sebastian-software/ferrolex-words/commit/28138382f98a51d3dd4ef4ba5646f3be4e2248f2))
+* **en_US:** add 1,293 entries for words that the dictionary lacks ([dc5679f](https://github.com/sebastian-software/ferrolex-words/commit/dc5679f8976d561870c3f221409342d292389b1e))
+* **es_ES:** add 2,596 entries for words that the dictionary lacks ([b182973](https://github.com/sebastian-software/ferrolex-words/commit/b182973cbc02bf5a6cb7f53adba36cf4ee664491))
+* **fr_FR:** add 1,419 entries for words that the dictionary lacks ([1f6d675](https://github.com/sebastian-software/ferrolex-words/commit/1f6d675c49cde050d056c5c59a0cda25ca8a6845))
+* **it_IT:** add 4,445 entries for words that the dictionary lacks ([41b35f4](https://github.com/sebastian-software/ferrolex-words/commit/41b35f486c67eb589fd70f888f3f82bfe069d9b1))
+* **nl_NL:** add 4,898 entries for words that the dictionary lacks ([5a7cc28](https://github.com/sebastian-software/ferrolex-words/commit/5a7cc2889e4f01f0eb5e05ea8220403ca41b637c))
+* package reproducible dictionary releases and add six locales ([#21](https://github.com/sebastian-software/ferrolex-words/issues/21)) ([be4a391](https://github.com/sebastian-software/ferrolex-words/commit/be4a3911224494acce94fabcf7af4ec419a66c88))
+* **pl_PL:** add 8,072 entries for words that the dictionary lacks ([a07bfb4](https://github.com/sebastian-software/ferrolex-words/commit/a07bfb40c6f15c970a1a054599b0d3a1193847af))
+* **pt_BR:** add 4,173 entries for words that the dictionary lacks ([f5c18d1](https://github.com/sebastian-software/ferrolex-words/commit/f5c18d11954a757baca585543952e9d28cb61a06))
+* read affix files whose flags have two characters ([64f08ca](https://github.com/sebastian-software/ferrolex-words/commit/64f08ca4f6e965fab561bd6be0b3cf7ea3e4dafa))
+
+
+### Bug Fixes
+
+* correct plurals and abbreviations that the re-check found ([9b7889b](https://github.com/sebastian-software/ferrolex-words/commit/9b7889be43c2df4e568b37a2782f55a676d610f4))
+* **en_US:** work in the review of the words ([56a28ea](https://github.com/sebastian-software/ferrolex-words/commit/56a28ea918f64597940f75195d8af306066f8a39))
+* **es_ES:** work in the review of the words ([94ba2fe](https://github.com/sebastian-software/ferrolex-words/commit/94ba2fe8fc8b9f70c83dc2d5025a327f024e2701))
+* **fr_FR:** work in the first review of the words ([3ee1d30](https://github.com/sebastian-software/ferrolex-words/commit/3ee1d308e6d5fc636c116cc257e4382a9f6f2886))
+* **fr_FR:** work in the second review of the words ([3cf0e77](https://github.com/sebastian-software/ferrolex-words/commit/3cf0e775555bc73926f01eef7d988c0064995f77))
+* ship the licenses and a note about our changes with the dictionaries ([76caa87](https://github.com/sebastian-software/ferrolex-words/commit/76caa87ee453cf75375087d801dc8627b8febd58))
+* work in a second review of the German, English, and Spanish words ([bf05b49](https://github.com/sebastian-software/ferrolex-words/commit/bf05b49fd2c6c4b3d6cb94eec67668a060380a90))

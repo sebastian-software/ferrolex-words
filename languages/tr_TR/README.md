@@ -8,8 +8,11 @@ and "hâlâ" means still. We do not strip accents or add unaccented variants by 
 The original has thousands of numbered suffixes. We select individual case and plural suffixes
 and leave out unverified combinations of suffixes.
 
+The [Turkish spelling guide](https://yazim.tdk.gov.tr/content/06-birlesik-kelimelerin-yazilisi.html)
+writes "alt yazı" as two words. The original accepts both parts.
+
 ## What was missing
 
 | Kind | Examples |
 | --- | --- |
-| Everyday words | `hâlâ`, `millî`, `resmî`, `zekâ`, `pandemiyi`, `koronavirüsten`, `özçekimler`, `altyazılar`, `veganlar`, `eşcinsel`, `bloglar`, `podcast` |
+| Everyday words | `hâlâ`, `millî`, `resmî`, `zekâ`, `pandemiyi`, `koronavirüsten`, `özçekimler`, `veganlar`, `eşcinsel`, `bloglar`, `podcast` |

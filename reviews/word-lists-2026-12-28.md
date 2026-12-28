@@ -11,17 +11,27 @@ This was a model review. Native-speaker review remains open.
 - Separately, it found no case errors in the 24 Russian candidate cells.
   Swedish was outside the scope of this pass.
 
-## Findings reproduced locally
+## Corrections checked with ferrolex 0.5.0
 
-The following observations were checked with ferrolex 0.5.0 or directly in the
-word lists. They describe the current behavior before any dictionary fixes.
+| Locale | Change |
+| --- | --- |
+| de_DE | Replace the unrestricted compound ending `bot` with explicit words such as `Suchbot`. Reject `Segelbot`, `Motorbot` and `Ruderbot`. Limit adjective endings on selected infinitives. |
+| de_AT, de_CH | Drop unused plural flags and test the umlaut plurals. Add `Kassastürze` and `Kassastürzen` for Austria. |
+| en_GB, en_US | Suggest `shadowban` for `shdowban` in British English. Keep profane US abbreviations out of suggestions while accepting their spelling. |
+| fr_FR | Remove elision rules from `hatha`, `healthy`, `hygge` and `hoax` and plural rules from `grindcore` and `retail`. |
+| it_IT | Remove unused flags from three verbs and test forms with pronouns. |
+| nl_NL | Add `OpenAI's` and `Deliveroos` explicitly. Drop the ineffective flag on `Tromsø` and leave its possessive open for review. |
+| pl_PL | Remove redundant entries and flags. Keep the [attested spelling](https://rowna.pwr.edu.pl/dyskryminacja/slownik-rownosciowy) `intersekcjonalność` and reject `interseksjonalność`. |
+| pt_BR | Add `gordofobicamente` explicitly, remove unused flags and prefer `vice-campeão` over `subcampeão`. |
+| tr_TR | Test both parts of [`alt yazı`](https://yazim.tdk.gov.tr/content/06-birlesik-kelimelerin-yazilisi.html) and reject the joined spelling. |
 
-| Locale | Observation | Follow-up |
-| --- | --- | --- |
-| de_DE | `Segelbot`, `Motorbot` and `Ruderbot` pass. The productive `bot/Smoz` ending can hide mistakes in compounds ending in `Boot`. | Check valid bot compounds before narrowing the rule. Include Austria and Switzerland. |
-| de_AT | `Kassastürze` fails despite `Kassasturz/Tpm`. | Check the umlaut plural and genitives. |
-| en_GB | `shadowban/MS!` is accepted but `shdowban` suggests `showband` and `shadowbanned`. | Check the no-suggestion flag against the US entry. |
-| nl_NL | `OpenAI's` and `Deliveroo's` fail with the existing PN entries. | Confirm the genitive spellings and test explicit forms. |
-| pl_PL | `Thermomix/NOTs` is a subset of `Thermomix/NOQTs`. | Compare the forms before dropping the redundant entry. |
+## Where the review needed a second look
 
-Language judgments beyond these checks still need independent verification.
+- The [European Medicines Agency](https://www.ema.europa.eu/pl/documents/overview/nustendi-epar-medicine-overview_pl.pdf)
+  uses `kwas bempediowy`. The Polish tests keep `bempediowy` and `bempediowego`.
+- The [Dutch spelling guide](https://woordenlijst.org/img/Technische_Handleiding.pdf#page=49)
+  gives `gescrold` with one l. The [possessive rules](https://onzetaal.nl/taalloket/bezits-s-algemene-regels)
+  also support `Deliveroos` without an apostrophe after a double vowel.
+- Some German infinitives can take adjective endings, as in `die abzutanzende Choreografie`.
+  We kept those forms. Short words such as Italian `ban` and `fix` can hide typos
+  for `ben` and `fin`, but a collision alone does not establish a spelling error.

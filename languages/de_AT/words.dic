@@ -162,7 +162,7 @@ BOKU/m
 BORG/Sm
 Börserl/NSm
 Bosna/Sm
-Bosnastand/STpm
+Bosnastand/STm
 Bosnastände/Nm
 Brandl/S
 Bregenzerwälder/FNSm
@@ -223,7 +223,7 @@ Dobostorte/Nm
 Doderer/S
 Dodl/NSm
 Dolm/EPSm
-Dönerstand/STpm
+Dönerstand/STm
 Dönerstände/Nm
 Dorfstadl/NSm
 Doskozil/Sm
@@ -668,7 +668,8 @@ Kassaärzte/Nm
 Kassaärztin/Fm
 Kassabon/Sm
 Kassabuch/Sm
-Kassasturz/Tpm
+Kassasturz/Tm
+Kassastürze/Nm
 Kasterl/NSm
 kasterl/NSmoz
 Kastl/NSm
@@ -680,7 +681,7 @@ Katzerl/NSm
 Kaunertal/Sm
 Kaunertaler/FNSm
 Kebap/Sijm
-Kebapstand/STpm
+Kebapstand/STm
 Kellergassenfest/EPSTm
 Kerndl/NSijm
 Kerndlbauer/FNSm
@@ -1389,7 +1390,7 @@ südsteirisch/A
 Sumper/NSm
 Supermarktkassa/m
 Supplent/PFm
-Supplierplan/STpm
+Supplierplan/STm
 Supplierpläne/Nm
 Supplierstunde/Nm
 Supplierung/Pm
@@ -1524,7 +1525,7 @@ Wappler/NSm
 Wastl/S
 Watschen/hij
 Watschenmann/STm
-Watschentanz/Tpm
+Watschentanz/Tm
 Weana/m
 Weaner/FNSm
 weanerisch/A

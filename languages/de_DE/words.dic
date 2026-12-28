@@ -42,7 +42,7 @@ Abstract/Sm
 abtanzen/DIY
 abundant/A
 abzufucken/n
-abzulachen/D
+abzulachen
 abzulästern
 abzuluchsen/D
 abzunippeln
@@ -246,7 +246,6 @@ ausstecken/DIXY
 austroamerikanisch/A
 auszuchecken/D
 auszuhacken/D
-auszuheulen/D
 auszuknocken/D
 auszukontern/D
 auszustecken/D
@@ -446,7 +445,6 @@ Borstenvieh/Sm
 Bösewichtin/m
 Bösewichtinnen/m
 Bot/Sm
-bot/Smoz
 Botnet/Sm
 Botulinum/Sm
 Botulinumtoxin/Sm
@@ -915,19 +913,19 @@ draufstehen/DIX
 drauftrat/Z
 drauftreten/DI
 drauftrittst/X
-draufzuhaben/D
+draufzuhaben
 draufzuhalten/D
 draufzukommen
 draufzupacken/D
 draufzuschreiben/D
 draufzusetzen/D
 draufzustehen
-draufzutreten/D
+draufzutreten
 Dreadlocks/m
 Dreadnought/Sm
 dreingeredet/A
 dreinreden/DIXY
-dreinzureden/D
+dreinzureden
 Drempel/NSm
 Dresscode/Sm
 drinbleiben/DIX
@@ -994,7 +992,7 @@ einschleimen/DIXY
 einspitzig/A
 Eintagsküken/Sm
 einzuknasten/D
-einzuschleimen/D
+einzuschleimen
 Eitempera/Sm
 Ekklesia/m
 Ekloge/Nm
@@ -1536,6 +1534,7 @@ Hämodialyse/Nm
 handbemalt/A
 Handbike/Sm
 Händehygiene/m
+Handelsbot/Sm
 Händigkeit/Pm
 Handyman/m
 Handymen/m
@@ -2927,8 +2926,8 @@ rauszufahren/D
 rauszufallen
 rauszufinden/D
 rauszufischen/D
-rauszufliegen/D
-rauszuhaben/D
+rauszufliegen
+rauszuhaben
 rauszuhalten/D
 rauszuhauen/D
 rauszulaufen/D
@@ -3018,7 +3017,7 @@ reinwirft/X
 reinwürgen/DIXY
 Reinzucht/Pm
 reinzudrücken/D
-reinzuhören/D
+reinzuhören
 reinzulaufen/D
 reinzupacken/D
 reinzuquetschen/D
@@ -3130,7 +3129,7 @@ rüberwachsen/DI
 rüberwächst
 rüberwuchs/Z
 rüberzubringen/D
-rüberzugehen/D
+rüberzugehen
 rüberzukommen
 rüberzuschicken/D
 rüberzuwachsen
@@ -3197,18 +3196,18 @@ rumzufuchteln
 rumzufummeln/D
 rumzugammeln
 rumzuheulen
-rumzuknutschen/D
+rumzuknutschen
 rumzukommen
 rumzukriegen/D
 rumzulabern/D
 rumzulungern
 rumzumeckern
 rumzupöbeln
-rumzureiten/D
+rumzureiten
 rumzuschlagen/D
-rumzuschreien/D
+rumzuschreien
 rumzusitzen
-rumzutreiben/D
+rumzutreiben
 rumzuzicken
 Runenschrift/Pm
 runterfahren/DI
@@ -3511,6 +3510,7 @@ Serialität/Pm
 Serodiagnostik/Pm
 Serpent/m
 Serpentin/EPSm
+Servicebot/Sm
 Serviervorschlag/STmp
 Servlet/Sm
 Servo/Sm
@@ -3631,7 +3631,9 @@ Social-Media-Account/Sm
 Social-Media-Kanal/Sm
 Social-Media-Kanäle/Nm
 Social-Media-Plattform/Pm
+Socialbot/Sm
 Sockenpuppe/Nm
+Softwarebot/Sm
 Soirée/Nm
 Solanen/m
 Solanin/Sm
@@ -3660,6 +3662,7 @@ Spacko/Sm
 Spaghettifresser/NSmn
 Spaghettimonster/Sm
 Spalter/NSm
+Spambot/Sm
 spammen/DIXY
 Spanienkämpfer/NSm
 Spargelbohne/Nm
@@ -3704,6 +3707,7 @@ Spoofing/Sm
 Sporenkapsel/Nm
 Spotify/Sm
 Spotlight/Sm
+Sprachbot/Sm
 Sprachenlernen/m
 Sprachmodell/EPSTm
 Spritverbrauch/Sm
@@ -3840,6 +3844,7 @@ Style/Sm
 Stylesheet/Sm
 Styling/Sm
 Suada/m
+Suchbot/Sm
 Sucherkamera/Sm
 Sudhaus/Tmp
 Suffkopp/Sm
@@ -3945,6 +3950,7 @@ Tertien/m
 Testamentsvollstreckerin/m
 Testamentsvollstreckerinnen/m
 Tetragon/EPSm
+Textbot/Sm
 Thalassämie/Nm
 Thanksgiving/Sm
 Theatiner/NSm
@@ -4021,6 +4027,7 @@ Trackpad/Sm
 traden/DIXY
 Trader/NSm
 Trading/Sm
+Tradingbot/Sm
 Traditionsgaststätte/Nm
 Trail/Sm
 Trailrunning/Sm
@@ -4347,6 +4354,7 @@ wauwau
 Wauwau/Sm
 Waxing/Sm
 Wearable/Sm
+Webbot/Sm
 Webhosting/Sm
 Webinar/EPSTm
 Weckdienst/EPSTm
@@ -4362,7 +4370,7 @@ weghauen/DIXY
 wegkaufen/DIXY
 wegpusten/DIXY
 wegschubsen/DIY
-wegzuhaben/D
+wegzuhaben
 wegzuhauen/D
 wegzukaufen/D
 wegzupusten/D

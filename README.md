@@ -44,7 +44,7 @@ Pin a tag and read `manifest.json`. Each entry in `files` gives the ZIP name, si
 SHA-256 and dictionary license. Reuse an earlier download if its checksum matches.
 
 Each ZIP contains the built pair, notices, license texts, upstream details in `language.json`,
-and our additions in `words.dic` under CC0. That file includes inherited entries in local
+and our additions in `words.dic` under the word list license in `NOTICE.txt`. That file includes inherited entries in local
 spelling and has no count line. All three German ZIPs include the igerman98 and frami sources.
 
 ## What is in a language
@@ -132,5 +132,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a word.
 
 ## License
 
-Our words are in the public domain (CC0-1.0). Each original keeps its license, which also applies
-to the dictionary that `pnpm build` makes from it. See [LICENSE.md](LICENSE.md).
+Sebastian Software GmbH and contributors maintain the additions. Each language’s additions
+and tests follow the license of its original word list. Earlier CC0 dedications remain in effect.
+See [LICENSE.md](LICENSE.md) for the terms of each dictionary.

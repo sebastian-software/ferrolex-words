@@ -1,6 +1,7 @@
 {
   "name": "ferrolex-words",
   "private": true,
+  "author": "Sebastian Software GmbH",
   "description": "Spelling dictionaries for ferrolex and Hunspell, brought up to date",
   "license": "SEE LICENSE IN LICENSE.md",
   "type": "module",

@@ -26,7 +26,6 @@ try {
     buildLanguage(language, directory);
     const words = [...(language.included?.words ?? []), ...language.words];
     writeFileSync(join(directory, "words.dic"), words.join("\n") + "\n");
-    copyFileSync("LICENSES/CC0-1.0.txt", join(directory, "CC0-1.0.txt"));
     copyFileSync(`languages/${locale}/language.json`, join(directory, "language.json"));
 
     if (locale.startsWith("de_")) {

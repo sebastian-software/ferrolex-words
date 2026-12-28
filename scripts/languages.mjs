@@ -89,13 +89,18 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `This is a changed version of ${original.aff} and ${original.dic} from`,
     original.origin,
     "",
-    `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
+    "Authors of the changes: Sebastian Software GmbH and contributors",
+    `Copyright ${changed.slice(0, 4)} Sebastian Software GmbH and contributors for their changes`,
+    "https://github.com/sebastian-software/ferrolex-words",
+    `Changed on ${changed}:`,
     `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     ...(language.removed.length > 0
       ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
       : []),
     `License of the changed version: ${license}`,
+    `License of the word additions (words.dic) and tests: ${language.wordLicense ?? license}`,
+    "Earlier CC0 dedications and public domain material remain unaffected.",
     "",
   ];
 

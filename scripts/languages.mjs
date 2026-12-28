@@ -11,12 +11,11 @@ import { join } from "node:path";
 const root = join(import.meta.dirname, "..");
 
 /** The locales in the arguments of the program, or all of them. */
-export function wantedLocales() {
+export function wantedLocales(wanted = process.argv.slice(2)) {
   const all = readdirSync(join(root, "languages"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  const wanted = process.argv.slice(2);
   const unknown = wanted.filter((locale) => !all.includes(locale));
   if (unknown.length > 0) throw new Error(`there is no language ${unknown.join(", ")}`);
   return wanted.length > 0 ? wanted : all;
@@ -74,9 +73,8 @@ function includeLanguage({ from, replace = {} }, dic) {
  *
  * The licenses want their text and a note about the changes to go along with the files.
  */
-export function buildLanguage(language) {
+export function buildLanguage(language, directory = join(root, "dist", language.locale)) {
   const { locale, original, changed, license } = language;
-  const directory = join(root, "dist", locale);
   mkdirSync(directory, { recursive: true });
 
   const [count, ...all] = language.dic.trimEnd().split("\n");
@@ -122,13 +120,15 @@ export function buildLanguage(language) {
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
   const originals = join(root, "languages", locale, "original");
   for (const file of readdirSync(originals)) {
-    if (/\.(txt|md)$/.test(file)) copyFileSync(join(originals, file), join(directory, file));
+    if (file !== original.aff && file !== original.dic) {
+      copyFileSync(join(originals, file), join(directory, file));
+    }
   }
   const ids = license.split(/ (?:AND|OR) /);
   // The LGPL 3.0 only adds permissions to the GPL 3.0, so both texts go along.
   if (ids.includes("LGPL-3.0-or-later")) ids.push("GPL-3.0-or-later");
   for (const id of ids) {
-    // The text of a `LicenseRef-` is in the readme of the original.
+    // LicenseRef texts ship with the original.
     if (id.startsWith("LicenseRef-")) continue;
     // `MPL-1.1+` stands for this version or a later one.
     const text = `${id.replace(/\+$/, "")}.txt`;

@@ -227,3 +227,46 @@ A word that all countries use belongs in the language that the others include: a
 Titles follow [Conventional Commits](https://www.conventionalcommits.org), for example
 `feat(de_DE): add words about energy`. Everything in this repository apart from the dictionaries
 is in US English.
+
+## Review a language
+
+1. Look for gaps in recent writing and by topic. Check the original before adding a word.
+   Write the entries yourself. Never copy lists under CC BY-SA or the GPL into our CC0 list.
+2. Put examples in backticks in the second column of the table under `## What was missing`.
+   Run `pnpm check <locale>`. Each example must fail with the original and pass with our words.
+3. Run `pnpm typos <locale>` and read each pair. The first spelling became acceptable,
+   and the second is a frequent word someone might have meant. Keep genuine words unless
+   they hide a common error. Add a regression to `tests/wrong.txt` for each error you fix.
+4. Have two different AI models review every entry and its forms independently. Repeat
+   both reviews for changed entries. Human review still matters.
+5. Compare the built pair with Lucene. With Java 25 and the Rust toolchain installed,
+   run these commands from a ferrolex checkout using the absolute path to this build.
+
+   ```sh
+   reference/lucene/run.sh target/words words=/path/to/ferrolex-words/dist/de_DE
+   FERROLEX_LUCENE_PARITY="$PWD/target/words" cargo test --release -p ferrolex-hunspell --lib -- --ignored parity
+   ```
+
+The typo report uses [uv](https://docs.astral.sh/uv/) to load wordfreq outside the repository.
+It tries single edits of the 5,000 most frequent words with at least three letters. A real word
+can also be a typo, so CI does not reject these pairs. Keep frequency data and reports out of Git.
+For a local JSON object mapping words to relative frequencies, run
+`pnpm typos de_AT /path/to/frequencies.json 1000`. Nynorsk and Luxembourgish need local data.
+Use `-` as the file name to change the limit with wordfreq.
+
+For a partial review, run `pnpm forms <locale>` and record the first and last entries you
+checked, the revision, and any questionable forms in [#18](https://github.com/sebastian-software/ferrolex-words/issues/18).
+For [#19](https://github.com/sebastian-software/ferrolex-words/issues/19), include the language,
+a short example sentence, the expected forms, and any alternative spelling. In Vietnamese,
+distinguish tone placement from missing vocabulary. For Persian, preserve half-spaces.
+
+## Build a release
+
+Release Please opens one version PR on main, starting at 0.1.0. Enable PR creation for
+GitHub Actions or configure `RELEASE_PLEASE_TOKEN` to trigger CI on those PRs.
+After merge, the workflow checks the tagged dictionaries and uploads the contents of
+`dist/release`. To retry an upload, run the Release workflow on the existing tag.
+
+Run `pnpm package` locally with Python 3 and curl. The first run downloads two source
+archives from ferrolex and checks their SHA-256 values. Later runs verify the cached files.
+Run `python3 scripts/check-release.py` to verify the complete set of packages.

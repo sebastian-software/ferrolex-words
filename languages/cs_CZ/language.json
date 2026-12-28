@@ -1,0 +1,11 @@
+{
+  "name": "Czech",
+  "original": {
+    "aff": "cs_CZ.aff",
+    "dic": "cs_CZ.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/79195b017e6d70151337856c59e7d13d311d6630/cs_CZ"
+  },
+  "license": "GPL-2.0-only",
+  "changed": "2026-12-28"
+}

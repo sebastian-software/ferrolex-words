@@ -9,6 +9,7 @@ it is and adds the words that it lacks.
 
 | Language | Original                                                                           | Its last word update |
 | -------- | ---------------------------------------------------------------------------------- | -------------------- |
+| `cs_CZ`  | [Czech](languages/cs_CZ/README.md), Miroslav Pošta, LibreOffice | 2021 |
 | `de_AT`  | The Austrian edition of the one for `de_DE`                                        | 2017                 |
 | `de_CH`  | The Swiss edition of the one for `de_DE`                                           | 2017                 |
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
@@ -17,9 +18,14 @@ it is and adds the words that it lacks.
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
+| `lb_LU`  | [Luxembourgish](languages/lb_LU/README.md), Michel Weimerskirch and Sandra Souza Morais | 2023 |
+| `nb_NO`  | [Norwegian Bokmål](languages/nb_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
+| `nn_NO`  | [Norwegian Nynorsk](languages/nn_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
+| `sk_SK`  | [Slovak](languages/sk_SK/README.md), sk-spell, LibreOffice | 2024 |
+| `tr_TR`  | [Turkish](languages/tr_TR/README.md), Turkish Data Depository, LibreOffice | 2023 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
@@ -30,6 +36,16 @@ it is and adds the words that it lacks.
 [nl]: https://github.com/OpenTaal/opentaal-hunspell/tree/1c22bc3d61b2735afee5f27a3499b7026cfcf661
 [pl]: https://sjp.pl/sl/ort/
 [pt]: https://addons.mozilla.org/firefox/addon/corretor/
+
+## Release files
+
+Each [release](https://github.com/sebastian-software/ferrolex-words/releases) uses one version for all languages.
+Pin a tag and read `manifest.json`. Each entry in `files` gives the ZIP name, size in bytes,
+SHA-256 and dictionary license. Reuse an earlier download if its checksum matches.
+
+Each ZIP contains the built pair, notices, license texts, upstream details in `language.json`,
+and our additions in `words.dic` under CC0. That file includes inherited entries in local
+spelling and has no count line. All three German ZIPs include the igerman98 and frami sources.
 
 ## What is in a language
 
@@ -94,9 +110,9 @@ Each language has a page with its typical cases: [German](languages/de_DE/README
 - Other words were written for this repository, most of them by an AI model. In French, Italian,
   Dutch, Polish, and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
 
-An AI model selected every word, other models read the whole list, and the tests below ran. No
-native speaker has read all of it yet, so [reports of wrong words](https://github.com/sebastian-software/ferrolex-words/issues)
-are welcome.
+Native speakers can [review part of a list](https://github.com/sebastian-software/ferrolex-words/issues/18)
+or [help with Arabic, Indonesian, Korean, Persian, or Vietnamese](https://github.com/sebastian-software/ferrolex-words/issues/19).
+See the [review instructions](CONTRIBUTING.md#review-a-language).
 
 ## Commands
 
@@ -108,6 +124,8 @@ pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
+pnpm typos de_DE    # list possible hidden typos for review (requires uv)
+pnpm package        # build release ZIPs and manifest.json (requires Python 3 and curl)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a word.

@@ -7,7 +7,9 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
-    "forms": "node scripts/forms.mjs"
+    "forms": "node scripts/forms.mjs",
+    "package": "node scripts/release.mjs",
+    "typos": "node scripts/typos.mjs"
   },
   "devDependencies": {
     "@ferrolex/node": "0.5.0"

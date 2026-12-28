@@ -16,6 +16,11 @@ next to the original files.
 | `languages/nl_NL/original`                                | [BSD-3-Clause](LICENSES/BSD-3-Clause.txt) or [CC-BY-3.0](LICENSES/CC-BY-3.0.txt), see [its license](languages/nl_NL/original/LICENSE.txt)                                                                                                                                           |
 | `languages/pl_PL/original`                                | [Apache-2.0](LICENSES/Apache-2.0.txt), [CC-BY-4.0](LICENSES/CC-BY-4.0.txt), [MPL-1.1](LICENSES/MPL-1.1.txt), [LGPL-2.1-only](LICENSES/LGPL-2.1-only.txt), or [GPL-2.0-only](LICENSES/GPL-2.0-only.txt), see [its readme](languages/pl_PL/original/README_pl_PL.txt)                 |
 | `languages/pt_BR/original`                                | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt), [LGPL-2.1-only](LICENSES/LGPL-2.1-only.txt), or [MPL-1.1](LICENSES/MPL-1.1.txt), see [its readme](languages/pt_BR/original/README_pt_BR.txt)                                                                                             |
+| `languages/cs_CZ/original` | [GPL-2.0-only](languages/cs_CZ/original/README_cs.txt), Appendix B |
+| `languages/lb_LU/original` | [EUPL-1.1](languages/lb_LU/original/license) |
+| `languages/nb_NO/original` and `languages/nn_NO/original` | [GPL-2.0-only](languages/nb_NO/original/COPYING) for the affixes. The lists include [CC BY 4.0](LICENSES/CC-BY-4.0.txt) and [CLARIN PUB +BY](languages/nb_NO/original/CLARIN-PUB-BY.html) data. See the [Bokmål](languages/nb_NO/original/README_NO.txt) and [Nynorsk](languages/nn_NO/original/README_NO.txt) credits. |
+| `languages/sk_SK/original` | [GPL-2.0-only, LGPL-2.1-only or MPL-1.1](languages/sk_SK/original/README_en.txt) |
+| `languages/tr_TR/original` | [MPL-2.0](languages/tr_TR/original/LICENSE) |
 | Everything else                                           | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                                                                                                                                               |
 
 A dictionary that `pnpm build` writes contains the original. The license of the original therefore

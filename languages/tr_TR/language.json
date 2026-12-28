@@ -1,0 +1,11 @@
+{
+  "name": "Turkish",
+  "original": {
+    "aff": "tr_TR.aff",
+    "dic": "tr_TR.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/79195b017e6d70151337856c59e7d13d311d6630/tr_TR"
+  },
+  "license": "MPL-2.0",
+  "changed": "2026-12-28"
+}

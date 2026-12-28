@@ -1,0 +1,31 @@
+"""Check the manifest and contents after running pnpm package."""
+import hashlib
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+output = Path("dist/release")
+files = json.loads((output / "manifest.json").read_text())["files"]
+languages = sorted(path.parent for path in Path("languages").glob("*/language.json"))
+assert [item["name"] for item in files] == [path.name + ".zip" for path in languages]
+for item, language in zip(files, languages):
+    path = output / item["name"]
+    assert item["size"] == path.stat().st_size, path
+    assert item["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest(), path
+    with ZipFile(path) as archive:
+        assert archive.testzip() is None, path
+        settings = json.loads(archive.read("language.json"))
+        assert settings == json.loads((language / "language.json").read_text()), path
+        assert settings["license"] == item["license"], path
+        original = settings["original"]
+        for file in (language / "original").iterdir():
+            if file.name not in (original["aff"], original["dic"]):
+                assert file.read_bytes() == archive.read(file.name), file
+        assert original["origin"] in archive.read("NOTICE.txt").decode(), path
+        assert archive.read("CC0-1.0.txt") == Path("LICENSES/CC0-1.0.txt").read_bytes()
+        assert archive.read(language.name + ".aff")
+        words = archive.read("words.dic")
+        assert words and archive.read(language.name + ".dic").endswith(words), path
+        if language.name.startswith("de_"):
+            for name in ("igerman98-20161207.tar.bz2", "frami-20170108.tar.bz2"):
+                assert archive.read(name) == (Path(".cache") / name).read_bytes()

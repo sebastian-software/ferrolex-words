@@ -1,4 +1,5 @@
 // Builds the dictionaries and runs the tests of each language.
+import { readFileSync } from "node:fs";
 import { SpellChecker } from "@ferrolex/node";
 
 import { flagsOf, formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
@@ -42,7 +43,20 @@ function* checkDictionary(language) {
   const tests = allTests(language);
   const load = ({ aff, dic }) => SpellChecker.fromHunspell(aff, dic);
   const before = load(buildLanguage({ ...language, words: [] }));
+  const original = language.removed.length || included
+    ? load(buildLanguage({ ...language, words: [], removed: [], included: undefined }))
+    : before;
   const after = load(buildLanguage(language));
+
+  const readme = readFileSync(new URL(`../languages/${locale}/README.md`, import.meta.url), "utf8");
+  const section = readme.split(/^## What was missing\s*$/m)[1]?.split(/^## /m)[0];
+  const examples = [...(section ?? "").matchAll(/^\|.*?\|([^|]+)\|/gm)]
+    .flatMap((row) => [...row[1].matchAll(/`([^`]+)`/g)].map((match) => match[1]));
+  if (!examples.length) yield "no README examples under 'What was missing'";
+  for (const word of examples) {
+    if (original.check(word)) yield `README example "${word}" is already in the original`;
+    if (!after.check(word)) yield `README example "${word}" is missing`;
+  }
 
   const affixes = readAffixes(language.aff);
   for (const entry of [...(included?.words ?? []), ...words]) {

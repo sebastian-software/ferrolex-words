@@ -28,3 +28,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - run: node --test scripts/typos.test.mjs
+      - run: pnpm package
+      - run: python3 scripts/check-release.py
+      - name: Check that a second build has the same checksums
+        run: |
+          cp dist/release/manifest.json "$RUNNER_TEMP/first.json"
+          pnpm package
+          cmp "$RUNNER_TEMP/first.json" dist/release/manifest.json

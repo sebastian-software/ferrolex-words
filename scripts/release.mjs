@@ -20,7 +20,8 @@ try {
   const packages = join(staging, "packages");
   mkdirSync(packages);
   const files = [];
-  for (const locale of new Set(wantedLocales().sort())) {
+  const locales = wantedLocales(process.argv.slice(2), { release: true });
+  for (const locale of new Set(locales.sort())) {
     const language = readLanguage(locale);
     const directory = join(staging, locale);
     buildLanguage(language, directory);

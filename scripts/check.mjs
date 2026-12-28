@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { SpellChecker } from "@ferrolex/node";
 
 import { flagsOf, formsOf, hasOtherRules, isKnownFlag, readAffixes } from "./affixes.mjs";
-import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
+import { buildLanguage, languageDirectory, readLanguage, wantedLocales } from "./languages.mjs";
 
 let failed = false;
 
@@ -48,7 +48,7 @@ function* checkDictionary(language) {
     : before;
   const after = load(buildLanguage(language));
 
-  const readme = readFileSync(new URL(`../languages/${locale}/README.md`, import.meta.url), "utf8");
+  const readme = readFileSync(`${languageDirectory(locale)}/README.md`, "utf8");
   const section = readme.split(/^## What was missing\s*$/m)[1]?.split(/^## /m)[0];
   const examples = [...(section ?? "").matchAll(/^\|.*?\|([^|]+)\|/gm)]
     .flatMap((row) => [...row[1].matchAll(/`([^`]+)`/g)].map((match) => match[1]));

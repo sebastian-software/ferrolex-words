@@ -23,8 +23,8 @@ offer against section 6 before distribution.
 
 Once confirmed, preserve both notices, include the original source, LGPL 3 and
 GPL 3 texts, and identify our changes and date. Use `LGPL-3.0-only` for the
-dictionary and CC0 for our separate additions. The build currently supplies the
-extra GPL text automatically only for `LGPL-3.0-or-later`.
+dictionary, additions and tests. The [local preview](../previews/sv_SE/README.md)
+includes the original notices and both license texts.
 
 ## Why switching mirrors does not resolve the question
 

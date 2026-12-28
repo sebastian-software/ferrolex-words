@@ -37,6 +37,10 @@ it is and adds the words that it lacks.
 [pl]: https://sjp.pl/sl/ort/
 [pt]: https://addons.mozilla.org/firefox/addon/corretor/
 
+[Swedish](previews/sv_SE/README.md) is available for local testing with
+`pnpm check sv_SE`. It uses DSSO 2.42 and requires Python 3 and curl.
+It stays out of normal builds and releases pending source confirmation.
+
 ## Release files
 
 Each [release](https://github.com/sebastian-software/ferrolex-words/releases) uses one version for all languages.

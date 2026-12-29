@@ -15,3 +15,12 @@ The weights are available under [CC BY-SA 4.0](https://creativecommons.org/licen
 To reproduce the models, follow the [observed data and Rust replay instructions](https://github.com/sebastian-software/ferrolex/blob/4aba57a/docs/suggestions.md)
 with ferrolex-words v0.2.0 dictionaries and the German and English frequency tables.
 Use the full observed sample for training. Keep the downloaded corpora and derived lists local.
+
+## Version 2
+
+The `*.errors-v2.tsv` tables combine the original model with a second
+fit that uses shared prefixes, suffixes and vowel substitutions. The
+additional training examples are generated edits of observed corrections.
+They follow the same credits and license as the original weights.
+Use the [version 2 reproduction commands](https://github.com/sebastian-software/ferrolex/blob/e0b17361b4c8aa92aad1229f7028b19b49a302ca/docs/suggestions.md#version-2-ranking)
+with the pinned dictionary and frequency inputs above.

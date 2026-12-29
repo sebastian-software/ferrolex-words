@@ -51,7 +51,10 @@ try {
     }
     if (["en_US", "de_DE", "de_AT"].includes(locale)) {
       const code = locale.slice(0, 2);
-      copyFileSync(`models/${code}.errors.tsv`, join(directory, code + ".errors.tsv"));
+      for (const kind of ["errors", "errors-v2"]) {
+        const name = `${code}.${kind}.tsv`;
+        copyFileSync(join("models", name), join(directory, name));
+      }
       copyFileSync(`frequencies/${code}.freq.tsv`, join(directory, code + ".freq.tsv"));
       copyFileSync("models/NOTICE.md", join(directory, "RANKING.md"));
     }
@@ -64,10 +67,12 @@ try {
   const models = [];
   for (const code of ["de", "en"]) {
     if (!files.some((file) => ["de_AT.zip", "de_DE.zip", "en_US.zip"].includes(file.name) && file.name.startsWith(code))) continue;
-    const name = code + ".errors.tsv";
-    const data = readFileSync(join("models", name));
-    writeFileSync(join(packages, name), data);
-    models.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-SA-4.0" });
+    for (const kind of ["errors", "errors-v2"]) {
+      const name = `${code}.${kind}.tsv`;
+      const data = readFileSync(join("models", name));
+      writeFileSync(join(packages, name), data);
+      models.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-SA-4.0" });
+    }
   }
   if (models.length) copyFileSync("models/NOTICE.md", join(packages, "RANKING.md"));
   for (const language of ["de", "en", "es", "fr", "it"]) {

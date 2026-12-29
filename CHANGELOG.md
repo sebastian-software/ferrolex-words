@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.4.0...v0.5.0) (2026-12-29)
+
+
+### Features
+
+* ship contextual spelling weights alongside the original ranking models ([#34](https://github.com/sebastian-software/ferrolex-words/issues/34)) ([863676c](https://github.com/sebastian-software/ferrolex-words/commit/863676c597077d17cfc49ea7e601a5c51794dfb1))
+* ship English and German word pair counts for contextual ranking ([#35](https://github.com/sebastian-software/ferrolex-words/issues/35)) ([9c8a959](https://github.com/sebastian-software/ferrolex-words/commit/9c8a95908bd711a5ba98d2888dc6a19d4a078026))
+* ship learned German and English ranking data with dictionaries ([#31](https://github.com/sebastian-software/ferrolex-words/issues/31)) ([7d418a6](https://github.com/sebastian-software/ferrolex-words/commit/7d418a61997c2a2c5c27ad71e864ebe009edde71))
+
 ## [0.4.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.3.0...v0.4.0) (2026-12-29)
 
 

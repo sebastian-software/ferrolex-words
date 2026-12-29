@@ -9,24 +9,45 @@ it is and adds the words that it lacks.
 
 | Language | Original                                                                           | Its last word update |
 | -------- | ---------------------------------------------------------------------------------- | -------------------- |
+| `ar`  | [Arabic](languages/ar/README.md), LibreOffice | unknown |
+| `bg_BG`  | [Bulgarian](languages/bg_BG/README.md), LibreOffice | unknown |
+| `bn_BD`  | [Bengali](languages/bn_BD/README.md), LibreOffice | unknown |
 | `cs_CZ`  | [Czech](languages/cs_CZ/README.md), Miroslav Pošta, LibreOffice | 2021 |
+| `da_DK`  | [Danish](languages/da_DK/README.md), LibreOffice | unknown |
 | `de_AT`  | The Austrian edition of the one for `de_DE`                                        | 2017                 |
 | `de_CH`  | The Swiss edition of the one for `de_DE`                                           | 2017                 |
 | `de_DE`  | [igerman98 with the additions of Franz Michael Baumann ("frami")][de], LibreOffice | 2017                 |
+| `el_GR`  | [Greek](languages/el_GR/README.md), LibreOffice | unknown |
 | `en_GB`  | [English dictionaries by Marco A.G. Pinto][gb], also in LibreOffice                | 2026                 |
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
+| `et_EE`  | [Estonian](languages/et_EE/README.md), LibreOffice | 2004 |
+| `fa_IR`  | [Persian](languages/fa_IR/README.md), LibreOffice | unknown |
+| `fi_FI`  | [Finnish](languages/fi_FI/README.md), Filip Ginter, hunspell-fi 0.2 | 2023 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
+| `hi_IN`  | [Hindi](languages/hi_IN/README.md), LibreOffice | unknown |
+| `hr_HR`  | [Croatian](languages/hr_HR/README.md), LibreOffice | 2018 |
+| `hu_HU`  | [Hungarian](languages/hu_HU/README.md), LibreOffice | unknown |
+| `id_ID`  | [Indonesian](languages/id_ID/README.md), LibreOffice | unknown |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
+| `ko_KR`  | [Korean](languages/ko_KR/README.md), LibreOffice | unknown |
 | `lb_LU`  | [Luxembourgish](languages/lb_LU/README.md), Michel Weimerskirch and Sandra Souza Morais | 2023 |
+| `lt_LT`  | [Lithuanian](languages/lt_LT/README.md), LibreOffice | 2020 |
+| `lv_LV`  | [Latvian](languages/lv_LV/README.md), LibreOffice | 2020 |
 | `nb_NO`  | [Norwegian Bokmål](languages/nb_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
 | `nn_NO`  | [Norwegian Nynorsk](languages/nn_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
+| `pt_PT`  | [European Portuguese](languages/pt_PT/README.md), LibreOffice | unknown |
+| `ro_RO`  | [Romanian](languages/ro_RO/README.md), LibreOffice | unknown |
+| `ru_RU`  | [Russian](languages/ru_RU/README.md), LibreOffice | unknown |
 | `sk_SK`  | [Slovak](languages/sk_SK/README.md), sk-spell, LibreOffice | 2024 |
+| `sl_SI`  | [Slovenian](languages/sl_SI/README.md), LibreOffice | unknown |
 | `sv_SE`  | [Swedish](languages/sv_SE/README.md), SALDO’s morphology, Språkbanken | 2017 |
 | `tr_TR`  | [Turkish](languages/tr_TR/README.md), Turkish Data Depository, LibreOffice | 2023 |
+| `uk_UA`  | [Ukrainian](languages/uk_UA/README.md), LibreOffice | unknown |
+| `vi_VN`  | [Vietnamese](languages/vi_VN/README.md), LibreOffice | unknown |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
 [en]: https://github.com/en-wl/wordlist/releases/tag/rel-2026.02.25
@@ -47,6 +68,9 @@ SHA-256 and dictionary license. Reuse an earlier download if its checksum matche
 Each ZIP contains the built pair, notices, license texts, upstream details in `language.json`,
 and our additions in `words.dic` under the word list license in `NOTICE.txt`. That file includes inherited entries in local
 spelling and has no count line. All three German ZIPs include the igerman98 and frami sources.
+The Korean ZIP includes the matching hunspell-dict-ko source archive.
+Use tolerant import for Bengali. Hungarian keeps the original affix bytes intact.
+Both dictionaries accept only literal additions in this build.
 
 ## What is in a language
 
@@ -95,12 +119,7 @@ dictionary, also if it is vulgar, an insult, or a political catchword. Most dict
 for words that are correct but never suggested. Strongly vulgar words of ours have it, so nobody
 gets one as a correction for a typo. The Spanish, Italian, and Polish originals do not have this flag.
 
-Each language has a page with its typical cases: [German](languages/de_DE/README.md),
-[Austrian German](languages/de_AT/README.md), [Swiss German](languages/de_CH/README.md),
-[British English](languages/en_GB/README.md), [American English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
-[French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
-[Dutch](languages/nl_NL/README.md), [Polish](languages/pl_PL/README.md), and
-[Brazilian Portuguese](languages/pt_BR/README.md).
+See the [language directories](languages) for examples and notes on each dictionary.
 
 ## Where our words come from
 
@@ -123,11 +142,15 @@ You need Node.js 24 or later and pnpm.
 pnpm install
 pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
+pnpm quality        # compare each original with its updated build
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
 pnpm typos de_DE    # list possible hidden typos for review (requires uv)
 pnpm package        # build release ZIPs and manifest.json (requires Python 3 and curl)
 ```
+
+`pnpm quality fi_FI et_EE` limits the comparison to selected locales. The
+[quality report](reviews/quality-2026-12-29.md) explains the counts and their limits.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a word.
 

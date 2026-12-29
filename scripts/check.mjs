@@ -41,7 +41,7 @@ function* checkEntries({ aff, dic, words, removed, included }) {
 function* checkDictionary(language) {
   const { locale, words, included } = language;
   const tests = allTests(language);
-  const load = ({ aff, dic }) => SpellChecker.fromHunspell(aff, dic);
+  const load = ({ aff, dic }) => SpellChecker.fromHunspell(aff, dic, { tolerant: language.original.tolerant ?? false });
   const before = load(buildLanguage({ ...language, words: [] }));
   const original = language.removed.length || included
     ? load(buildLanguage({ ...language, words: [], removed: [], included: undefined }))

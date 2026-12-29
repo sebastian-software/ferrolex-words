@@ -34,7 +34,9 @@ export function readLanguage(locale) {
     ...settings,
     locale,
     original,
-    aff: decode(original.aff),
+    // The local rule parser cannot expand these files. Only literal additions are safe.
+    aff: original.preserveAffix || original.tolerant ? "" : decode(original.aff),
+    tolerantAff: original.tolerant ? decode(original.aff) : undefined,
     dic,
     words: entries(read("words.dic")),
     included: include && includeLanguage(include, dic),
@@ -79,11 +81,19 @@ export function buildLanguage(language, directory = join(root, "dist", language.
 
   const [count, ...all] = language.dic.trimEnd().split("\n");
   const lines = all.filter((line) => !language.removed.includes(line));
+  // Block specific invalid splits without disabling hyphenated words in Romanian.
+  const forbidden = language.forbidden ?? [];
+  if (forbidden.length) {
+    if (locale !== "ro_RO" || /^FORBIDDENWORD\s|^[SP]FX !\s/m.test(language.aff) || /\/[^\s]*!/u.test(language.dic)) {
+      throw new Error(`Cannot reserve the ! flag for ${locale}`);
+    }
+    lines.push(...forbidden.map((word) => `${word}/!`));
+  }
   const words = [...(language.included?.words ?? []), ...language.words];
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
   const apostrophes =
-    !/^ICONV /m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
+    !original.preserveAffix && !original.tolerant && !/^ICONV\s/m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
 
   const notice = [
     original.attribution ?? `This is a changed version of ${original.aff} and ${original.dic} from`,
@@ -93,7 +103,12 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `Copyright ${changed.slice(0, 4)} Sebastian Software GmbH and contributors for their changes`,
     "https://github.com/sebastian-software/ferrolex-words",
     `Changed on ${changed}:`,
-    `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
+    `the encoding is UTF-8, and the word list has ${words.length + forbidden.length} more entries.`,
+    ...(forbidden.length ? [`Forbidden spellings: ${forbidden.join(", ")}`] : []),
+    ...(original.preserveAffix ? ["The original affix file is unchanged."] : []),
+    ...(locale === "bn_BD" ? ["Input conversion accepts decomposed Bengali letters with nukta."] : []),
+    ...(original.tolerant ? ["Use tolerant import for this dictionary."] : []),
+    ...(original.source ? [`Source archive included from ${original.source}`] : []),
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     ...(language.removed.length > 0
       ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
@@ -104,13 +119,29 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     "",
   ];
 
+  let affixText = (language.tolerantAff ?? language.aff).replace(/^SET .*$/m, "SET UTF-8");
+  if (locale === "bn_BD") {
+    // NFC decomposes these Bengali letters, but the dictionary uses single code points.
+    const conversions = "ICONV 1\nICONV য় য়";
+    if (!affixText.includes(conversions)) throw new Error("Unexpected Bengali ICONV rules");
+    affixText = affixText.replace(conversions, "ICONV 3\nICONV য় য়\nICONV ড় ড়\nICONV ঢ় ঢ়");
+  }
+  // hunspell-fi 0.2 kept the Slovak builder's suggestion rules and language.
+  // Keep the numeric flags and every inflection rule from the original.
+  if (locale === "fi_FI") {
+    const header = /^SET UTF-8\nTRY [^\n]+\nREP 52\n(?:REP [^\n]+\n){52}FLAG num\nLANG sk_SK\n/;
+    if (!header.test(affixText)) throw new Error("Unexpected hunspell-fi header");
+    affixText = affixText.replace(header, "SET UTF-8\nTRY ainteskloäuvrmjhpydögbfczwxåšžq\nFLAG num\nLANG fi_FI\n");
+  }
   const aff = [
     ...notice.map((line) => `# ${line}`.trimEnd()),
-    language.aff.replace(/^SET .*$/m, "SET UTF-8"),
+    affixText,
+    ...(forbidden.length ? ["FORBIDDENWORD !", ""] : []),
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    Number(count) + lines.length - all.length + words.length,
+    // Some upstream headers include a comment or a second field after the count.
+    count.replace(/^\d+/, (n) => String(Number(n) + lines.length - all.length + words.length)),
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
@@ -120,7 +151,14 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   ];
 
   const paths = { aff: join(directory, `${locale}.aff`), dic: join(directory, `${locale}.dic`) };
-  writeFileSync(paths.aff, aff.join("\n"));
+  if ((original.preserveAffix || original.tolerant) && words.some((word) => word.includes("/"))) {
+    throw new Error(`${locale} needs literal entries`);
+  }
+  if (original.preserveAffix) {
+    copyFileSync(join(root, "languages", locale, "original", original.aff), paths.aff);
+  } else {
+    writeFileSync(paths.aff, aff.join("\n"));
+  }
   writeFileSync(paths.dic, dic.join("\n"));
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
   const originals = join(root, "languages", locale, "original");

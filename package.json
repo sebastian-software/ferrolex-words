@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
+    "quality": "node scripts/quality.mjs",
     "forms": "node scripts/forms.mjs",
     "package": "node scripts/release.mjs",
     "typos": "node scripts/typos.mjs"

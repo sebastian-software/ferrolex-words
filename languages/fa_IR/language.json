@@ -1,0 +1,11 @@
+{
+  "name": "Persian",
+  "original": {
+    "aff": "fa-IR.aff",
+    "dic": "fa-IR.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/fa_IR"
+  },
+  "license": "Apache-2.0",
+  "changed": "2026-12-29"
+}

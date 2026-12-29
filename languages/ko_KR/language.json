@@ -1,0 +1,12 @@
+{
+  "name": "Korean",
+  "original": {
+    "aff": "ko_KR.aff",
+    "dic": "ko_KR.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/ko_KR",
+    "source": "https://github.com/spellcheck-ko/hunspell-dict-ko/archive/refs/tags/0.7.94.tar.gz"
+  },
+  "license": "GPL-3.0-or-later",
+  "changed": "2026-12-29"
+}

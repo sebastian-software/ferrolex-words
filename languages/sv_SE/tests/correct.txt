@@ -41,3 +41,5 @@ språkmodell
 nätbutiker
 poddar
 emojier
+coronan
+coronans

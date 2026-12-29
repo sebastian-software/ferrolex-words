@@ -4,6 +4,6 @@ The genitive plural pašbilžu changes the stem of pašbilde.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `pašbilde`, `drons`, `koronavīruss`, `pašbildes` |
+| Technology and health | `pašbilde`, `drons`, `koronavīruss`, `pašbildes` |

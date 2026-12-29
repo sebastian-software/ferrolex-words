@@ -4,6 +4,6 @@ The original already accepts many forms of подкаст and смартфон. 
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `фішинг`, `кешбек` |
+| Online services | `фішинг`, `кешбек` |

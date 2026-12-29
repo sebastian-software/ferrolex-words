@@ -14,6 +14,6 @@ missing. We list individual forms without extending the inferred affix rules.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `chatbotti`, `koronapandemia`, `kielimalleissa`, `koronarokote` |
+| Technology and health | `chatbotti`, `koronapandemia`, `kielimalleissa`, `koronarokote` |

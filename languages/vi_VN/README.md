@@ -1,9 +1,9 @@
 # Vietnamese
 
-We only add single tokens. No rules remove tone marks or join words across spaces.
+We accept both tone placements in common pairs such as hóa and hoá, khỏe and khoẻ, and thủy and thuỷ. We only add single tokens. No rules remove tone marks or join words across spaces.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `video`, `podcast` |
+| Digital media | `video`, `podcast` |

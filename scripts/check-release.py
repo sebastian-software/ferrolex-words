@@ -38,6 +38,10 @@ for item, language in zip(files, languages):
         else:
             assert "CC0-1.0.txt" not in archive.namelist(), path
         assert archive.read(language.name + ".aff")
+        if language.name == "bn_BD":
+            upstream = (language / "original" / original["aff"]).read_text()
+            expected = upstream.replace("ICONV 1\nICONV য় য়", "ICONV 3\nICONV য় য়\nICONV ড় ড়\nICONV ঢ় ঢ়")
+            assert expected != upstream and archive.read("bn_BD.aff").decode().endswith(expected)
         if original.get("preserveAffix"):
             assert archive.read(language.name + ".aff") == (language / "original" / original["aff"]).read_bytes()
         if language.name == "ko_KR":

@@ -4,6 +4,6 @@ We list the case forms of подкаст explicitly. The indeclinable селфи
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `подкаст`, `вебинар` |
+| Digital media | `подкаст`, `вебинар` |

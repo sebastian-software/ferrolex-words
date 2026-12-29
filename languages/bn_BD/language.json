@@ -5,7 +5,6 @@
     "dic": "bn_BD.dic",
     "encoding": "utf-8",
     "origin": "https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/bn_BD",
-    "preserveAffix": true,
     "tolerant": true
   },
   "license": "GPL-2.0-only",

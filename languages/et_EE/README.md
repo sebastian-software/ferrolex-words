@@ -4,6 +4,6 @@ The original already recognizes many compounds. We list missing forms explicitly
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `digiallkiri`, `sotsiaalmeedia`, `küberturve`, `digiallkirjaga` |
+| Digital services | `digiallkiri`, `sotsiaalmeedia`, `küberturve`, `digiallkirjaga` |

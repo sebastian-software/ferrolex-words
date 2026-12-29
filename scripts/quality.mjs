@@ -24,13 +24,8 @@ function score(checker, { correct, wrong, typos }) {
 function frequentWords(locale) {
   const code = locale.split("_")[0];
   return JSON.parse(execFileSync("uv", [
-    "run", "--no-project", "--with", "wordfreq==3.1.1", "python", "-c",
-    `import json, sys
-from itertools import islice
-from wordfreq import available_languages, iter_wordlist
-code = sys.argv[1]
-words = iter_wordlist(code) if code in available_languages() else []
-print(json.dumps(list(islice((w for w in words if w.isalpha() and len(w) >= 3), 5000))))`,
+    "run", "--no-project", "--with", "wordfreq==3.1.1", "python",
+    join(import.meta.dirname, "sample.py"),
     code,
   ], { encoding: "utf8" }));
 }

@@ -119,12 +119,7 @@ dictionary, also if it is vulgar, an insult, or a political catchword. Most dict
 for words that are correct but never suggested. Strongly vulgar words of ours have it, so nobody
 gets one as a correction for a typo. The Spanish, Italian, and Polish originals do not have this flag.
 
-Each language has a page with its typical cases: [German](languages/de_DE/README.md),
-[Austrian German](languages/de_AT/README.md), [Swiss German](languages/de_CH/README.md),
-[British English](languages/en_GB/README.md), [American English](languages/en_US/README.md), [Spanish](languages/es_ES/README.md),
-[French](languages/fr_FR/README.md), [Italian](languages/it_IT/README.md),
-[Dutch](languages/nl_NL/README.md), [Polish](languages/pl_PL/README.md), and
-[Brazilian Portuguese](languages/pt_BR/README.md).
+See the [language directories](languages) for examples and notes on each dictionary.
 
 ## Where our words come from
 

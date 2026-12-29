@@ -4,6 +4,6 @@ The plural of dron has an extended stem in dronovi and dronovima.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `dronovi`, `videopoziv`, `koronavirus`, `dronovima` |
+| Technology and health | `dronovi`, `videopoziv`, `koronavirus`, `dronovima` |

@@ -4,6 +4,6 @@ We keep stress marks and the diaeresis when converting from ISO 8859-7.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `κρυπτονόμισμα`, `κυβερνοασφάλεια` |
+| Digital technology | `κρυπτονόμισμα`, `κυβερνοασφάλεια` |

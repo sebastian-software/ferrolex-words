@@ -4,6 +4,6 @@ The original accepts deepfake and deepfakes. We add the definite forms and their
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `deepfaken`, `deepfakene` |
+| Synthetic media | `deepfaken`, `deepfakene` |

@@ -4,6 +4,6 @@ The upstream list already knows most of the technology terms we checked. We keep
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `کرونا` |
+| Health | `کرونا` |

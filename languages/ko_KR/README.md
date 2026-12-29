@@ -4,6 +4,6 @@ The dictionary uses decomposed Hangul. We keep that representation in words.dic 
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `챗봇`, `전기차` |
+| Technology | `챗봇`, `전기차` |

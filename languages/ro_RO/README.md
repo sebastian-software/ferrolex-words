@@ -4,6 +4,6 @@ We distinguish telemuncă and its definite form telemunca. Borrowed words use th
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `telemuncă`, `criptomonedă` |
+| Work and finance | `telemuncă`, `criptomonedă` |

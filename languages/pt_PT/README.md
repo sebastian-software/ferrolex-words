@@ -4,6 +4,6 @@ We test European Portuguese independently of Brazilian Portuguese and keep the o
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `videochamada`, `criptomoedas` |
+| Digital technology | `videochamada`, `criptomoedas` |

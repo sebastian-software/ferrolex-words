@@ -4,6 +4,6 @@ We list definite and indefinite forms separately. The original uses numeric alia
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `بودكاست`, `رقمنة` |
+| Digital media | `بودكاست`, `رقمنة` |

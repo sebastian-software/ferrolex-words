@@ -4,6 +4,6 @@ Plural forms include both -и and -ове. We list definite forms separately.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `подкаст`, `смартфон`, `селфи`, `дрон` |
+| Technology and health | `подкаст`, `смартфон`, `селфи`, `дрон` |

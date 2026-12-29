@@ -4,6 +4,6 @@ The original accepts mengunggah. We add the noun unggahan without productive pre
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `pemengaruh`, `unggahan` |
+| Social media | `pemengaruh`, `unggahan` |

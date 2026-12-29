@@ -1,9 +1,9 @@
 # Bengali
 
-Some upstream rule counts have a trailing dollar sign. Keep the affix file intact and use tolerant import as in ferrolex. We spell out the possessive forms.
+Some upstream rule counts have a trailing dollar sign. Use tolerant import as in ferrolex. The build extends the original input conversion to read ড় and ঢ় in normalized text. We list possessive forms explicitly.
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `চ্যাটবট`, `করোনাভাইরাস` |
+| Technology and health | `চ্যাটবট`, `করোনাভাইরাস` |

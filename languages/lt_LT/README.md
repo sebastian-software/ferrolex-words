@@ -4,6 +4,6 @@ We keep the diacritics on entries such as tinklalaidė and its genitive plural t
 
 ## What was missing
 
-| Kind | Examples |
+| Topic | Examples |
 | --- | --- |
-| Everyday vocabulary | `tinklalaidė`, `asmenukė`, `dronas`, `koronavirusas` |
+| Digital media and health | `tinklalaidė`, `asmenukė`, `dronas`, `koronavirusas` |

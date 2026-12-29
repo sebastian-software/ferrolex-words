@@ -19,3 +19,13 @@ test("the quality report compares identical Estonian cases before and after the 
   assert.equal(after.accepted_errors, "0");
   assert.ok(Number(after.any) > Number(before.any));
 });
+
+test("frequency samples keep combining marks and restore Greek final sigma", () => {
+  const script = `
+from sample import tokens
+assert list(tokens("hi", ["नाक", "जाकर", "123", "a-b"])) == ["नाक", "जाकर"]
+assert list(tokens("bn", ["গাড়ি", "গাড়ি"])) == ["গাড়ি"]
+assert list(tokens("el", ["τησ", "της", "όπωσ", "κόσμος"])) == ["της", "όπως", "κόσμος"]
+`;
+  execFileSync("python3", ["-B", "-c", script], { cwd: import.meta.dirname });
+});

@@ -34,8 +34,9 @@ export function readLanguage(locale) {
     ...settings,
     locale,
     original,
-    // Opaque affix files are copied verbatim and permit literal additions only.
-    aff: original.preserveAffix ? "" : decode(original.aff),
+    // The local rule parser cannot expand these files. Only literal additions are safe.
+    aff: original.preserveAffix || original.tolerant ? "" : decode(original.aff),
+    tolerantAff: original.tolerant ? decode(original.aff) : undefined,
     dic,
     words: entries(read("words.dic")),
     included: include && includeLanguage(include, dic),
@@ -84,7 +85,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
   const apostrophes =
-    !original.preserveAffix && !/^ICONV\s/m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
+    !original.preserveAffix && !original.tolerant && !/^ICONV\s/m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
 
   const notice = [
     original.attribution ?? `This is a changed version of ${original.aff} and ${original.dic} from`,
@@ -96,6 +97,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `Changed on ${changed}:`,
     `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
     ...(original.preserveAffix ? ["The original affix file is unchanged."] : []),
+    ...(locale === "bn_BD" ? ["Input conversion accepts decomposed Bengali letters with nukta."] : []),
     ...(original.tolerant ? ["Use tolerant import for this dictionary."] : []),
     ...(original.source ? [`Source archive included from ${original.source}`] : []),
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
@@ -108,9 +110,15 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     "",
   ];
 
+  let affixText = (language.tolerantAff ?? language.aff).replace(/^SET .*$/m, "SET UTF-8");
+  if (locale === "bn_BD") {
+    // NFC decomposes these Bengali letters, but the dictionary uses single code points.
+    const conversions = "ICONV 1\nICONV য় য়";
+    if (!affixText.includes(conversions)) throw new Error("Unexpected Bengali ICONV rules");
+    affixText = affixText.replace(conversions, "ICONV 3\nICONV য় য়\nICONV ড় ড়\nICONV ঢ় ঢ়");
+  }
   // hunspell-fi 0.2 kept the Slovak builder's suggestion rules and language.
   // Keep the numeric flags and every inflection rule from the original.
-  let affixText = language.aff.replace(/^SET .*$/m, "SET UTF-8");
   if (locale === "fi_FI") {
     const header = /^SET UTF-8\nTRY [^\n]+\nREP 52\n(?:REP [^\n]+\n){52}FLAG num\nLANG sk_SK\n/;
     if (!header.test(affixText)) throw new Error("Unexpected hunspell-fi header");
@@ -133,8 +141,10 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   ];
 
   const paths = { aff: join(directory, `${locale}.aff`), dic: join(directory, `${locale}.dic`) };
+  if ((original.preserveAffix || original.tolerant) && words.some((word) => word.includes("/"))) {
+    throw new Error(`${locale} needs literal entries`);
+  }
   if (original.preserveAffix) {
-    if (words.some((word) => word.includes("/"))) throw new Error(`${locale} needs literal entries`);
     copyFileSync(join(root, "languages", locale, "original", original.aff), paths.aff);
   } else {
     writeFileSync(paths.aff, aff.join("\n"));

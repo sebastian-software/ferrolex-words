@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.2.0...v0.3.0) (2026-12-29)
+
+
+### Features
+
+* bring the full ferrolex dictionary catalog into ferrolex-words ([#28](https://github.com/sebastian-software/ferrolex-words/issues/28)) ([bacb11b](https://github.com/sebastian-software/ferrolex-words/commit/bacb11b885726fde04ac1870ed2a2182092e08f8))
+* package standalone German and English frequency tables ([#26](https://github.com/sebastian-software/ferrolex-words/issues/26)) ([e51b5a5](https://github.com/sebastian-software/ferrolex-words/commit/e51b5a5e57639a1f63042df6c42586d16d880615))
+
 ## [0.2.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.1.0...v0.2.0) (2026-12-29)
 
 

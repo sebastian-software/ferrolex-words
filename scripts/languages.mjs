@@ -104,9 +104,17 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     "",
   ];
 
+  // hunspell-fi 0.2 kept the Slovak builder's suggestion rules and language.
+  // Keep the numeric flags and every inflection rule from the original.
+  let affixText = language.aff.replace(/^SET .*$/m, "SET UTF-8");
+  if (locale === "fi_FI") {
+    const header = /^SET UTF-8\nTRY [^\n]+\nREP 52\n(?:REP [^\n]+\n){52}FLAG num\nLANG sk_SK\n/;
+    if (!header.test(affixText)) throw new Error("Unexpected hunspell-fi header");
+    affixText = affixText.replace(header, "SET UTF-8\nTRY ainteskloäuvrmjhpydögbfczwxåšžq\nFLAG num\nLANG fi_FI\n");
+  }
   const aff = [
     ...notice.map((line) => `# ${line}`.trimEnd()),
-    language.aff.replace(/^SET .*$/m, "SET UTF-8"),
+    affixText,
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [

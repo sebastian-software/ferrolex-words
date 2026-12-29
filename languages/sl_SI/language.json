@@ -1,0 +1,11 @@
+{
+  "name": "Slovenian",
+  "original": {
+    "aff": "sl_SI.aff",
+    "dic": "sl_SI.dic",
+    "encoding": "iso-8859-2",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/79195b017e6d70151337856c59e7d13d311d6630/sl_SI"
+  },
+  "license": "LGPL-2.1-only",
+  "changed": "2026-12-29"
+}

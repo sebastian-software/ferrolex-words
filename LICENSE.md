@@ -21,8 +21,21 @@ next to the original files.
 | `languages/sk_SK/original` | [GPL-2.0-only, LGPL-2.1-only or MPL-1.1](languages/sk_SK/original/README_en.txt) |
 | `languages/tr_TR/original` | [MPL-2.0](languages/tr_TR/original/LICENSE) |
 | `languages/sv_SE/original` | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt), adapted from [SALDO’s morphology](languages/sv_SE/original/SALDOM.txt) by Språkbanken, University of Gothenburg |
+| `languages/bg_BG/original` | [`GPL-2.0-only`](languages/bg_BG/original/COPYING) |
+| `languages/et_EE/original` | [`LGPL-2.1-only AND LicenseRef-EKI`](languages/et_EE/original/README_et_EE.txt) |
+| `languages/fi_FI/original` | [`CC0-1.0`](languages/fi_FI/original/README.md) |
+| `languages/hr_HR/original` | [`GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1`](languages/hr_HR/original/README_hr_HR.txt) |
+| `languages/lt_LT/original` | [`BSD-3-Clause`](languages/lt_LT/original/COPYING) |
+| `languages/lv_LV/original` | [`LGPL-2.1-or-later`](languages/lv_LV/original/README_lv_LV.txt) |
+| `languages/sl_SI/original` | [`LGPL-2.1-only`](languages/sl_SI/original/README_sl_SI.txt) |
 | Word additions, exclusions and tests | Same terms as the original word list (see below) |
 | Everything else                                           | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                                                                                                                                               |
+
+The Estonian archive includes the Institute of the Estonian Language agreement
+(`LicenseRef-EKI`) unchanged in `README_et_EE.txt`, alongside the LGPL terms for
+the MySpell adaptation. The institute asks users to notify it of use.
+For Slovenian we use LGPL 2.1, one of the licensing options in the upstream notice.
+Finnish follows [the original CC0 dedication](https://github.com/fginter/hunspell-fi/blob/659f1a8e87613f5f560b010b28e06e47b9e933f3/README.md#license).
 
 ## Our changes
 

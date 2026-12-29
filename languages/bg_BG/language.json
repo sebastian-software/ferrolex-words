@@ -1,0 +1,11 @@
+{
+  "name": "Bulgarian",
+  "original": {
+    "aff": "bg_BG.aff",
+    "dic": "bg_BG.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/79195b017e6d70151337856c59e7d13d311d6630/bg_BG"
+  },
+  "license": "GPL-2.0-only",
+  "changed": "2026-12-29"
+}

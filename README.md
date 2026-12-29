@@ -9,6 +9,7 @@ it is and adds the words that it lacks.
 
 | Language | Original                                                                           | Its last word update |
 | -------- | ---------------------------------------------------------------------------------- | -------------------- |
+| `bg_BG`  | [Bulgarian](languages/bg_BG/README.md), LibreOffice | unknown |
 | `cs_CZ`  | [Czech](languages/cs_CZ/README.md), Miroslav Pošta, LibreOffice | 2021 |
 | `de_AT`  | The Austrian edition of the one for `de_DE`                                        | 2017                 |
 | `de_CH`  | The Swiss edition of the one for `de_DE`                                           | 2017                 |
@@ -16,15 +17,21 @@ it is and adds the words that it lacks.
 | `en_GB`  | [English dictionaries by Marco A.G. Pinto][gb], also in LibreOffice                | 2026                 |
 | `en_US`  | [SCOWL][en]                                                                        | 2026                 |
 | `es_ES`  | [RLA-ES][es], also in LibreOffice                                                  | 2025                 |
+| `et_EE`  | [Estonian](languages/et_EE/README.md), LibreOffice | 2004 |
+| `fi_FI`  | [Finnish](languages/fi_FI/README.md), Filip Ginter, hunspell-fi 0.2 | 2023 |
 | `fr_FR`  | ["Dictionnaire classique" by Olivier R.][fr], also in LibreOffice                  | 2025                 |
+| `hr_HR`  | [Croatian](languages/hr_HR/README.md), LibreOffice | 2018 |
 | `it_IT`  | ["Dizionario italiano"][it] of Firefox, based on the one in LibreOffice            | 2026                 |
 | `lb_LU`  | [Luxembourgish](languages/lb_LU/README.md), Michel Weimerskirch and Sandra Souza Morais | 2023 |
+| `lt_LT`  | [Lithuanian](languages/lt_LT/README.md), LibreOffice | 2020 |
+| `lv_LV`  | [Latvian](languages/lv_LV/README.md), LibreOffice | 2020 |
 | `nb_NO`  | [Norwegian Bokmål](languages/nb_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
 | `nn_NO`  | [Norwegian Nynorsk](languages/nn_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
 | `sk_SK`  | [Slovak](languages/sk_SK/README.md), sk-spell, LibreOffice | 2024 |
+| `sl_SI`  | [Slovenian](languages/sl_SI/README.md), LibreOffice | unknown |
 | `sv_SE`  | [Swedish](languages/sv_SE/README.md), SALDO’s morphology, Språkbanken | 2017 |
 | `tr_TR`  | [Turkish](languages/tr_TR/README.md), Turkish Data Depository, LibreOffice | 2023 |
 
@@ -123,11 +130,15 @@ You need Node.js 24 or later and pnpm.
 pnpm install
 pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
+pnpm quality        # compare each original with its updated build
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
 pnpm typos de_DE    # list possible hidden typos for review (requires uv)
 pnpm package        # build release ZIPs and manifest.json (requires Python 3 and curl)
 ```
+
+`pnpm quality fi_FI et_EE` limits the comparison to selected locales. The
+[quality report](reviews/quality-2026-12-29.md) explains the counts and their limits.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a word.
 

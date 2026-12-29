@@ -1,0 +1,13 @@
+{
+  "name": "Finnish",
+  "original": {
+    "aff": "fi_FI.aff",
+    "dic": "fi_FI.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/fginter/hunspell-fi/releases/tag/0.2",
+    "sha256": "95ded62bc3de347c91d7c91e8d2abb2405e3475bfb7bf735070db11198131a81",
+    "attribution": "Adapted from Filip Ginter’s hunspell-fi 0.2. Replaced the Slovak language and suggestion settings."
+  },
+  "license": "CC0-1.0",
+  "changed": "2026-12-29"
+}

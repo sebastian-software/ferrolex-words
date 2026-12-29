@@ -28,7 +28,15 @@ for item, language in zip(files, languages):
         word_license = settings.get("wordLicense", settings["license"])
         assert f"License of the word additions (words.dic) and tests: {word_license}\n" in notice, path
         assert f"# License: {word_license}\n" in (language / "words.dic").read_text(), path
-        assert "CC0-1.0.txt" not in archive.namelist(), path
+        if language.name == "fi_FI":
+            assert settings["license"] == "CC0-1.0"
+            assert archive.read("CC0-1.0.txt") == Path("LICENSES/CC0-1.0.txt").read_bytes()
+            aff = archive.read("fi_FI.aff")
+            assert b"LANG fi_FI\n" in aff and b"LANG sk_SK" not in aff and b"\nREP " not in aff
+            upstream = (language / "original/fi_FI.aff").read_bytes()
+            assert aff.endswith(upstream.split(b"LANG sk_SK\n", 1)[1])
+        else:
+            assert "CC0-1.0.txt" not in archive.namelist(), path
         assert archive.read(language.name + ".aff")
         words = archive.read("words.dic")
         assert words and archive.read(language.name + ".dic").endswith(words), path

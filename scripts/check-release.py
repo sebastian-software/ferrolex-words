@@ -32,6 +32,12 @@ for item, language in zip(files, languages):
         assert archive.read(language.name + ".aff")
         words = archive.read("words.dic")
         assert words and archive.read(language.name + ".dic").endswith(words), path
+        if language.name == "sv_SE":
+            assert original["attribution"] in notice, path
+            assert original["origin"] in archive.read("SALDOM.txt").decode(), path
+            assert archive.read("CC-BY-4.0.txt") == Path("LICENSES/CC-BY-4.0.txt").read_bytes()
+            lines = archive.read("sv_SE.dic").splitlines()
+            assert int(lines[0]) == len(lines) - 1, path
         if language.name.startswith("de_"):
             for name in ("igerman98-20161207.tar.bz2", "frami-20170108.tar.bz2"):
                 assert archive.read(name) == (Path(".cache") / name).read_bytes()

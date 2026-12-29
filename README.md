@@ -25,6 +25,7 @@ it is and adds the words that it lacks.
 | `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
 | `sk_SK`  | [Slovak](languages/sk_SK/README.md), sk-spell, LibreOffice | 2024 |
+| `sv_SE`  | [Swedish](languages/sv_SE/README.md), SALDO’s morphology, Språkbanken | 2017 |
 | `tr_TR`  | [Turkish](languages/tr_TR/README.md), Turkish Data Depository, LibreOffice | 2023 |
 
 [de]: https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/de
@@ -36,10 +37,6 @@ it is and adds the words that it lacks.
 [nl]: https://github.com/OpenTaal/opentaal-hunspell/tree/1c22bc3d61b2735afee5f27a3499b7026cfcf661
 [pl]: https://sjp.pl/sl/ort/
 [pt]: https://addons.mozilla.org/firefox/addon/corretor/
-
-[Swedish](previews/sv_SE/README.md) is available for local testing with
-`pnpm check sv_SE`. It uses DSSO 2.42 and requires Python 3 and curl.
-It stays out of normal builds and releases pending source confirmation.
 
 ## Release files
 
@@ -57,7 +54,7 @@ spelling and has no count line. All three German ZIPs include the igerman98 and 
 languages/de_DE/
   README.md         what we add, with typical examples
   language.json     where the original comes from, and its license
-  original/         the original files, never changed
+  original/         upstream files or a reproducible conversion (Swedish)
   words.dic         our words
   removed.dic       only if needed: entries of the original that we leave out
   tests/            words that must be right or wrong, and typos with their correction

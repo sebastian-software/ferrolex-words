@@ -20,7 +20,7 @@ next to the original files.
 | `languages/nb_NO/original` and `languages/nn_NO/original` | [GPL-2.0-only](languages/nb_NO/original/COPYING) for the affixes. The lists include [CC BY 4.0](LICENSES/CC-BY-4.0.txt) and [CLARIN PUB +BY](languages/nb_NO/original/CLARIN-PUB-BY.html) data. See the [Bokmål](languages/nb_NO/original/README_NO.txt) and [Nynorsk](languages/nn_NO/original/README_NO.txt) credits. |
 | `languages/sk_SK/original` | [GPL-2.0-only, LGPL-2.1-only or MPL-1.1](languages/sk_SK/original/README_en.txt) |
 | `languages/tr_TR/original` | [MPL-2.0](languages/tr_TR/original/LICENSE) |
-| Swedish preview (`previews/sv_SE` words and tests) | [LGPL-3.0-only](LICENSES/LGPL-3.0-only.txt), like Göran Andersson’s [DSSO 2.42](reviews/sv_SE.md). The original is downloaded locally. |
+| `languages/sv_SE/original` | [CC-BY-4.0](LICENSES/CC-BY-4.0.txt), adapted from [SALDO’s morphology](languages/sv_SE/original/SALDOM.txt) by Språkbanken, University of Gothenburg |
 | Word additions, exclusions and tests | Same terms as the original word list (see below) |
 | Everything else                                           | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                                                                                                                                               |
 

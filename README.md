@@ -192,3 +192,11 @@ The 21 locales introduced in v0.3.0 now have 307 regression pairs, up from 55.
 The additional 12 per locale use the same three edits on accepted test words,
 with grapheme boundaries preserved. They test recovery from synthetic mistakes.
 They do not estimate how often people make those mistakes.
+
+## Learned spelling models
+
+The en_US, de_DE and de_AT archives include the matching language's
+`*.errors.tsv`, `*.freq.tsv` and `RANKING.md`. Keep them next to the affix
+and dictionary files to enable ranking in compatible Ferrolex versions.
+The release also offers the weights separately with sizes and SHA-256
+digests in the manifest's `models` array. See [training and credits](models/NOTICE.md).

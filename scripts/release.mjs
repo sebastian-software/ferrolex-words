@@ -49,13 +49,27 @@ try {
         copyFileSync(path, join(directory, name));
       }
     }
+    if (["en_US", "de_DE", "de_AT"].includes(locale)) {
+      const code = locale.slice(0, 2);
+      copyFileSync(`models/${code}.errors.tsv`, join(directory, code + ".errors.tsv"));
+      copyFileSync(`frequencies/${code}.freq.tsv`, join(directory, code + ".freq.tsv"));
+      copyFileSync("models/NOTICE.md", join(directory, "RANKING.md"));
+    }
     const name = locale + ".zip";
     const path = join(packages, name);
     execFileSync("python3", ["scripts/archive.py", directory, path]);
     const data = readFileSync(path);
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license });
   }
-  // Keep the tables separate so dictionary-only clients need no extra data.
+  const models = [];
+  for (const code of ["de", "en"]) {
+    if (!files.some((file) => ["de_AT.zip", "de_DE.zip", "en_US.zip"].includes(file.name) && file.name.startsWith(code))) continue;
+    const name = code + ".errors.tsv";
+    const data = readFileSync(join("models", name));
+    writeFileSync(join(packages, name), data);
+    models.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-SA-4.0" });
+  }
+  if (models.length) copyFileSync("models/NOTICE.md", join(packages, "RANKING.md"));
   for (const language of ["de", "en", "es", "fr", "it"]) {
     if (!files.some((file) => file.name.startsWith(language + "_"))) continue;
     const name = language + ".freq.tsv";
@@ -63,7 +77,7 @@ try {
     writeFileSync(join(packages, name), data);
     frequencies.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
   }
-  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies }, null, 2) + "\n");
+  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies, models }, null, 2) + "\n");
   rmSync(output, { recursive: true, force: true });
   renameSync(packages, output);
 } finally {

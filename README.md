@@ -3,14 +3,14 @@
 Spelling dictionaries for [ferrolex](https://github.com/sebastian-software/ferrolex) and other
 programs that read Hunspell files, brought up to date.
 
-[**Download v0.4.0**](https://github.com/sebastian-software/ferrolex-words/releases/tag/v0.4.0)
-· [Files and checksums](https://github.com/sebastian-software/ferrolex-words/releases/download/v0.4.0/manifest.json)
+[**Download v0.5.0**](https://github.com/sebastian-software/ferrolex-words/releases/tag/v0.5.0)
+· [Files and checksums](https://github.com/sebastian-software/ferrolex-words/releases/download/v0.5.0/manifest.json)
 · [Quality by locale](#quality-by-locale) · [Word frequencies](#optional-word-frequencies)
 
-The December 29, 2026 release includes **39 dictionaries** and **five optional
-frequency tables**. It updates Dutch to the March 2023 OpenTaal snapshot,
-extends Estonian and Swedish vocabulary and adds 252 typo tests across 21 locales.
-Spanish, French and Italian join German and English in the frequency data.
+Version 0.5.0 includes **39 dictionaries**, five frequency tables and
+German and English ranking models with context data. The current branch
+extends [word and pair counts](reviews/multilingual-ranking.md) to all
+35 language codes and adds standalone Italian and Czech pilot models.
 
 Many free dictionaries are good, but old. The German one that LibreOffice includes is from 2017:
 it does not know "Lockdown", "Chatbot", or "gendern". This repository keeps such a dictionary as
@@ -274,20 +274,14 @@ See [LICENSE.md](LICENSE.md) for the terms of each dictionary.
 
 ## Optional word frequencies
 
-Releases include separate tables for German, English, Spanish, French and Italian
-(`de.freq.tsv`, `en.freq.tsv`, `es.freq.tsv`, `fr.freq.tsv` and `it.freq.tsv`).
-The `frequencies` array in `manifest.json` records their sizes and SHA-256 digests.
-Each table covers a language across regions. These are counts from example sentences,
-so regional vocabulary, specialized terms and compounds can be underrepresented.
-A missing word says nothing about spelling validity.
+The current build produces one `<language>.freq.tsv` and one
+`<language>.pairs.tsv` for each of the 35 language codes. Regional variants
+share counts. The manifest records file sizes and SHA-256 digests under
+`frequencies` and `pairs`. The [coverage report](reviews/multilingual-ranking.md)
+lists table sizes and ranking results for all 39 dictionaries.
 
-| Language | Tokens with counts |
-| --- | ---: |
-| German | 66,505 |
-| English | 54,437 |
-| Spanish | 47,804 |
-| French | 54,352 |
-| Italian | 50,733 |
+Tatoeba example sentences can underrepresent regional vocabulary, specialized terms
+and compounds. A missing word says nothing about spelling validity.
 
 The [ranking experiment](https://github.com/sebastian-software/ferrolex/blob/03d7cc80036f4eb4817ba513de69bd7b89abc979/docs/catalog-quality.md#frequency-ranking)
 left the default order unchanged. Across Spanish, French and Italian, reordering
@@ -300,23 +294,21 @@ Keep all comment lines with the data for attribution. Other lines give one token
 a tab and its occurrence count. We normalize curly apostrophes, apply NFC and
 lowercase, retain internal apostrophes and omit tokens seen only once.
 
-For contextual ranking, `en.pairs.tsv` and `de.pairs.tsv` contain ordered pairs
+For contextual ranking, each `*.pairs.tsv` contains ordered pairs
 from the same exports. Each file starts with `# ferrolex-pairs-v1` and the
 language code. Keep the comment lines for attribution. Each remaining line
 contains the left token, right token and raw count, separated by tabs.
 Only whitespace may separate the tokens within a sentence. We keep pairs
 seen at least three times and sort by the two normalized tokens.
 
-The release manifest lists both files under `pairs`. Run
-`python3 scripts/frequencies.py .cache de en` to rebuild them alongside the
-single-word tables. Applications can load them on demand for pair lookups.
-Use zero for missing entries. Check the effect on your own text before
-enabling context, since raw counts depend on the corpus size and domain.
+Applications can load the tables on demand. Use zero for missing pairs.
+Check the effect on your own text before enabling context, since raw counts
+depend on the corpus size and domain.
 
 To refresh, download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
-as `.cache/<code>.bz2` using deu, eng, spa, fra and ita. To refresh just the three
-Romance languages, run `python3 scripts/frequencies.py .cache es fr it`. For all five, run
-`python3 scripts/frequencies.py .cache` from the repository root. The source URLs
+as `.cache/<code>.bz2` using the three-letter codes in [the generator](scripts/frequencies.py).
+Run `python3 scripts/frequencies.py .cache es fr it` for a subset or
+`python3 scripts/frequencies.py .cache` for the whole catalog. The source URLs
 are rolling exports. Compare the source hashes and Unicode versions in the headers
 when reproducing a snapshot. Packaging uses the checked-in tables offline.
 
@@ -337,3 +329,9 @@ digests in the manifest's `models` array. See [training and credits](models/NOTI
 
 Version 2 also scores shared prefixes, suffixes and vowel replacements.
 Older readers can continue using the original weights in the same archive.
+
+Italian and Czech v2 models are separate downloads. To try one with
+[ferrolex's multilingual ranker](https://github.com/sebastian-software/ferrolex/pull/397),
+place the matching `*.errors-v2.tsv` and `*.freq.tsv` beside the dictionary.
+The [independent tests](reviews/multilingual-ranking.md) explain why these
+weights are excluded from dictionary archives.

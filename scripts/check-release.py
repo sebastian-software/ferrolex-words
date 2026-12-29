@@ -60,8 +60,9 @@ for item, language in zip(files, languages):
             for name in ("igerman98-20161207.tar.bz2", "frami-20170108.tar.bz2"):
                 assert archive.read(name) == (Path(".cache") / name).read_bytes()
 
+codes = sorted({language.name[:2] for language in languages})
 tables = json.loads((output / "manifest.json").read_text())["frequencies"]
-assert [item["name"] for item in tables] == [f"{code}.freq.tsv" for code in ("de", "en", "es", "fr", "it")]
+assert [item["name"] for item in tables] == [f"{code}.freq.tsv" for code in codes]
 for item in tables:
     path = output / item["name"]
     data = path.read_bytes()
@@ -82,7 +83,7 @@ for item in tables:
     assert previous
 
 pairs = json.loads((output / "manifest.json").read_text())["pairs"]
-assert [item["name"] for item in pairs] == ["de.pairs.tsv", "en.pairs.tsv"]
+assert [item["name"] for item in pairs] == [f"{code}.pairs.tsv" for code in codes]
 for item in pairs:
     name = item["name"]
     data = (output / name).read_bytes()
@@ -101,7 +102,11 @@ for item in pairs:
     assert previous != ("", "")
 
 models = json.loads((output / "manifest.json").read_text())["models"]
-assert [item["name"] for item in models] == [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
+expected = [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
+assert [item["name"] for item in models] == expected + ["it.errors-v2.tsv", "cs.errors-v2.tsv"]
+for locale in ("cs_CZ", "it_IT"):
+    with ZipFile(output / (locale + ".zip")) as archive:
+        assert not any(".errors" in name for name in archive.namelist())
 for item in models:
     name = item["name"]
     data = (output / name).read_bytes()

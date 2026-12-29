@@ -3,19 +3,33 @@ import bz2
 from collections import Counter
 import hashlib
 from pathlib import Path
-import re
 import sys
 import unicodedata
 
-TOKEN = re.compile(r"[^\W\d_]+(?:'[^\W\d_]+)*")
+def tokens(text):
+    """Keep combining marks and internal apostrophes or joiners with their word."""
+    start = None
+    for i, char in enumerate(text):
+        if char.isalpha():
+            if start is None:
+                start = i
+        elif start is not None:
+            if unicodedata.category(char).startswith("M"):
+                continue
+            if char in "'\u200c\u200d" and text[i + 1:i + 2].isalpha():
+                continue
+            yield start, i
+            start = None
+    if start is not None:
+        yield start, len(text)
 
 
 def adjacent(text):
     previous = None
-    for match in TOKEN.finditer(text):
-        if previous and text[previous.end():match.start()].isspace():
-            yield previous.group(), match.group()
-        previous = match
+    for start, end in tokens(text):
+        if previous and text[previous[1]:start].isspace():
+            yield text[slice(*previous)], text[start:end]
+        previous = start, end
 
 
 def generate(path, language, code):
@@ -29,10 +43,11 @@ def generate(path, language, code):
                 raise ValueError(f"Unexpected language {lang}")
             if owner and owner != r"\N":
                 authors.add(owner)
+            if language == "tr":
+                sentence = sentence.replace("İ", "i").replace("I", "ı")
             text = unicodedata.normalize("NFC", sentence.replace("’", "'")).lower()
-            counts.update(TOKEN.findall(text))
-            if language in ("de", "en"):
-                pairs.update(adjacent(text))
+            counts.update(text[a:b] for a, b in tokens(text))
+            pairs.update(adjacent(text))
     write_table(path, language, code, authors, counts, "freq", "frequency", 2)
     if pairs:
         write_table(path, language, code, authors, pairs, "pairs", "pairs", 3)
@@ -56,7 +71,43 @@ def write_table(path, language, code, authors, counts, suffix, kind, minimum):
                 print(word, count, sep="\t", file=out)
 
 
-LANGUAGES = {"de": "deu", "en": "eng", "es": "spa", "fr": "fra", "it": "ita"}
+LANGUAGES = {
+    "ar": "ara",
+    "bg": "bul",
+    "bn": "ben",
+    "cs": "ces",
+    "da": "dan",
+    "de": "deu",
+    "el": "ell",
+    "en": "eng",
+    "es": "spa",
+    "et": "est",
+    "fa": "pes",
+    "fi": "fin",
+    "fr": "fra",
+    "hi": "hin",
+    "hr": "hrv",
+    "hu": "hun",
+    "id": "ind",
+    "it": "ita",
+    "ko": "kor",
+    "lb": "ltz",
+    "lt": "lit",
+    "lv": "lvs",
+    "nb": "nob",
+    "nl": "nld",
+    "nn": "nno",
+    "pl": "pol",
+    "pt": "por",
+    "ro": "ron",
+    "ru": "rus",
+    "sk": "slk",
+    "sl": "slv",
+    "sv": "swe",
+    "tr": "tur",
+    "uk": "ukr",
+    "vi": "vie",
+}
 
 
 if __name__ == "__main__":

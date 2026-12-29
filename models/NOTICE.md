@@ -24,3 +24,16 @@ additional training examples are generated edits of observed corrections.
 They follow the same credits and license as the original weights.
 Use the [version 2 reproduction commands](https://github.com/sebastian-software/ferrolex/blob/e0b17361b4c8aa92aad1229f7028b19b49a302ca/docs/suggestions.md#version-2-ranking)
 with the pinned dictionary and frequency inputs above.
+
+## Italian and Czech pilots
+
+Sebastian Software GmbH and contributors trained the standalone Italian and
+Czech v2 models on [MERLIN](https://hdl.handle.net/20.500.12124/59) by
+Wisniewski et al. (2014), EXMARaLDA v1.2, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+We selected unambiguous single-word orthographic corrections, excluded the
+dictionary regression vocabulary and fitted numerical weights on plain
+suggestion lists with Tatoeba counts. These models use no synthetic augmentation.
+The German and English training procedure above applies only to those two
+languages. The pilot weights are also distributed under CC BY-SA 4.0.
+
+[Reproduce the pilot training and evaluation](https://github.com/sebastian-software/ferrolex/blob/3d00a6ec29d881e085502f33b28f50bd9feccd4c/docs/multilingual-ranking.md).

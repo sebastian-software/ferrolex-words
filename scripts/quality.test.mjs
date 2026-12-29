@@ -29,3 +29,15 @@ assert list(tokens("el", ["τησ", "της", "όπωσ", "κόσμος"])) == [
 `;
   execFileSync("python3", ["-B", "-c", script], { cwd: import.meta.dirname });
 });
+
+test("bundled ranking uses the same US English cases and leaves plain builds separate", () => {
+  const output = execFileSync(process.execPath, ["scripts/quality.mjs", "--bundled", "en_US"], { encoding: "utf8" });
+  const [header, , plain, bundled] = output.trim().split("\n").map((row) => row.split("\t"));
+  assert.equal(plain[1], "updated");
+  assert.equal(bundled[1], "bundled");
+  assert.equal(bundled.length, header.length);
+  for (const field of ["valid", "invalid", "typos", "missed", "accepted_errors"]) {
+    assert.equal(bundled[header.indexOf(field)], plain[header.indexOf(field)]);
+  }
+  assert.ok(Number(bundled[header.indexOf("timeouts")]) >= 0);
+});

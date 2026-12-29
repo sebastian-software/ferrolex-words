@@ -90,6 +90,12 @@ Both dictionaries accept only literal additions in this build.
 
 ## Quality by locale
 
+We ran `@ferrolex/node` **0.7.0** on all 39 dictionary pairs without optional
+ranking files. Compared with 0.5.0 on the same 1,827 typos, first-place hits
+rose from **1,624 to 1,693** (88.9% to 92.7%). The target appeared anywhere
+in the list 39 more times. See the [per-locale comparison](reviews/ferrolex-0.7.0.md)
+for both versions and the separate measurements with ranking data.
+
 We checked the v0.4.0 dictionaries in three ways. Each answers a different question.
 
 - **Spelling.** The dictionaries accepted all 4,897 expected spellings and rejected
@@ -160,16 +166,22 @@ Run `pnpm quality` for the spelling tests and `pnpm quality --frequent` for
 common words (requires uv). The [sampling notes](reviews/quality-2026-12-29.md)
 describe normalization and capitalization. That report records the earlier test set.
 
-The correction columns use [ferrolex #386](https://github.com/sebastian-software/ferrolex/pull/386)
-with default ranking and [native Hunspell](https://github.com/hunspell/hunspell/commit/5c3bd54650936e0546b843f0d99be7fe8033a3a8).
-We repeated the [catalog comparison](https://github.com/sebastian-software/ferrolex/blob/03d7cc80036f4eb4817ba513de69bd7b89abc979/docs/catalog-quality.md)
-with the extracted v0.4.0 files for Dutch, Estonian and Swedish. The other 36
-dictionary pairs were byte-for-byte identical to v0.3.0. Both engines used the
-same files and test pairs. Timing can affect results.
+The ferrolex column uses the default 250 ms budget. No search on a built
+dictionary timed out. The [native Hunspell comparison](https://github.com/sebastian-software/ferrolex/blob/03d7cc80036f4eb4817ba513de69bd7b89abc979/docs/catalog-quality.md)
+uses [5c3bd546](https://github.com/hunspell/hunspell/commit/5c3bd54650936e0546b843f0d99be7fe8033a3a8).
+We retained those scores because the pairs and test inputs are unchanged.
 
-The local `pnpm quality` command uses the older `@ferrolex/node` 0.5.0.
-Its suggestion counts differ from the table above. In our run it ranked 1,624
-targets first and returned 1,763 somewhere in the list.
+### With the ranking files
+
+The current source tree adds ranking files to three archives after v0.4.0.
+On those 387 cases the intended correction appeared in 385 lists instead of
+381, but ranked first 343 times instead of 367. Across all 39 locales this
+gives **1,669 first** and **1,806 anywhere**. These regression cases target
+known vocabulary gaps. The result may differ on naturally occurring errors.
+
+Run `pnpm quality --bundled de_AT de_DE en_US` to compare the plain
+`updated` rows with the `bundled` rows. Version 0.7.0 reads the original
+`*.errors.tsv` and `*.freq.tsv` files. It does not use `*.errors-v2.tsv`.
 
 ## What is in a language
 
@@ -242,6 +254,7 @@ pnpm install
 pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
 pnpm quality        # compare each original with its updated build
+pnpm quality --bundled  # also score packages with ranking data
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
 pnpm typos de_DE    # list possible hidden typos for review (requires uv)

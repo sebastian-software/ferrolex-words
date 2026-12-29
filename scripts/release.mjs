@@ -4,7 +4,7 @@ import {
   copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
+import { buildLanguage, copyRankingFiles, readLanguage, wantedLocales } from "./languages.mjs";
 
 // Also pinned in ferrolex's crates/ferrolex-dictionaries/src/sources.rs.
 const germanSources = {
@@ -49,15 +49,7 @@ try {
         copyFileSync(path, join(directory, name));
       }
     }
-    if (["en_US", "de_DE", "de_AT"].includes(locale)) {
-      const code = locale.slice(0, 2);
-      for (const kind of ["errors", "errors-v2"]) {
-        const name = `${code}.${kind}.tsv`;
-        copyFileSync(join("models", name), join(directory, name));
-      }
-      copyFileSync(`frequencies/${code}.freq.tsv`, join(directory, code + ".freq.tsv"));
-      copyFileSync("models/NOTICE.md", join(directory, "RANKING.md"));
-    }
+    copyRankingFiles(locale, directory);
     const name = locale + ".zip";
     const path = join(packages, name);
     execFileSync("python3", ["scripts/archive.py", directory, path]);

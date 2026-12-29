@@ -56,7 +56,7 @@ try {
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license });
   }
   // Keep the tables separate so dictionary-only clients need no extra data.
-  for (const language of ["de", "en"]) {
+  for (const language of ["de", "en", "es", "fr", "it"]) {
     if (!files.some((file) => file.name.startsWith(language + "_"))) continue;
     const name = language + ".freq.tsv";
     const data = readFileSync(join("frequencies", name));

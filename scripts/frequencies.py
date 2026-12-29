@@ -37,7 +37,11 @@ def generate(path, language, code):
                 print(word, count, sep="\t", file=out)
 
 
+LANGUAGES = {"de": "deu", "en": "eng", "es": "spa", "fr": "fra", "it": "ita"}
+
+
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    for language, code in [("de", "deu"), ("en", "eng")]:
+    for language in sys.argv[2:] or LANGUAGES:
+        code = LANGUAGES[language]
         generate(directory / f"{code}.bz2", language, code)

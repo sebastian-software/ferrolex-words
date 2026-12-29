@@ -41,3 +41,24 @@ for item, language in zip(files, languages):
         if language.name.startswith("de_"):
             for name in ("igerman98-20161207.tar.bz2", "frami-20170108.tar.bz2"):
                 assert archive.read(name) == (Path(".cache") / name).read_bytes()
+
+tables = json.loads((output / "manifest.json").read_text())["frequencies"]
+assert [item["name"] for item in tables] == ["de.freq.tsv", "en.freq.tsv"]
+for item in tables:
+    path = output / item["name"]
+    data = path.read_bytes()
+    assert data == (Path("frequencies") / path.name).read_bytes()
+    assert item["size"] == len(data)
+    assert item["sha256"] == hashlib.sha256(data).hexdigest()
+    assert item["license"] == "CC-BY-2.0-FR"
+    lines = data.decode().splitlines()
+    assert lines[0] == "# ferrolex-frequency-v1 " + path.name[:2]
+    assert "Tatoeba" in lines[1] and "creativecommons.org/licenses/by/2.0/fr/" in lines[2]
+    previous = ""
+    for line in lines:
+        if line.startswith("#"):
+            continue
+        word, count = line.split("\t")
+        assert previous < word and word == word.lower() and int(count) >= 2, line
+        previous = word
+    assert previous

@@ -38,3 +38,9 @@ including the additions and tests in [v0.1.0](https://github.com/sebastian-softw
 remains available under that dedication. Public domain source material stays public domain.
 
 Distribute each built dictionary with its license texts, original credits and `NOTICE.txt`.
+
+The separate tables in `frequencies/` contain counts derived from the
+[Tatoeba contributors' detailed sentence exports](https://tatoeba.org/en/downloads)
+of December 26, 2026, under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
+Each table includes the source URL, digest and available sentence owner credits.
+Keep the headers with the tables. The counts omit singletons and combine case variants.

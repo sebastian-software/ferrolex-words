@@ -81,6 +81,14 @@ export function buildLanguage(language, directory = join(root, "dist", language.
 
   const [count, ...all] = language.dic.trimEnd().split("\n");
   const lines = all.filter((line) => !language.removed.includes(line));
+  // Block specific invalid splits without disabling hyphenated words in Romanian.
+  const forbidden = language.forbidden ?? [];
+  if (forbidden.length) {
+    if (locale !== "ro_RO" || /^FORBIDDENWORD\s|^[SP]FX !\s/m.test(language.aff) || /\/[^\s]*!/u.test(language.dic)) {
+      throw new Error(`Cannot reserve the ! flag for ${locale}`);
+    }
+    lines.push(...forbidden.map((word) => `${word}/!`));
+  }
   const words = [...(language.included?.words ?? []), ...language.words];
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
@@ -95,7 +103,8 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `Copyright ${changed.slice(0, 4)} Sebastian Software GmbH and contributors for their changes`,
     "https://github.com/sebastian-software/ferrolex-words",
     `Changed on ${changed}:`,
-    `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
+    `the encoding is UTF-8, and the word list has ${words.length + forbidden.length} more entries.`,
+    ...(forbidden.length ? [`Forbidden spellings: ${forbidden.join(", ")}`] : []),
     ...(original.preserveAffix ? ["The original affix file is unchanged."] : []),
     ...(locale === "bn_BD" ? ["Input conversion accepts decomposed Bengali letters with nukta."] : []),
     ...(original.tolerant ? ["Use tolerant import for this dictionary."] : []),
@@ -127,6 +136,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   const aff = [
     ...notice.map((line) => `# ${line}`.trimEnd()),
     affixText,
+    ...(forbidden.length ? ["FORBIDDENWORD !", ""] : []),
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [

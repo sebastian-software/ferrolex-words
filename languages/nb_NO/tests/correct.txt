@@ -1,3 +1,6 @@
 nettbutikkene
 språkmodeller
 selfien
+nettbutikkens
+språkmodellens
+selfiens

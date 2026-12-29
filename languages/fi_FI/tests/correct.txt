@@ -46,3 +46,5 @@ kielimallien
 koronarokotetta
 koronarokotteita
 tekoälymallia
+koronarokotteiden
+tekoälymalleja

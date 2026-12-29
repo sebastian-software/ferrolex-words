@@ -10,7 +10,7 @@ programs that read Hunspell files, brought up to date.
 Version 0.5.0 includes **39 dictionaries**, five frequency tables and
 German and English ranking models with context data. The current branch
 extends [word and pair counts](reviews/multilingual-ranking.md) to all
-35 language codes and adds standalone pilot models for Italian, Czech, Polish, Slovak and Turkish.
+35 language codes and adds standalone pilot models for Italian, Czech, French, Polish, Russian, Slovak, Spanish and Turkish.
 
 Many free dictionaries are good, but old. The German one that LibreOffice includes is from 2017:
 it does not know "Lockdown", "Chatbot", or "gendern". This repository keeps such a dictionary as
@@ -338,13 +338,14 @@ weights are excluded from dictionary archives.
 
 ### Synthetic pilots
 
-[Polish, Slovak and Turkish](reviews/catalog-pilots.md) passed our screening
-on dictionary tests, synthetic typos and LibreOffice AutoCorrect entries.
-The remaining 28 language models stay out of releases. No dictionary ZIP
-enables synthetic ranking by default.
+[French, Polish, Russian, Spanish and Turkish](reviews/calibration.md) passed
+a second screen on previously unused examples. Slovak retains its original
+[experimental weights](reviews/catalog-pilots.md) because no new eligible
+examples were available. All six models are separate downloads. No dictionary
+ZIP enables these models by default.
 
-To try a pilot, place the matching `pl.errors-v2.tsv` and `pl.freq.tsv`
-beside `pl_PL.aff` and `pl_PL.dic`, or use `sk` with `sk_SK` and `tr` with
-`tr_TR`. Use a [Ferrolex build with synthetic pilot support](https://github.com/sebastian-software/ferrolex/pull/402). Keep the
-frequency headers and [model credits](models/NOTICE.md). The pilots
+To try a pilot, place the matching files beside the dictionary. For example,
+use `es.errors-v2.tsv` and `es.freq.tsv` with `es_ES.aff` and `es_ES.dic`.
+Use a [Ferrolex build with synthetic pilot support](https://github.com/sebastian-software/ferrolex/pull/402).
+Keep the frequency headers and [model credits](models/NOTICE.md). The pilots
 only reorder existing suggestions and ignore context pairs.

@@ -58,14 +58,17 @@ try {
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license });
   }
   const models = [];
-  // Keep the pilots standalone until they pass independent evaluations.
+  // Pilots are separate downloads. Each language keeps its source license.
+  const synthetic = {
+    es: ["es_ES"], fr: ["fr_FR"], pl: ["pl_PL"], ru: ["ru_RU"], sk: ["sk_SK"], tr: ["tr_TR"],
+  };
   for (const [code, locales] of Object.entries({
     de: ["de_DE", "de_AT"], en: ["en_US"], it: ["it_IT"], cs: ["cs_CZ"],
-    pl: ["pl_PL"], sk: ["sk_SK"], tr: ["tr_TR"],
+    ...synthetic,
   })) {
     if (!files.some((file) => locales.includes(file.name.slice(0, -4)))) continue;
     const kinds = ["de", "en"].includes(code) ? ["errors", "errors-v2"] : ["errors-v2"];
-    const license = ["pl", "sk", "tr"].includes(code) ? "CC-BY-2.0-FR" : "CC-BY-SA-4.0";
+    const license = Object.hasOwn(synthetic, code) ? "CC-BY-2.0-FR" : "CC-BY-SA-4.0";
     for (const kind of kinds) {
       const name = `${code}.${kind}.tsv`;
       const data = readFileSync(join("models", name));

@@ -1,4 +1,6 @@
-# Screening 31 synthetic spelling models
+# Initial screen of 31 synthetic spelling models
+
+These are the initial results before [calibration and additional evaluation](calibration.md).
 
 Polish, Slovak and Turkish qualify for separate downloads. Across their
 731 eligible LibreOffice AutoCorrect entries, the correct first suggestion
@@ -9,7 +11,7 @@ Across all 32 locales, the models improved dictionary first-place hits from
 947 to 976 out of 1,046 and synthetic hits from 3,073 to 3,797 out of 4,087.
 On the external screen they fell from 3,244 to 3,005 out of 4,321. For
 example, Persian gained three dictionary hits but lost 106 external hits.
-The 28 other models can be reproduced locally and stay out of releases.
+The initial screen withheld 28 models.
 
 ## Per-locale results
 

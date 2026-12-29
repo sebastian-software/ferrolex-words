@@ -103,10 +103,10 @@ for item in pairs:
 
 models = json.loads((output / "manifest.json").read_text())["models"]
 expected = [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
-synthetic = ("pl", "sk", "tr")
+synthetic = ("es", "fr", "pl", "ru", "sk", "tr")
 expected.extend(f"{code}.errors-v2.tsv" for code in ("it", "cs", *synthetic))
 assert [item["name"] for item in models] == expected
-for locale in ("cs_CZ", "it_IT", "pl_PL", "sk_SK", "tr_TR"):
+for locale in ("cs_CZ", "it_IT", "es_ES", "fr_FR", "pl_PL", "ru_RU", "sk_SK", "tr_TR"):
     with ZipFile(output / (locale + ".zip")) as archive:
         assert not any(".errors" in name for name in archive.namelist())
 for item in models:

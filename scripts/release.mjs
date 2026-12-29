@@ -20,6 +20,7 @@ try {
   const packages = join(staging, "packages");
   mkdirSync(packages);
   const files = [];
+  const frequencies = [];
   for (const locale of new Set(wantedLocales().sort())) {
     const language = readLanguage(locale);
     const directory = join(staging, locale);
@@ -48,7 +49,15 @@ try {
     const data = readFileSync(path);
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license });
   }
-  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files }, null, 2) + "\n");
+  // Keep the tables separate so dictionary-only clients need no extra data.
+  for (const language of ["de", "en"]) {
+    if (!files.some((file) => file.name.startsWith(language + "_"))) continue;
+    const name = language + ".freq.tsv";
+    const data = readFileSync(join("frequencies", name));
+    writeFileSync(join(packages, name), data);
+    frequencies.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
+  }
+  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies }, null, 2) + "\n");
   rmSync(output, { recursive: true, force: true });
   renameSync(packages, output);
 } finally {

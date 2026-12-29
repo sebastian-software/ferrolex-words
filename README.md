@@ -136,3 +136,22 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a word.
 Sebastian Software GmbH and contributors maintain the additions. Each language’s additions
 and tests follow the license of its original word list. Earlier CC0 dedications remain in effect.
 See [LICENSE.md](LICENSE.md) for the terms of each dictionary.
+
+## Optional word frequencies
+
+Releases include `de.freq.tsv` and `en.freq.tsv` alongside the dictionary archives.
+The `frequencies` array in `manifest.json` records their sizes and SHA-256 digests.
+Each table covers a language across regions. These are counts from example sentences,
+so regional vocabulary, specialized terms and compounds can be underrepresented.
+A missing word says nothing about spelling validity.
+
+Each UTF-8 table starts with `# ferrolex-frequency-v1` and the language code.
+Keep all comment lines with the data for attribution. Other lines give one token,
+a tab and its occurrence count. We normalize curly apostrophes, apply NFC and
+lowercase, retain internal apostrophes and omit tokens seen only once.
+
+To refresh, download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
+for German and English as `.cache/deu.bz2` and `.cache/eng.bz2`. Run
+`python3 scripts/frequencies.py .cache` from the repository root. The source URLs
+are rolling exports. Compare the source hashes and Unicode versions in the headers
+when reproducing a snapshot. Packaging uses the checked-in tables offline.

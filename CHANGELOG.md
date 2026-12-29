@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.3.0...v0.4.0) (2026-12-29)
+
+
+### Features
+
+* add Spanish, French and Italian frequencies and expand dictionary tests ([#29](https://github.com/sebastian-software/ferrolex-words/issues/29)) ([dcab740](https://github.com/sebastian-software/ferrolex-words/commit/dcab7407f4543a8d34ff8adcf3282f0518e44b4f))
+
 ## [0.3.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.2.0...v0.3.0) (2026-12-29)
 
 

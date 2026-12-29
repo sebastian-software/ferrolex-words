@@ -80,3 +80,25 @@ for item in tables:
         assert previous < word and word == word.lower() and int(count) >= 2, line
         previous = word
     assert previous
+
+models = json.loads((output / "manifest.json").read_text())["models"]
+assert [item["name"] for item in models] == ["de.errors.tsv", "en.errors.tsv"]
+for item in models:
+    name = item["name"]
+    data = (output / name).read_bytes()
+    assert data == (Path("models") / name).read_bytes()
+    assert item["size"] == len(data) and item["sha256"] == hashlib.sha256(data).hexdigest()
+    assert item["license"] == "CC-BY-SA-4.0"
+    header, weights, *edits = data.decode().splitlines()
+    assert header == "ferrolex-errors-v1\t" + name[:2]
+    assert len(weights.split("\t")) == 10 and edits
+    assert all(abs(float(v)) <= 1e6 for v in weights.split("\t"))
+    seen = set()
+    for row in edits:
+        source, typed, value = row.split("\t")
+        assert source != typed and (source, typed) not in seen and abs(float(value)) <= 1e6
+        seen.add((source, typed))
+for locale in ("en_US", "de_DE", "de_AT"):
+    with ZipFile(output / (locale + ".zip")) as archive:
+        for name in (locale[:2] + ".errors.tsv", locale[:2] + ".freq.tsv", "RANKING.md"):
+            assert archive.read(name) == (output / name).read_bytes()

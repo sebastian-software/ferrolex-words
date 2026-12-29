@@ -300,3 +300,11 @@ It selects 100 common accepted words per Romance language from wordfreq 3.1.1,
 excludes existing typo pairs and introduces a swap, deletion or duplication.
 The sample favors frequent targets by design. Keep it separate from the
 regression scores. The release includes neither wordfreq nor these cases.
+
+## Learned spelling models
+
+The en_US, de_DE and de_AT archives include the matching language's
+`*.errors.tsv`, `*.freq.tsv` and `RANKING.md`. Keep them next to the affix
+and dictionary files to enable ranking in compatible Ferrolex versions.
+The release also offers the weights separately with sizes and SHA-256
+digests in the manifest's `models` array. See [training and credits](models/NOTICE.md).

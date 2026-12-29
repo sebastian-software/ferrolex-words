@@ -1,6 +1,6 @@
 # Dutch: what we add
 
-The original is the dictionary of [OpenTaal](https://www.opentaal.org), version 2.20.23 of 2022. LibreOffice
+The original is the dictionary of [OpenTaal](https://www.opentaal.org), version 2.20.23 from March 2023. LibreOffice
 has a slightly older version. It is large, follows the official spelling, and builds compounds from
 their parts, so it accepts most long words. It often lacks the parts themselves: names of medicines, animals,
 and rocks, and words that are younger than about 2018.
@@ -16,7 +16,7 @@ and rocks, and words that are younger than about 2018.
 | The years of COVID-19       | `covid-19`, `coronapas`, `lockdownmaatregel`, `boostercampagne`               |
 | Society and climate         | `lhbti'er`, `non-binaire`, `femicide`, `neurodivergent`, `koolstofvoetafdruk` |
 | Colloquial and vulgar words | `shitstorm`, `takkezooi`, `kontkruiper`, `toetsenbordridder`, `bitchy`        |
-| Political catchwords        | `deugpronker`, `complotwappie`, `klimaatdrammer`, `gutmensch`                 |
+| Political catchwords        | `deugpronker`, `complotwappie`, `gutmensch`                 |
 | Medicines                   | `omeprazol`, `metformine`, `atorvastatine`, `semaglutide`                     |
 | Medicine                    | `glioblastoom`, `trombocyt`, `trombocytopenie`, `microbioom`                  |
 | Animals and plants          | `clownvis`, `labradoodle`, `spinosaurus`, `reuzenberenklauw`, `bosandoorn`    |

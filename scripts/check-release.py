@@ -61,7 +61,7 @@ for item, language in zip(files, languages):
                 assert archive.read(name) == (Path(".cache") / name).read_bytes()
 
 tables = json.loads((output / "manifest.json").read_text())["frequencies"]
-assert [item["name"] for item in tables] == ["de.freq.tsv", "en.freq.tsv"]
+assert [item["name"] for item in tables] == [f"{code}.freq.tsv" for code in ("de", "en", "es", "fr", "it")]
 for item in tables:
     path = output / item["name"]
     data = path.read_bytes()

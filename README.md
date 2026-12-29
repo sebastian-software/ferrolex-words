@@ -35,7 +35,7 @@ it is and adds the words that it lacks.
 | `lt_LT`  | [Lithuanian](languages/lt_LT/README.md), LibreOffice | 2020 |
 | `lv_LV`  | [Latvian](languages/lv_LV/README.md), LibreOffice | 2020 |
 | `nb_NO`  | [Norwegian Bokmål](languages/nb_NO/README.md), Lars Bungum, LibreOffice | 2026 |
-| `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2022                 |
+| `nl_NL`  | [OpenTaal][nl], also in LibreOffice                                                | 2023                 |
 | `nn_NO`  | [Norwegian Nynorsk](languages/nn_NO/README.md), Lars Bungum, LibreOffice | 2026 |
 | `pl_PL`  | [sjp.pl][pl], also in LibreOffice                                                  | 2026                 |
 | `pt_BR`  | ["Corretor Ortográfico"][pt] of Firefox                                            | 2025                 |
@@ -162,7 +162,8 @@ See [LICENSE.md](LICENSE.md) for the terms of each dictionary.
 
 ## Optional word frequencies
 
-Releases include `de.freq.tsv` and `en.freq.tsv` alongside the dictionary archives.
+Releases include separate tables for German, English, Spanish, French and Italian
+(`de.freq.tsv`, `en.freq.tsv`, `es.freq.tsv`, `fr.freq.tsv` and `it.freq.tsv`).
 The `frequencies` array in `manifest.json` records their sizes and SHA-256 digests.
 Each table covers a language across regions. These are counts from example sentences,
 so regional vocabulary, specialized terms and compounds can be underrepresented.
@@ -174,7 +175,20 @@ a tab and its occurrence count. We normalize curly apostrophes, apply NFC and
 lowercase, retain internal apostrophes and omit tokens seen only once.
 
 To refresh, download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
-for German and English as `.cache/deu.bz2` and `.cache/eng.bz2`. Run
+as `.cache/<code>.bz2` using deu, eng, spa, fra and ita. To refresh just the three
+Romance languages, run `python3 scripts/frequencies.py .cache es fr it`. For all five, run
 `python3 scripts/frequencies.py .cache` from the repository root. The source URLs
 are rolling exports. Compare the source hashes and Unicode versions in the headers
 when reproducing a snapshot. Packaging uses the checked-in tables offline.
+
+For a separate ranking experiment, run
+`node scripts/frequency-cases.mjs > .cache/frequent.tsv` with Node 24 and uv.
+It selects 100 common accepted words per Romance language from wordfreq 3.1.1,
+excludes existing typo pairs and introduces a swap, deletion or duplication.
+The sample favors frequent targets by design. Keep it separate from the
+regression scores. The release includes neither wordfreq nor these cases.
+
+The 21 locales introduced in v0.3.0 now have 307 regression pairs, up from 55.
+The additional 12 per locale use the same three edits on accepted test words,
+with grapheme boundaries preserved. They test recovery from synthetic mistakes.
+They do not estimate how often people make those mistakes.

@@ -24,6 +24,7 @@ try {
   mkdirSync(packages);
   const files = [];
   const frequencies = [];
+  const pairs = [];
   for (const locale of new Set(wantedLocales().sort())) {
     const language = readLanguage(locale);
     const directory = join(staging, locale);
@@ -69,12 +70,18 @@ try {
   if (models.length) copyFileSync("models/NOTICE.md", join(packages, "RANKING.md"));
   for (const language of ["de", "en", "es", "fr", "it"]) {
     if (!files.some((file) => file.name.startsWith(language + "_"))) continue;
+    if (["en", "de"].includes(language)) {
+      const name = language + ".pairs.tsv";
+      const data = readFileSync(join("frequencies", name));
+      writeFileSync(join(packages, name), data);
+      pairs.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
+    }
     const name = language + ".freq.tsv";
     const data = readFileSync(join("frequencies", name));
     writeFileSync(join(packages, name), data);
     frequencies.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
   }
-  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies, models }, null, 2) + "\n");
+  writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies, pairs, models }, null, 2) + "\n");
   rmSync(output, { recursive: true, force: true });
   renameSync(packages, output);
 } finally {

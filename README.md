@@ -300,6 +300,19 @@ Keep all comment lines with the data for attribution. Other lines give one token
 a tab and its occurrence count. We normalize curly apostrophes, apply NFC and
 lowercase, retain internal apostrophes and omit tokens seen only once.
 
+For contextual ranking, `en.pairs.tsv` and `de.pairs.tsv` contain ordered pairs
+from the same exports. Each file starts with `# ferrolex-pairs-v1` and the
+language code. Keep the comment lines for attribution. Each remaining line
+contains the left token, right token and raw count, separated by tabs.
+Only whitespace may separate the tokens within a sentence. We keep pairs
+seen at least three times and sort by the two normalized tokens.
+
+The release manifest lists both files under `pairs`. Run
+`python3 scripts/frequencies.py .cache de en` to rebuild them alongside the
+single-word tables. Applications can load them on demand for pair lookups.
+Use zero for missing entries. Check the effect on your own text before
+enabling context, since raw counts depend on the corpus size and domain.
+
 To refresh, download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
 as `.cache/<code>.bz2` using deu, eng, spa, fra and ita. To refresh just the three
 Romance languages, run `python3 scripts/frequencies.py .cache es fr it`. For all five, run
@@ -317,7 +330,7 @@ regression scores. The release includes neither wordfreq nor these cases.
 ## Learned spelling models
 
 The en_US, de_DE and de_AT archives include the matching language's
-`*.errors.tsv`, `*.errors-v2.tsv`, `*.freq.tsv` and `RANKING.md`. Keep them next to the affix
+`*.errors.tsv`, `*.errors-v2.tsv`, `*.freq.tsv`, `*.pairs.tsv` and `RANKING.md`. Keep them next to the affix
 and dictionary files to enable ranking in compatible Ferrolex versions.
 The release also offers the weights separately with sizes and SHA-256
 digests in the manifest's `models` array. See [training and credits](models/NOTICE.md).

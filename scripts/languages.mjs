@@ -194,8 +194,10 @@ export function copyRankingFiles(locale, directory) {
     const name = `${code}.${kind}.tsv`;
     copyFileSync(join(root, "models", name), join(directory, name));
   }
-  const freq = `${code}.freq.tsv`;
-  copyFileSync(join(root, "frequencies", freq), join(directory, freq));
+  for (const kind of ["freq", "pairs"]) {
+    const name = `${code}.${kind}.tsv`;
+    copyFileSync(join(root, "frequencies", name), join(directory, name));
+  }
   copyFileSync(join(root, "models", "NOTICE.md"), join(directory, "RANKING.md"));
   return true;
 }

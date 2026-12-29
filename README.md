@@ -304,7 +304,10 @@ regression scores. The release includes neither wordfreq nor these cases.
 ## Learned spelling models
 
 The en_US, de_DE and de_AT archives include the matching language's
-`*.errors.tsv`, `*.freq.tsv` and `RANKING.md`. Keep them next to the affix
+`*.errors.tsv`, `*.errors-v2.tsv`, `*.freq.tsv` and `RANKING.md`. Keep them next to the affix
 and dictionary files to enable ranking in compatible Ferrolex versions.
 The release also offers the weights separately with sizes and SHA-256
 digests in the manifest's `models` array. See [training and credits](models/NOTICE.md).
+
+Version 2 also scores shared prefixes, suffixes and vowel replacements.
+Older readers can continue using the original weights in the same archive.

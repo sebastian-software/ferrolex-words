@@ -82,7 +82,7 @@ for item in tables:
     assert previous
 
 models = json.loads((output / "manifest.json").read_text())["models"]
-assert [item["name"] for item in models] == ["de.errors.tsv", "en.errors.tsv"]
+assert [item["name"] for item in models] == [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
 for item in models:
     name = item["name"]
     data = (output / name).read_bytes()
@@ -90,8 +90,9 @@ for item in models:
     assert item["size"] == len(data) and item["sha256"] == hashlib.sha256(data).hexdigest()
     assert item["license"] == "CC-BY-SA-4.0"
     header, weights, *edits = data.decode().splitlines()
-    assert header == "ferrolex-errors-v1\t" + name[:2]
-    assert len(weights.split("\t")) == 10 and edits
+    version = 2 if name.endswith(".errors-v2.tsv") else 1
+    assert header == f"ferrolex-errors-v{version}\t" + name[:2]
+    assert len(weights.split("\t")) == (13 if version == 2 else 10) and edits
     assert all(abs(float(v)) <= 1e6 for v in weights.split("\t"))
     seen = set()
     for row in edits:
@@ -100,5 +101,5 @@ for item in models:
         seen.add((source, typed))
 for locale in ("en_US", "de_DE", "de_AT"):
     with ZipFile(output / (locale + ".zip")) as archive:
-        for name in (locale[:2] + ".errors.tsv", locale[:2] + ".freq.tsv", "RANKING.md"):
+        for name in (locale[:2] + ".errors.tsv", locale[:2] + ".errors-v2.tsv", locale[:2] + ".freq.tsv", "RANKING.md"):
             assert archive.read(name) == (output / name).read_bytes()

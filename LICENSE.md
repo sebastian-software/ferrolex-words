@@ -72,4 +72,6 @@ of December 26, 2026, under [CC BY 2.0 France](https://creativecommons.org/licen
 Each table includes the source URL, digest and available sentence owner credits.
 Keep the headers with the tables. The counts omit singletons and combine case variants.
 
-The spelling error weights in `models/` use [CC BY-SA 4.0](models/NOTICE.md).
+The Polish, Slovak and Turkish synthetic weights use CC BY 2.0 France.
+The English, German, Italian and Czech weights use CC BY-SA 4.0.
+See [model credits and redistribution terms](models/NOTICE.md).

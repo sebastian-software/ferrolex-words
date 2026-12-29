@@ -185,3 +185,19 @@ export function buildLanguage(language, directory = join(root, "dist", language.
 function entries(text) {
   return text.split(/\r?\n/).filter((line) => line !== "" && !line.startsWith("#"));
 }
+
+/** Use the same ranking data for release archives and quality measurements. */
+export function copyRankingFiles(locale, directory) {
+  if (!["en_US", "de_DE", "de_AT"].includes(locale)) return false;
+  const code = locale.slice(0, 2);
+  for (const kind of ["errors", "errors-v2"]) {
+    const name = `${code}.${kind}.tsv`;
+    copyFileSync(join(root, "models", name), join(directory, name));
+  }
+  for (const kind of ["freq", "pairs"]) {
+    const name = `${code}.${kind}.tsv`;
+    copyFileSync(join(root, "frequencies", name), join(directory, name));
+  }
+  copyFileSync(join(root, "models", "NOTICE.md"), join(directory, "RANKING.md"));
+  return true;
+}

@@ -1,4 +1,3 @@
-import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
@@ -11,19 +10,12 @@ import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
 
-// Previews require an explicit locale and never enter a release.
-const previews = new Set(["sv_SE"]);
-
-export function languageDirectory(locale) {
-  return join(root, previews.has(locale) ? "previews" : "languages", locale);
-}
-
-export function wantedLocales(wanted = process.argv.slice(2), { release = false } = {}) {
+/** The locales in the arguments of the program, or all of them. */
+export function wantedLocales(wanted = process.argv.slice(2)) {
   const all = readdirSync(join(root, "languages"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
-  if (!release && wanted.length) all.push(...previews);
   const unknown = wanted.filter((locale) => !all.includes(locale));
   if (unknown.length > 0) throw new Error(`there is no language ${unknown.join(", ")}`);
   return wanted.length > 0 ? wanted : all;
@@ -31,10 +23,7 @@ export function wantedLocales(wanted = process.argv.slice(2), { release = false 
 
 /** Reads the original dictionary of a language, our words, and the tests. */
 export function readLanguage(locale) {
-  const directory = languageDirectory(locale);
-  if (previews.has(locale)) {
-    execFileSync("python3", [join(directory, "prepare.py")], { stdio: "inherit" });
-  }
+  const directory = join(root, "languages", locale);
   const read = (path) => readFileSync(join(directory, path), "utf8");
   const { original, include, ...settings } = JSON.parse(read("language.json"));
   const decoder = new TextDecoder(original.encoding, { fatal: true });
@@ -97,7 +86,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     !/^ICONV /m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
 
   const notice = [
-    `This is a changed version of ${original.aff} and ${original.dic} from`,
+    original.attribution ?? `This is a changed version of ${original.aff} and ${original.dic} from`,
     original.origin,
     "",
     "Authors of the changes: Sebastian Software GmbH and contributors",
@@ -111,9 +100,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
       : []),
     `License of the changed version: ${license}`,
     `License of the word additions (words.dic) and tests: ${language.wordLicense ?? license}`,
-    ...(previews.has(locale)
-      ? ["Local preview only. Source review is pending. Do not redistribute this build."]
-      : ["Earlier CC0 dedications and public domain material remain unaffected."]),
+    "Earlier CC0 dedications and public domain material remain unaffected.",
     "",
   ];
 
@@ -123,8 +110,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    // DSSO 2.42 undercounts its entries. Keep the archived input intact.
-    (locale === "sv_SE" ? lines.length : Number(count) + lines.length - all.length) + words.length,
+    Number(count) + lines.length - all.length + words.length,
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
@@ -137,7 +123,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   writeFileSync(paths.aff, aff.join("\n"));
   writeFileSync(paths.dic, dic.join("\n"));
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
-  const originals = join(languageDirectory(locale), "original");
+  const originals = join(root, "languages", locale, "original");
   for (const file of readdirSync(originals)) {
     if (file !== original.aff && file !== original.dic) {
       copyFileSync(join(originals, file), join(directory, file));

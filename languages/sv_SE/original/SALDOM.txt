@@ -1,0 +1,13 @@
+Språkbanken (2017). SALDO's morphology (updated 2017-09-19). [Data set].
+Enriched and distributed by Språkbanken, University of Gothenburg.
+https://doi.org/10.23695/agcm-ny22
+https://sprakbanken.se/en/resources/saldom
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+See CC-BY-4.0.txt for the license text.
+
+Sebastian Software GmbH and contributors, 2026-12-29
+We extracted single words and hyphenated forms, omitted compound stems and
+parts of phrases, removed duplicates and converted the result to Hunspell.
+We wrote the affix file and added contemporary vocabulary in words.dic.

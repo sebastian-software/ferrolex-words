@@ -1,0 +1,5 @@
+SET UTF-8
+# Språkbanken (2017), SALDO's morphology, https://doi.org/10.23695/agcm-ny22
+# Selected word forms converted to Hunspell by Sebastian Software GmbH, CC BY 4.0.
+LANG sv_SE
+TRY eanrtsildomkgvhfupäbcåöyjxwzq

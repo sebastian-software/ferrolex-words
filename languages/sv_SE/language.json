@@ -1,0 +1,14 @@
+{
+  "name": "Swedish",
+  "original": {
+    "aff": "sv_SE.aff",
+    "dic": "sv_SE.dic",
+    "encoding": "utf-8",
+    "origin": "https://doi.org/10.23695/agcm-ny22",
+    "attribution": "Adapted from Språkbanken (2017), SALDO’s morphology, University of Gothenburg. See SALDOM.txt.",
+    "download": "https://svn.spraakbanken.gu.se/sb-arkiv/pub/lmf/saldom/saldom.xml",
+    "sha256": "8e484c61722e6ac1b40812aa09d9bea56852c178a95754d7406e752943ea05b2"
+  },
+  "license": "CC-BY-4.0",
+  "changed": "2026-12-29"
+}

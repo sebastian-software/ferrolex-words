@@ -1,10 +1,15 @@
 # Swedish dictionary sources
 
-Reviewed on 2026-12-28 for [#15](https://github.com/sebastian-software/ferrolex-words/issues/15).
-Keep Swedish out of the release until we can document the source and redistribution
-terms. The shortest route is the original DSSO 2.42 package and our own additions.
+For [#15](https://github.com/sebastian-software/ferrolex-words/issues/15) we chose
+[Språkbanken’s SALDOM](https://sprakbanken.se/en/resources/saldom) on 2026-12-29.
+The university publishes the morphology data under CC BY 4.0. We convert the
+[2017 snapshot](https://doi.org/10.23695/agcm-ny22) directly and include the
+attribution, changes and license in the ZIP. See the [import instructions](../languages/sv_SE/README.md).
 
-## Which files to use
+The following notes from 2026-12-28 explain why we excluded DSSO and the merged
+hunspell-sv dictionary. The outstanding questions apply to those sources only.
+
+## DSSO 2.42
 
 [LibreOffice imported DSSO 2.42](https://github.com/LibreOffice/dictionaries/commit/44f958e5773b8701b64af9aaba0c728d2418542b)
 from [Göran Andersson's extension](https://extensions.libreoffice.org/assets/downloads/z/ooo-swedish-dict-2-42.oxt).
@@ -20,11 +25,6 @@ source in terms of what the author uses to make changes. The remaining question
 for Andersson is whether he maintained the Swedish pair directly. If he generated
 it, request the matching inputs, build scripts and their terms. Check the source
 offer against section 6 before distribution.
-
-Once confirmed, preserve both notices, include the original source, LGPL 3 and
-GPL 3 texts, and identify our changes and date. Use `LGPL-3.0-only` for the
-dictionary, additions and tests. The [local preview](../previews/sv_SE/README.md)
-includes the original notices and both license texts.
 
 ## Why switching mirrors does not resolve the question
 

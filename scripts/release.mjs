@@ -58,9 +58,13 @@ try {
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license });
   }
   const models = [];
-  for (const code of ["de", "en"]) {
-    if (!files.some((file) => ["de_AT.zip", "de_DE.zip", "en_US.zip"].includes(file.name) && file.name.startsWith(code))) continue;
-    for (const kind of ["errors", "errors-v2"]) {
+  // Keep the MERLIN pilots standalone until they pass independent evaluations.
+  for (const [code, locales] of Object.entries({
+    de: ["de_DE", "de_AT"], en: ["en_US"], it: ["it_IT"], cs: ["cs_CZ"],
+  })) {
+    if (!files.some((file) => locales.includes(file.name.slice(0, -4)))) continue;
+    const kinds = ["it", "cs"].includes(code) ? ["errors-v2"] : ["errors", "errors-v2"];
+    for (const kind of kinds) {
       const name = `${code}.${kind}.tsv`;
       const data = readFileSync(join("models", name));
       writeFileSync(join(packages, name), data);
@@ -68,18 +72,14 @@ try {
     }
   }
   if (models.length) copyFileSync("models/NOTICE.md", join(packages, "RANKING.md"));
-  for (const language of ["de", "en", "es", "fr", "it"]) {
-    if (!files.some((file) => file.name.startsWith(language + "_"))) continue;
-    if (["en", "de"].includes(language)) {
-      const name = language + ".pairs.tsv";
+  const languages = new Set(files.map(({ name }) => name.slice(0, 2)));
+  for (const language of [...languages].sort()) {
+    for (const [kind, records] of [["freq", frequencies], ["pairs", pairs]]) {
+      const name = `${language}.${kind}.tsv`;
       const data = readFileSync(join("frequencies", name));
       writeFileSync(join(packages, name), data);
-      pairs.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
+      records.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
     }
-    const name = language + ".freq.tsv";
-    const data = readFileSync(join("frequencies", name));
-    writeFileSync(join(packages, name), data);
-    frequencies.push({ name, size: data.length, sha256: sha256(data), license: "CC-BY-2.0-FR" });
   }
   writeFileSync(join(packages, "manifest.json"), JSON.stringify({ files, frequencies, pairs, models }, null, 2) + "\n");
   rmSync(output, { recursive: true, force: true });

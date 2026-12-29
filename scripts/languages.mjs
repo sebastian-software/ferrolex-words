@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import {
   copyFileSync,
   existsSync,
@@ -10,12 +11,19 @@ import { join } from "node:path";
 
 const root = join(import.meta.dirname, "..");
 
-/** The locales in the arguments of the program, or all of them. */
-export function wantedLocales(wanted = process.argv.slice(2)) {
+// Previews require an explicit locale and never enter a release.
+const previews = new Set(["sv_SE"]);
+
+export function languageDirectory(locale) {
+  return join(root, previews.has(locale) ? "previews" : "languages", locale);
+}
+
+export function wantedLocales(wanted = process.argv.slice(2), { release = false } = {}) {
   const all = readdirSync(join(root, "languages"), { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
     .sort();
+  if (!release && wanted.length) all.push(...previews);
   const unknown = wanted.filter((locale) => !all.includes(locale));
   if (unknown.length > 0) throw new Error(`there is no language ${unknown.join(", ")}`);
   return wanted.length > 0 ? wanted : all;
@@ -23,7 +31,10 @@ export function wantedLocales(wanted = process.argv.slice(2)) {
 
 /** Reads the original dictionary of a language, our words, and the tests. */
 export function readLanguage(locale) {
-  const directory = join(root, "languages", locale);
+  const directory = languageDirectory(locale);
+  if (previews.has(locale)) {
+    execFileSync("python3", [join(directory, "prepare.py")], { stdio: "inherit" });
+  }
   const read = (path) => readFileSync(join(directory, path), "utf8");
   const { original, include, ...settings } = JSON.parse(read("language.json"));
   const decoder = new TextDecoder(original.encoding, { fatal: true });
@@ -89,13 +100,20 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `This is a changed version of ${original.aff} and ${original.dic} from`,
     original.origin,
     "",
-    `Changed on ${changed} by https://github.com/sebastian-software/ferrolex-words:`,
+    "Authors of the changes: Sebastian Software GmbH and contributors",
+    `Copyright ${changed.slice(0, 4)} Sebastian Software GmbH and contributors for their changes`,
+    "https://github.com/sebastian-software/ferrolex-words",
+    `Changed on ${changed}:`,
     `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     ...(language.removed.length > 0
       ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
       : []),
     `License of the changed version: ${license}`,
+    `License of the word additions (words.dic) and tests: ${language.wordLicense ?? license}`,
+    ...(previews.has(locale)
+      ? ["Local preview only. Source review is pending. Do not redistribute this build."]
+      : ["Earlier CC0 dedications and public domain material remain unaffected."]),
     "",
   ];
 
@@ -105,7 +123,8 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    Number(count) + lines.length - all.length + words.length,
+    // DSSO 2.42 undercounts its entries. Keep the archived input intact.
+    (locale === "sv_SE" ? lines.length : Number(count) + lines.length - all.length) + words.length,
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
@@ -118,7 +137,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   writeFileSync(paths.aff, aff.join("\n"));
   writeFileSync(paths.dic, dic.join("\n"));
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
-  const originals = join(root, "languages", locale, "original");
+  const originals = join(languageDirectory(locale), "original");
   for (const file of readdirSync(originals)) {
     if (file !== original.aff && file !== original.dic) {
       copyFileSync(join(originals, file), join(directory, file));
@@ -127,6 +146,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   const ids = license.split(/ (?:AND|OR) /);
   // The LGPL 3.0 only adds permissions to the GPL 3.0, so both texts go along.
   if (ids.includes("LGPL-3.0-or-later")) ids.push("GPL-3.0-or-later");
+  if (ids.includes("LGPL-3.0-only")) ids.push("GPL-3.0-only");
   for (const id of ids) {
     // LicenseRef texts ship with the original.
     if (id.startsWith("LicenseRef-")) continue;

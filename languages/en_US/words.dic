@@ -1,4 +1,5 @@
-# Words that we add to the original, one entry per line. CC0-1.0.
+# Additions by Sebastian Software GmbH and contributors. See NOTICE.txt in the build.
+# License: LicenseRef-SCOWL
 AAPI
 AARP/M
 abiotic
@@ -132,7 +133,7 @@ backend/MS
 backplane/MS
 backseat/MS
 bacteriophage/MS
-badassery/M
+badassery/M!
 badge/DG
 balayage/M
 bandana/MS
@@ -829,8 +830,8 @@ listicle/MS
 lithology/MS
 lmao
 LMAO
-lmfao
-LMFAO
+lmfao/!
+LMFAO/!
 lo-fi
 localism/M
 lockdown/MS
@@ -1036,8 +1037,8 @@ offscreen
 oilseed/MS
 oligomer/MS
 omakase/M
-omfg
-OMFG
+omfg/!
+OMFG/!
 OMG
 Omicron/M
 omnichannel
@@ -1423,8 +1424,8 @@ stent/DG
 stereochemistry/M
 steric
 sterol/MS
-stfu
-STFU
+stfu/!
+STFU/!
 stockman/M
 stockmen/M
 stoichiometric
@@ -1635,8 +1636,8 @@ workforce/MS
 workpiece/MS
 workwear/M
 worldbuilding/M
-wtf
-WTF
+wtf/!
+WTF/!
 Xbox/M
 Xboxes
 xeriscape/DGMS

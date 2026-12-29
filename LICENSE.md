@@ -5,7 +5,6 @@ next to the original files.
 
 | Part                                                      | License                                                                                                                                                                                                                                                                             |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `languages/*/words.dic` and `languages/*/tests`           | [CC0-1.0](LICENSES/CC0-1.0.txt)                                                                                                                                                                                                                                                     |
 | `languages/de_AT/original` and `languages/de_CH/original` | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt) or [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), see [the readme for Austria](languages/de_AT/original/README_de_DE_frami.txt) and [for Switzerland](languages/de_CH/original/README_de_DE_frami.txt)                                        |
 | `languages/de_DE/original`                                | [GPL-2.0-only](LICENSES/GPL-2.0-only.txt) or [GPL-3.0-only](LICENSES/GPL-3.0-only.txt), see [its readme](languages/de_DE/original/README_de_DE_frami.txt)                                                                                                                           |
 | `languages/en_GB/original`                                | [LGPL-3.0-or-later](LICENSES/LGPL-3.0-or-later.txt), with a table for similar sounds under [LGPL-2.1-only](LICENSES/LGPL-2.1-only.txt), see [its readme](languages/en_GB/original/README_en_GB_ZA_US_CA_AU.txt) and the end of [its affix file](languages/en_GB/original/en_GB.aff) |
@@ -21,8 +20,21 @@ next to the original files.
 | `languages/nb_NO/original` and `languages/nn_NO/original` | [GPL-2.0-only](languages/nb_NO/original/COPYING) for the affixes. The lists include [CC BY 4.0](LICENSES/CC-BY-4.0.txt) and [CLARIN PUB +BY](languages/nb_NO/original/CLARIN-PUB-BY.html) data. See the [Bokmål](languages/nb_NO/original/README_NO.txt) and [Nynorsk](languages/nn_NO/original/README_NO.txt) credits. |
 | `languages/sk_SK/original` | [GPL-2.0-only, LGPL-2.1-only or MPL-1.1](languages/sk_SK/original/README_en.txt) |
 | `languages/tr_TR/original` | [MPL-2.0](languages/tr_TR/original/LICENSE) |
+| Swedish preview (`previews/sv_SE` words and tests) | [LGPL-3.0-only](LICENSES/LGPL-3.0-only.txt), like Göran Andersson’s [DSSO 2.42](reviews/sv_SE.md). The original is downloaded locally. |
+| Word additions, exclusions and tests | Same terms as the original word list (see below) |
 | Everything else                                           | [Apache-2.0](LICENSES/Apache-2.0.txt)                                                                                                                                                                                                                                               |
 
-A dictionary that `pnpm build` writes contains the original. The license of the original therefore
-applies to it, not CC0-1.0. The build puts the license texts, the notices of the original, and a note
-about our changes next to it. Whoever passes the dictionary on must pass these files on as well.
+## Our changes
+
+Copyright 2026 Sebastian Software GmbH and contributors for their changes.
+The original authors retain their rights and credits. Our word additions, exclusions
+and tests follow the terms of the original word list in each language. See `license`
+in `language.json`. Where the affix file or a table has separate terms, `wordLicense`
+identifies the terms for words and tests. British English uses LGPL-3.0-or-later for
+words. Norwegian uses CC BY 4.0 and CLARIN PUB +BY for the word lists.
+
+Material already dedicated to the public domain under [CC0](LICENSES/CC0-1.0.txt),
+including the additions and tests in [v0.1.0](https://github.com/sebastian-software/ferrolex-words/tree/v0.1.0),
+remains available under that dedication. Public domain source material stays public domain.
+
+Distribute each built dictionary with its license texts, original credits and `NOTICE.txt`.

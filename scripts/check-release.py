@@ -21,8 +21,14 @@ for item, language in zip(files, languages):
         for file in (language / "original").iterdir():
             if file.name not in (original["aff"], original["dic"]):
                 assert file.read_bytes() == archive.read(file.name), file
-        assert original["origin"] in archive.read("NOTICE.txt").decode(), path
-        assert archive.read("CC0-1.0.txt") == Path("LICENSES/CC0-1.0.txt").read_bytes()
+        notice = archive.read("NOTICE.txt").decode()
+        assert original["origin"] in notice and settings["changed"] in notice, path
+        assert "Authors of the changes: Sebastian Software GmbH and contributors" in notice, path
+        assert f'Copyright {settings["changed"][:4]} Sebastian Software GmbH' in notice, path
+        word_license = settings.get("wordLicense", settings["license"])
+        assert f"License of the word additions (words.dic) and tests: {word_license}\n" in notice, path
+        assert f"# License: {word_license}\n" in (language / "words.dic").read_text(), path
+        assert "CC0-1.0.txt" not in archive.namelist(), path
         assert archive.read(language.name + ".aff")
         words = archive.read("words.dic")
         assert words and archive.read(language.name + ".dic").endswith(words), path

@@ -1,4 +1,5 @@
-# Words that we add to the original, one entry per line. CC0-1.0.
+# Additions by Sebastian Software GmbH and contributors. See NOTICE.txt in the build.
+# License: BSD-3-Clause OR CC-BY-3.0
 2D/ClCw
 3-MMC
 3D-geprint
@@ -1080,7 +1081,8 @@ dekoloniaal/Al
 dekoloniseer/V3Vp
 Delaware/PN
 deliverable/Za
-Deliveroo/PN
+Deliveroo
+Deliveroos
 Demeter/PN
 demiseksualiteit
 demiseksueel/Al
@@ -3237,7 +3239,8 @@ onversleuteld/Aa
 oöcyt/Zb
 oorkwal/Ze
 oortwolk/Zb
-OpenAI/PN
+OpenAI
+OpenAI's
 openingsspeeldag/Zb
 openwaterzwemmen
 openwaterzwemmer/Za
@@ -4463,7 +4466,7 @@ trombofilie
 tromboflebitis
 trombopoëtine
 trombotisch/Aa
-Tromsø/PN
+Tromsø
 troodon/Za
 Trotski/PN
 truffelmayo

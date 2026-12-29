@@ -193,7 +193,9 @@ every ' into it: `queda-d’água`.
   affix files of `es_ES`, `it_IT`, and `pl_PL` have no such flag.
 
 Do not copy words from a dictionary or website unless its content is in the public domain. By
-contributing, you agree to put your words under CC0-1.0.
+contributing words or tests, you agree to the original word list’s terms in `language.json`
+(`wordLicense` if present, otherwise `license`). Keep the original credits intact, update
+`changed` and check the license header of `words.dic`.
 
 ## Change an original
 
@@ -231,7 +233,7 @@ is in US English.
 ## Review a language
 
 1. Look for gaps in recent writing and by topic. Check the original before adding a word.
-   Write the entries yourself. Never copy lists under CC BY-SA or the GPL into our CC0 list.
+   Write the entries yourself. Do not import third-party lists into our additions.
 2. Put examples in backticks in the second column of the table under `## What was missing`.
    Run `pnpm check <locale>`. Each example must fail with the original and pass with our words.
 3. Run `pnpm typos <locale>` and read each pair. The first spelling became acceptable,

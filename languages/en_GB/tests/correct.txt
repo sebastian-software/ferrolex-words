@@ -186,3 +186,5 @@ workshy
 yobbish
 za'atar
 zipline
+shadowban
+shadowbans

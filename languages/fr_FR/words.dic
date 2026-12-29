@@ -1,4 +1,5 @@
-# Words that we add to the original, one entry per line. CC0-1.0.
+# Additions by Sebastian Software GmbH and contributors. See NOTICE.txt in the build.
+# License: MPL-2.0
 AAH/L'D'Q'
 accessibiliser/a0p+
 AEEH/L'D'Q'
@@ -539,7 +540,7 @@ gravel/S.
 greentech/S.
 greenwashing/S.
 grexit/S.
-grindcore/S.
+grindcore
 groover/a0p+
 guest-star/S.
 gyroroue/S.
@@ -548,16 +549,16 @@ halloumi/S.
 handibasket/S.
 harira/S.
 hater/S.
-hatha/L'D'Q'
+hatha
 haut-rhinois/F.
 Haut-Rhinois/F.
 HBO/L'D'Q'
-healthy/L'D'Q'
+healthy
 HEC/L'D'Q'
 hétérosexisme/S.
 highlighter/S.
 hippothérapie/S.
-hoax/L'D'Q'
+hoax
 home-staging/S.
 homoérotique/S.
 homonationalisme/S.
@@ -565,7 +566,7 @@ hoodie/S.
 hotspot/S.
 houthiste/S.
 HPI/L'D'Q'
-hygge/L'D'Q'
+hygge
 hygrothermique/S.
 hyperandrogénie/S.
 hyperchoix/L'D'Q'
@@ -1115,7 +1116,7 @@ résidentialiser/a0p+
 responsif/F.
 restylage/S.
 restyler/a0p+
-retail/S.
+retail
 retargeting/S.
 rétrofiter/a0p+
 rétrofutur/S.

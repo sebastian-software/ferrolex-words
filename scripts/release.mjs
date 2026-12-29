@@ -20,13 +20,13 @@ try {
   const packages = join(staging, "packages");
   mkdirSync(packages);
   const files = [];
-  for (const locale of new Set(wantedLocales().sort())) {
+  const locales = wantedLocales(process.argv.slice(2), { release: true });
+  for (const locale of new Set(locales.sort())) {
     const language = readLanguage(locale);
     const directory = join(staging, locale);
     buildLanguage(language, directory);
     const words = [...(language.included?.words ?? []), ...language.words];
     writeFileSync(join(directory, "words.dic"), words.join("\n") + "\n");
-    copyFileSync("LICENSES/CC0-1.0.txt", join(directory, "CC0-1.0.txt"));
     copyFileSync(`languages/${locale}/language.json`, join(directory, "language.json"));
 
     if (locale.startsWith("de_")) {

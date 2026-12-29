@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.1.0...v0.2.0) (2026-12-29)
+
+
+### Features
+
+* **sv_SE:** ship Swedish word forms from Språkbanken’s SALDOM ([#25](https://github.com/sebastian-software/ferrolex-words/issues/25)) ([c5daba4](https://github.com/sebastian-software/ferrolex-words/commit/c5daba442f5b4a0386201c99714e3d44c3cc243c))
+
+
+### Bug Fixes
+
+* correct dictionary entries across 11 locales and align contribution licenses ([#23](https://github.com/sebastian-software/ferrolex-words/issues/23)) ([da7c8c3](https://github.com/sebastian-software/ferrolex-words/commit/da7c8c337becebec9cbb185b8720399fd0bd2b94))
+
 ## 0.1.0 (2026-12-28)
 
 

@@ -34,7 +34,8 @@ export function readLanguage(locale) {
     ...settings,
     locale,
     original,
-    aff: decode(original.aff),
+    // Opaque affix files are copied verbatim and permit literal additions only.
+    aff: original.preserveAffix ? "" : decode(original.aff),
     dic,
     words: entries(read("words.dic")),
     included: include && includeLanguage(include, dic),
@@ -83,7 +84,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   // Most texts have the typographic apostrophe. An original without a rule for it only accepts the
   // plain one, which is the one in its words.
   const apostrophes =
-    !/^ICONV /m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
+    !original.preserveAffix && !/^ICONV\s/m.test(language.aff) && [...lines, ...words].some((line) => line.includes("'"));
 
   const notice = [
     original.attribution ?? `This is a changed version of ${original.aff} and ${original.dic} from`,
@@ -94,6 +95,9 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     "https://github.com/sebastian-software/ferrolex-words",
     `Changed on ${changed}:`,
     `the encoding is UTF-8, and the word list has ${words.length} more entries.`,
+    ...(original.preserveAffix ? ["The original affix file is unchanged."] : []),
+    ...(original.tolerant ? ["Use tolerant import for this dictionary."] : []),
+    ...(original.source ? [`Source archive included from ${original.source}`] : []),
     ...(apostrophes ? ["A typographic apostrophe counts as a plain one."] : []),
     ...(language.removed.length > 0
       ? [`These entries of the original are left out: ${language.removed.join(", ")}`]
@@ -118,7 +122,8 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     ...(apostrophes ? ["ICONV 1", "ICONV ’ '", ""] : []),
   ];
   const dic = [
-    Number(count) + lines.length - all.length + words.length,
+    // Some upstream headers include a comment or a second field after the count.
+    count.replace(/^\d+/, (n) => String(Number(n) + lines.length - all.length + words.length)),
     // Word lists have no comments, but the tab makes such a line an entry for "#", which never
     // matters. We only do this if the original does it as well.
     ...(lines[0].startsWith("#\t") ? notice.map((line) => `#\t${line}`) : []),
@@ -128,7 +133,12 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   ];
 
   const paths = { aff: join(directory, `${locale}.aff`), dic: join(directory, `${locale}.dic`) };
-  writeFileSync(paths.aff, aff.join("\n"));
+  if (original.preserveAffix) {
+    if (words.some((word) => word.includes("/"))) throw new Error(`${locale} needs literal entries`);
+    copyFileSync(join(root, "languages", locale, "original", original.aff), paths.aff);
+  } else {
+    writeFileSync(paths.aff, aff.join("\n"));
+  }
   writeFileSync(paths.dic, dic.join("\n"));
   writeFileSync(join(directory, "NOTICE.txt"), notice.join("\n"));
   const originals = join(root, "languages", locale, "original");

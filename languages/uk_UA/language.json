@@ -1,0 +1,11 @@
+{
+  "name": "Ukrainian",
+  "original": {
+    "aff": "uk_UA.aff",
+    "dic": "uk_UA.dic",
+    "encoding": "utf-8",
+    "origin": "https://github.com/LibreOffice/dictionaries/tree/f2ff99058268502bdcf4cad25c1ca2935ad8aa7d/uk_UA"
+  },
+  "license": "MPL-1.1",
+  "changed": "2026-12-29"
+}

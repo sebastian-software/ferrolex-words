@@ -7,9 +7,12 @@ import { join } from "node:path";
 import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
 
 // Also pinned in ferrolex's crates/ferrolex-dictionaries/src/sources.rs.
-const sources = {
+const germanSources = {
   "igerman98-20161207.tar.bz2": "17296f03c5fea62d76ecc530ebe80f6adc430278f58d472dc1842d71612960a8",
   "frami-20170108.tar.bz2": "3efd84ea2cc684bf9ff443c32db2677e3309b707726068443006c36440383501",
+};
+const koreanSources = {
+  "hunspell-dict-ko-0.7.94.tar.gz": "8c80596ad51084485d3377138618d84133305f8b14dd8add03e7cd51a4974c7f",
 };
 const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const output = "dist/release";
@@ -29,11 +32,14 @@ try {
     writeFileSync(join(directory, "words.dic"), words.join("\n") + "\n");
     copyFileSync(`languages/${locale}/language.json`, join(directory, "language.json"));
 
-    if (locale.startsWith("de_")) {
+    if (locale.startsWith("de_") || locale === "ko_KR") {
+      const korean = locale === "ko_KR";
+      const sources = korean ? koreanSources : germanSources;
+      const sourceLocale = korean ? "ko_KR" : "de_DE";
       for (const [name, hash] of Object.entries(sources)) {
         const path = join(".cache", name);
         if (!existsSync(path)) {
-          const url = `https://assets.ferrolex.dev/dictionaries/de_DE/${hash.slice(0, 16)}/${name}`;
+          const url = `https://assets.ferrolex.dev/dictionaries/${sourceLocale}/${hash.slice(0, 16)}/${name}`;
           const download = join(staging, name);
           execFileSync("curl", ["-fsSL", "--retry", "3", url, "-o", download]);
           if (sha256(readFileSync(download)) !== hash) throw new Error(`Invalid download: ${url}`);

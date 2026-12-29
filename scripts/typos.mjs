@@ -29,7 +29,7 @@ const input = JSON.parse(
 
 const load = (source) => {
   const { aff, dic } = buildLanguage(source);
-  return SpellChecker.fromHunspell(aff, dic);
+  return SpellChecker.fromHunspell(aff, dic, { tolerant: language.original.tolerant ?? false });
 };
 // Keep inherited entries in the baseline so each report isolates local additions.
 const original = load({ ...language, words: [], removed: [] });

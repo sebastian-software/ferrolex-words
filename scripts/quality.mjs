@@ -45,9 +45,9 @@ for (const locale of locales) {
   const language = readLanguage(locale);
   const { original, included, tests } = language;
   const directory = join(import.meta.dirname, "..", "languages", locale, "original");
-  const before = SpellChecker.fromHunspell(join(directory, original.aff), join(directory, original.dic));
+  const before = SpellChecker.fromHunspell(join(directory, original.aff), join(directory, original.dic), { tolerant: original.tolerant ?? false });
   const { aff, dic } = buildLanguage(language);
-  const after = SpellChecker.fromHunspell(aff, dic);
+  const after = SpellChecker.fromHunspell(aff, dic, { tolerant: language.original.tolerant ?? false });
   if (sample) {
     const words = frequentWords(locale);
     if (!words.length) {

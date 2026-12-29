@@ -269,6 +269,6 @@ GitHub Actions or configure `RELEASE_PLEASE_TOKEN` to trigger CI on those PRs.
 After merge, the workflow checks the tagged dictionaries and uploads the contents of
 `dist/release`. To retry an upload, run the Release workflow on the existing tag.
 
-Run `pnpm package` locally with Python 3 and curl. The first run downloads two source
+Run `pnpm package` locally with Python 3 and curl. The first run downloads three source
 archives from ferrolex and checks their SHA-256 values. Later runs verify the cached files.
 Run `python3 scripts/check-release.py` to verify the complete set of packages.

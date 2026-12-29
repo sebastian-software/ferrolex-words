@@ -38,6 +38,12 @@ for item, language in zip(files, languages):
         else:
             assert "CC0-1.0.txt" not in archive.namelist(), path
         assert archive.read(language.name + ".aff")
+        if original.get("preserveAffix"):
+            assert archive.read(language.name + ".aff") == (language / "original" / original["aff"]).read_bytes()
+        if language.name == "ko_KR":
+            name = "hunspell-dict-ko-0.7.94.tar.gz"
+            assert archive.read(name) == (Path(".cache") / name).read_bytes()
+            assert original["source"] in notice
         words = archive.read("words.dic")
         assert words and archive.read(language.name + ".dic").endswith(words), path
         if language.name == "sv_SE":

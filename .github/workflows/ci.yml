@@ -29,9 +29,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: node --test scripts/*.test.mjs
-      - run: python3 -B scripts/test_frequencies.py
+      - run: pnpm exec tsc --noEmit
       - run: pnpm package
-      - run: python3 scripts/check-release.py
+      - run: node scripts/check-release.ts
       - name: Check that a second build has the same checksums
         run: |
           cp dist/release/manifest.json "$RUNNER_TEMP/first.json"

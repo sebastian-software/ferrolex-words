@@ -1,3 +1,4 @@
+import { archive } from "./archive.ts";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
@@ -53,7 +54,7 @@ try {
     const ranking = copyRankingFiles(locale, directory);
     const name = locale + ".zip";
     const path = join(packages, name);
-    execFileSync("python3", ["scripts/archive.py", directory, path]);
+    archive(directory, path);
     const data = readFileSync(path);
     files.push({ name, size: data.length, sha256: sha256(data), license: language.license, ranking });
   }

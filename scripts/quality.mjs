@@ -1,5 +1,5 @@
 // Report recognition separately from ranking. Fixtures target known gaps.
-import { execFileSync } from "node:child_process";
+import { buckets, tokens } from "./wordfreq.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -27,11 +27,7 @@ function score(checker, { correct, wrong, typos }) {
 // Keep the word lists out of both the repository and the release.
 function frequentWords(locale) {
   const code = locale.split("_")[0];
-  return JSON.parse(execFileSync("uv", [
-    "run", "--no-project", "--with", "wordfreq==3.1.1", "python",
-    join(import.meta.dirname, "sample.py"),
-    code,
-  ], { encoding: "utf8" }));
+  return tokens(code, buckets(code).flat());
 }
 
 const args = process.argv.slice(2);

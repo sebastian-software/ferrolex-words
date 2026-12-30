@@ -1,5 +1,5 @@
 // Report candidates for review. A newly accepted spelling can be a real word.
-import { execFileSync } from "node:child_process";
+import { frequencies as wordFrequencies } from "./wordfreq.ts";
 import { readFileSync } from "node:fs";
 import { SpellChecker } from "@ferrolex/node";
 import { buildLanguage, readLanguage, wantedLocales } from "./languages.mjs";
@@ -15,17 +15,7 @@ const code = locale.split("_")[0];
 if (["lb", "nn"].includes(code) && (!file || file === "-")) {
   throw new Error(`wordfreq has no data for ${locale}. Supply a local frequencies.json file.`);
 }
-const input = JSON.parse(
-  file && file !== "-" ? readFileSync(file, "utf8") : execFileSync(
-    "uv",
-    [
-      "run", "--no-project", "--with", "wordfreq==3.1.1", "python", "-c",
-      "import json, sys, wordfreq; print(json.dumps(wordfreq.get_frequency_dict(sys.argv[1])))",
-      code,
-    ],
-    { encoding: "utf8", maxBuffer: 128 * 1024 * 1024 },
-  ),
-);
+const input = file && file !== "-" ? JSON.parse(readFileSync(file, "utf8")) : wordFrequencies(code);
 
 const load = (source) => {
   const { aff, dic } = buildLanguage(source);

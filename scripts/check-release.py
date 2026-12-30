@@ -103,8 +103,10 @@ for item in pairs:
 
 models = json.loads((output / "manifest.json").read_text())["models"]
 expected = [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
-assert [item["name"] for item in models] == expected + ["it.errors-v2.tsv", "cs.errors-v2.tsv"]
-for locale in ("cs_CZ", "it_IT"):
+synthetic = ("es", "fr", "pl", "ru", "sk", "tr")
+expected.extend(f"{code}.errors-v2.tsv" for code in ("it", "cs", *synthetic))
+assert [item["name"] for item in models] == expected
+for locale in ("cs_CZ", "it_IT", "es_ES", "fr_FR", "pl_PL", "ru_RU", "sk_SK", "tr_TR"):
     with ZipFile(output / (locale + ".zip")) as archive:
         assert not any(".errors" in name for name in archive.namelist())
 for item in models:
@@ -112,7 +114,7 @@ for item in models:
     data = (output / name).read_bytes()
     assert data == (Path("models") / name).read_bytes()
     assert item["size"] == len(data) and item["sha256"] == hashlib.sha256(data).hexdigest()
-    assert item["license"] == "CC-BY-SA-4.0"
+    assert item["license"] == ("CC-BY-2.0-FR" if name[:2] in synthetic else "CC-BY-SA-4.0")
     header, weights, *edits = data.decode().splitlines()
     version = 2 if name.endswith(".errors-v2.tsv") else 1
     assert header == f"ferrolex-errors-v{version}\t" + name[:2]

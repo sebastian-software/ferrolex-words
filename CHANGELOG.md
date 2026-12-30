@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.6.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.5.0...v0.6.0) (2026-12-30)
+
+
+### Features
+
+* offer six optional ranking pilots after screening 31 languages ([#39](https://github.com/sebastian-software/ferrolex-words/issues/39)) ([c69e9b4](https://github.com/sebastian-software/ferrolex-words/commit/c69e9b4bcbc62625a1d9f318ea177c0c1aaaa858))
+* ship one ranking policy per dictionary archive ([#40](https://github.com/sebastian-software/ferrolex-words/issues/40)) ([9e7f817](https://github.com/sebastian-software/ferrolex-words/commit/9e7f817a4d5a13fbb8d529926e1e0319b98559e7))
+* ship word and pair counts for all languages and standalone Italian and Czech models ([#37](https://github.com/sebastian-software/ferrolex-words/issues/37)) ([1c075a5](https://github.com/sebastian-software/ferrolex-words/commit/1c075a56cd80f901bbeb2f5f5994fafa1bd5ef2e))
+
+
+### Bug Fixes
+
+* complete missing forms and move dictionary tooling to TypeScript ([#42](https://github.com/sebastian-software/ferrolex-words/issues/42)) ([bd45d7d](https://github.com/sebastian-software/ferrolex-words/commit/bd45d7d60ed9637bfc1a603e2d9680c8485eb72d))
+
 ## [0.5.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.4.0...v0.5.0) (2026-12-29)
 
 

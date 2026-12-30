@@ -90,6 +90,9 @@ Both dictionaries accept only literal additions in this build.
 
 ## Quality by locale
 
+The table below uses the frozen v0.4.0 fixtures. See the [fixture review](reviews/catalog-fixtures.md)
+for the revised cases and their scores.
+
 We ran `@ferrolex/node` **0.7.0** on all 39 dictionary pairs without optional
 ranking files. Compared with 0.5.0 on the same 1,827 typos, first-place hits
 rose from **1,624 to 1,693** (88.9% to 92.7%). The target appeared anywhere

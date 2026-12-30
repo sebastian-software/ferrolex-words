@@ -7,4 +7,3 @@ poddarenn
 sjuksköterksa
 klimatförändrign
 språkmodel
-chattbotar

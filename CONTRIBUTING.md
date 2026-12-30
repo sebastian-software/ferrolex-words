@@ -249,7 +249,7 @@ is in US English.
    FERROLEX_LUCENE_PARITY="$PWD/target/words" cargo test --release -p ferrolex-hunspell --lib -- --ignored parity
    ```
 
-The typo report uses [uv](https://docs.astral.sh/uv/) to load wordfreq outside the repository.
+The typo report reads wordfreq 3.1.1 from a checksum-verified source archive in `.cache` using curl and tar.
 It tries single edits of the 5,000 most frequent words with at least three letters. A real word
 can also be a typo, so CI does not reject these pairs. Keep frequency data and reports out of Git.
 For a local JSON object mapping words to relative frequencies, run
@@ -257,7 +257,7 @@ For a local JSON object mapping words to relative frequencies, run
 Use `-` as the file name to change the limit with wordfreq.
 
 For a partial review, run `pnpm forms <locale>` and record the first and last entries you
-checked, the revision, and any questionable forms in [#18](https://github.com/sebastian-software/ferrolex-words/issues/18).
+checked, the revision, and any questionable forms in a [bug report](https://github.com/sebastian-software/ferrolex-words/issues/new).
 For [#19](https://github.com/sebastian-software/ferrolex-words/issues/19), include the language,
 a short example sentence, the expected forms, and any alternative spelling. In Vietnamese,
 distinguish tone placement from missing vocabulary. For Persian, preserve half-spaces.
@@ -269,6 +269,6 @@ GitHub Actions or configure `RELEASE_PLEASE_TOKEN` to trigger CI on those PRs.
 After merge, the workflow checks the tagged dictionaries and uploads the contents of
 `dist/release`. To retry an upload, run the Release workflow on the existing tag.
 
-Run `pnpm package` locally with Python 3 and curl. The first run downloads three source
+Run `pnpm package` locally with Node 24 and curl. The first run downloads three source
 archives from ferrolex and checks their SHA-256 values. Later runs verify the cached files.
-Run `python3 scripts/check-release.py` to verify the complete set of packages.
+Run `node scripts/check-release.ts` to verify the complete set of packages with unzip.

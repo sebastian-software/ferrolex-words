@@ -75,4 +75,6 @@ Keep the headers with the tables. The counts omit singletons and combine case va
 The French, Polish, Russian, Slovak, Spanish and Turkish synthetic weights
 use CC BY 2.0 France.
 The English, German, Italian and Czech weights use CC BY-SA 4.0.
-See [model credits and redistribution terms](models/NOTICE.md).
+See [model credits and redistribution terms](models/NOTICE.md). The
+[original research credits](https://github.com/sebastian-software/ferrolex-words/blob/c69e9b4/models/NOTICE.md)
+also cover the Italian, Czech and Slovak evaluation files retained in the repository.

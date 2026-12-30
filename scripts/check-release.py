@@ -101,31 +101,37 @@ for item in pairs:
         previous = left, right
     assert previous != ("", "")
 
-models = json.loads((output / "manifest.json").read_text())["models"]
-expected = [f"{code}.{kind}.tsv" for code in ("de", "en") for kind in ("errors", "errors-v2")]
-synthetic = ("es", "fr", "pl", "ru", "sk", "tr")
-expected.extend(f"{code}.errors-v2.tsv" for code in ("it", "cs", *synthetic))
-assert [item["name"] for item in models] == expected
-for locale in ("cs_CZ", "it_IT", "es_ES", "fr_FR", "pl_PL", "ru_RU", "sk_SK", "tr_TR"):
-    with ZipFile(output / (locale + ".zip")) as archive:
-        assert not any(".errors" in name for name in archive.namelist())
-for item in models:
-    name = item["name"]
-    data = (output / name).read_bytes()
-    assert data == (Path("models") / name).read_bytes()
-    assert item["size"] == len(data) and item["sha256"] == hashlib.sha256(data).hexdigest()
-    assert item["license"] == ("CC-BY-2.0-FR" if name[:2] in synthetic else "CC-BY-SA-4.0")
-    header, weights, *edits = data.decode().splitlines()
-    version = 2 if name.endswith(".errors-v2.tsv") else 1
-    assert header == f"ferrolex-errors-v{version}\t" + name[:2]
-    assert len(weights.split("\t")) == (13 if version == 2 else 10) and edits
-    assert all(abs(float(v)) <= 1e6 for v in weights.split("\t"))
-    seen = set()
-    for row in edits:
-        source, typed, value = row.split("\t")
-        assert source != typed and (source, typed) not in seen and abs(float(value)) <= 1e6
-        seen.add((source, typed))
-for locale in ("en_US", "de_DE", "de_AT"):
-    with ZipFile(output / (locale + ".zip")) as archive:
-        for name in (locale[:2] + ".errors.tsv", locale[:2] + ".errors-v2.tsv", locale[:2] + ".freq.tsv", locale[:2] + ".pairs.tsv", "RANKING.md"):
-            assert archive.read(name) == (output / name).read_bytes()
+assert json.loads((output / "manifest.json").read_text())["models"] == []
+assert not list(output.glob("*.errors*.tsv"))
+contextual = {"en_US", "de_DE", "de_AT"}
+ranked = contextual | {"es_ES", "fr_FR", "pl_PL", "ru_RU", "tr_TR"}
+for item in files:
+    locale = item["name"][:-4]
+    code = locale[:2]
+    with ZipFile(output / item["name"]) as archive:
+        actual = [name for name in archive.namelist()
+                  if name == "RANKING.md" or name.endswith((".freq.tsv", ".pairs.tsv"))
+                  or ".errors" in name]
+        if locale not in ranked:
+            assert item["ranking"] is None and not actual, locale
+            continue
+        model = code + ".errors-v2.tsv"
+        context = locale in contextual
+        assert item["ranking"] == dict(model=model, context=context,
+                                       license="CC-BY-SA-4.0" if context else "CC-BY-2.0-FR")
+        expected = {model: Path("models") / model, "RANKING.md": Path("models/NOTICE.md"),
+                    code + ".freq.tsv": output / (code + ".freq.tsv")}
+        if context:
+            expected[code + ".pairs.tsv"] = output / (code + ".pairs.tsv")
+        assert sorted(actual) == sorted(expected), locale
+        for name, source in expected.items():
+            assert archive.read(name) == source.read_bytes(), name
+        header, weights, *edits = archive.read(model).decode().splitlines()
+        assert header == f"ferrolex-errors-v2\t{code}"
+        assert len(weights.split("\t")) == 13 and edits
+        assert all(abs(float(v)) <= 1e6 for v in weights.split("\t"))
+        seen = set()
+        for row in edits:
+            source, typed, value = row.split("\t")
+            assert source != typed and (source, typed) not in seen and abs(float(value)) <= 1e6
+            seen.add((source, typed))

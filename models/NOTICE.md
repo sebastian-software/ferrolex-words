@@ -27,30 +27,17 @@ They follow the same credits and license as the original weights.
 Use the [version 2 reproduction commands](https://github.com/sebastian-software/ferrolex/blob/e0b17361b4c8aa92aad1229f7028b19b49a302ca/docs/suggestions.md#version-2-ranking)
 with the pinned dictionary and frequency inputs above.
 
-## Italian and Czech pilots
-
-Sebastian Software GmbH and contributors trained the standalone Italian and
-Czech v2 models on [MERLIN](https://hdl.handle.net/20.500.12124/59) by
-Wisniewski et al. (2014), EXMARaLDA v1.2, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-We selected unambiguous single-word orthographic corrections, excluded the
-dictionary regression vocabulary and fitted numerical weights on plain
-suggestion lists with Tatoeba counts. These models use no synthetic augmentation.
-The German and English training procedure above applies only to those two
-languages. The pilot weights are also distributed under CC BY-SA 4.0.
-
-[Reproduce the pilot training and evaluation](https://github.com/sebastian-software/ferrolex/blob/3d00a6ec29d881e085502f33b28f50bd9feccd4c/docs/multilingual-ranking.md).
-
-## French, Polish, Russian, Slovak, Spanish and Turkish synthetic pilots
+## French, Polish, Russian, Spanish and Turkish models
 
 Sebastian Software GmbH and contributors generated typing errors from the
 [Tatoeba contributors' sentence counts](https://tatoeba.org/en/downloads)
 and fitted numeric weights on candidate lists from the matching dictionaries.
-The `errors-v2` tables for `es`, `fr`, `pl`, `ru`, `sk` and `tr` use
+The `errors-v2` tables for `es`, `fr`, `pl`, `ru` and `tr` use
 [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
 Keep this notice and the matching frequency file with its full contributor
-header when distributing a pilot. The weights contain no AutoCorrect lists.
+header when distributing a model. The weights contain no AutoCorrect lists.
 We used the initial LibreOffice screen to select shared rank and frequency
-coefficients for all of these models except Slovak. Additional LibreOffice
+coefficients for all of these models. Additional LibreOffice
 and LanguageTool examples served only for evaluation. The models include
 no rule files or example lists.
 

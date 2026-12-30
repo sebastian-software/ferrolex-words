@@ -41,3 +41,23 @@ test("bundled ranking uses the same US English cases and leaves plain builds sep
   }
   assert.ok(Number(bundled[header.indexOf("timeouts")]) >= 0);
 });
+
+test("rebuilding a locale never mixes old and current models", async (t) => {
+  const { mkdtempSync, readdirSync, rmSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { copyRankingFiles } = await import("./languages.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "ferrolex-rebuild-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const locale of ["sk_SK", "fr_FR", "en_US"]) {
+    const code = locale.slice(0, 2);
+    for (const kind of ["errors", "errors-v2", "freq", "pairs"]) {
+      writeFileSync(join(dir, `${code}.${kind}.tsv`), "stale");
+    }
+    const ranking = copyRankingFiles(locale, dir);
+    const files = readdirSync(dir).filter(name => name.startsWith(code + "."));
+    assert.deepEqual(files.sort(), ranking ? [
+      ranking.model, code + ".freq.tsv", ...(ranking.context ? [code + ".pairs.tsv"] : []),
+    ] : []);
+  }
+});

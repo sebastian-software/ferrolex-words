@@ -3,6 +3,7 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
+  rmSync,
   readFileSync,
   writeFileSync,
 } from "node:fs";
@@ -186,18 +187,21 @@ function entries(text) {
   return text.split(/\r?\n/).filter((line) => line !== "" && !line.startsWith("#"));
 }
 
-/** Use the same ranking data for release archives and quality measurements. */
+/** One ranking policy per locale, shared by builds, releases and measurements. */
 export function copyRankingFiles(locale, directory) {
-  if (!["en_US", "de_DE", "de_AT"].includes(locale)) return false;
   const code = locale.slice(0, 2);
-  for (const kind of ["errors", "errors-v2"]) {
-    const name = `${code}.${kind}.tsv`;
-    copyFileSync(join(root, "models", name), join(directory, name));
+  // A reused build directory can contain a previous release's ranking files.
+  for (const name of ["RANKING.md", ...["errors", "errors-v2", "freq", "pairs"].map(kind => `${code}.${kind}.tsv`)]) {
+    rmSync(join(directory, name), { force: true });
   }
-  for (const kind of ["freq", "pairs"]) {
+  const context = ["en_US", "de_DE", "de_AT"].includes(locale);
+  if (!context && !["es_ES", "fr_FR", "pl_PL", "ru_RU", "tr_TR"].includes(locale)) return null;
+  const model = code + ".errors-v2.tsv";
+  copyFileSync(join(root, "models", model), join(directory, model));
+  for (const kind of context ? ["freq", "pairs"] : ["freq"]) {
     const name = `${code}.${kind}.tsv`;
     copyFileSync(join(root, "frequencies", name), join(directory, name));
   }
   copyFileSync(join(root, "models", "NOTICE.md"), join(directory, "RANKING.md"));
-  return true;
+  return { model, context, license: context ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR" };
 }

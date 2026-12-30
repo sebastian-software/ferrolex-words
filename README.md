@@ -5,12 +5,12 @@ programs that read Hunspell files, brought up to date.
 
 [**Download v0.5.0**](https://github.com/sebastian-software/ferrolex-words/releases/tag/v0.5.0)
 路 [Files and checksums](https://github.com/sebastian-software/ferrolex-words/releases/download/v0.5.0/manifest.json)
-路 [Quality by locale](#quality-by-locale) 路 [Word frequencies](#optional-word-frequencies)
+路 [Quality by locale](#quality-by-locale) 路 [Ranking policy](#ranking-policy)
 
-Version 0.5.0 includes **39 dictionaries**, five frequency tables and
-German and English ranking models with context data. The current branch
-extends [word and pair counts](reviews/multilingual-ranking.md) to all
-35 language codes and adds standalone pilot models for Italian, Czech, French, Polish, Russian, Slovak, Spanish and Turkish.
+The current build provides **one ZIP per locale**. Use the complete
+archive. Eight dictionaries include the ranking files selected for that
+locale. The other 31 rely on dictionary order. The download above points
+to the earlier v0.5.0 release.
 
 Many free dictionaries are good, but old. The German one that LibreOffice includes is from 2017:
 it does not know "Lockdown", "Chatbot", or "gendern". This repository keeps such a dictionary as
@@ -174,17 +174,38 @@ dictionary timed out. The [native Hunspell comparison](https://github.com/sebast
 uses [5c3bd546](https://github.com/hunspell/hunspell/commit/5c3bd54650936e0546b843f0d99be7fe8033a3a8).
 We retained those scores because the pairs and test inputs are unchanged.
 
-### With the ranking files
+### Ranking policy
 
-The current source tree adds ranking files to three archives after v0.4.0.
-On those 387 cases the intended correction appeared in 385 lists instead of
-381, but ranked first 343 times instead of 367. Across all 39 locales this
-gives **1,669 first** and **1,806 anywhere**. These regression cases target
-known vocabulary gaps. The result may differ on naturally occurring errors.
+The build makes one choice per locale. Extract the ZIP into a clean
+directory and keep its files together. No extra model download is needed.
 
-Run `pnpm quality --bundled de_AT de_DE en_US` to compare the plain
-`updated` rows with the `bundled` rows. Version 0.7.0 reads the original
-`*.errors.tsv` and `*.freq.tsv` files. It does not use `*.errors-v2.tsv`.
+| Locales | Included ranking |
+| --- | --- |
+| de_AT, de_DE, en_US | Expanded candidate search, v2 weights, frequencies and context pairs |
+| es_ES, fr_FR, pl_PL, ru_RU, tr_TR | Calibrated v2 ordering of existing suggestions and frequencies |
+| Remaining 31 locales | Original suggestion order |
+
+The five calibrated models passed [checks on fresh corrections](reviews/calibration.md).
+In the packaged dictionaries they returned 302 first-place hits on the 510
+selection cases, versus 278 plain. These cases influenced selection. Slovak
+lacked fresh confirmation, Italian lost first-place hits and Czech had
+only three independent dictionary examples. All three keep plain order.
+
+In the 1,080-case [blind synthetic suite](https://github.com/sebastian-software/ferrolex/blob/main/tests/data/misspellings-blind.tsv),
+the three contextual bundles scored 983 first places compared with 782
+in the published plain baseline. On our 387 dictionary regression cases
+they scored 360 first places versus 367 plain, but found the target
+anywhere 385 times versus 381. We kept the contextual models for the
+broader typing-error coverage. The per-locale table above remains a
+historical comparison without ranking.
+
+The manifest records the model filename, its license and whether the ZIP
+includes context in each file's `ranking` field. A null value means plain
+ordering. The legacy `models` array is empty. Older clients that only
+understand v1 weights will use plain ordering. Use a Ferrolex build with
+[calibrated bundle support](https://github.com/sebastian-software/ferrolex/pull/404)
+for all eight dictionaries. Keep [model credits](models/NOTICE.md) with
+the tables.
 
 ## What is in a language
 
@@ -257,7 +278,7 @@ pnpm install
 pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
 pnpm quality        # compare each original with its updated build
-pnpm quality --bundled  # also score packages with ranking data
+pnpm quality --bundled  # compare loader behavior with the pinned Node version (0.7.0 lacks v2)
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
 pnpm typos de_DE    # list possible hidden typos for review (requires uv)
@@ -275,9 +296,9 @@ Sebastian Software GmbH and contributors maintain the additions. Each language鈥
 and tests follow the license of its original word list. Earlier CC0 dedications remain in effect.
 See [LICENSE.md](LICENSE.md) for the terms of each dictionary.
 
-## Optional word frequencies
+## Word frequency data
 
-The current build produces one `<language>.freq.tsv` and one
+For analysis, the current build also produces one `<language>.freq.tsv` and one
 `<language>.pairs.tsv` for each of the 35 language codes. Regional variants
 share counts. The manifest records file sizes and SHA-256 digests under
 `frequencies` and `pairs`. The [coverage report](reviews/multilingual-ranking.md)
@@ -321,34 +342,3 @@ It selects 100 common accepted words per Romance language from wordfreq 3.1.1,
 excludes existing typo pairs and introduces a swap, deletion or duplication.
 The sample favors frequent targets by design. Keep it separate from the
 regression scores. The release includes neither wordfreq nor these cases.
-
-## Learned spelling models
-
-The en_US, de_DE and de_AT archives include the matching language's
-`*.errors.tsv`, `*.errors-v2.tsv`, `*.freq.tsv`, `*.pairs.tsv` and `RANKING.md`. Keep them next to the affix
-and dictionary files to enable ranking in compatible Ferrolex versions.
-The release also offers the weights separately with sizes and SHA-256
-digests in the manifest's `models` array. See [training and credits](models/NOTICE.md).
-
-Version 2 also scores shared prefixes, suffixes and vowel replacements.
-Older readers can continue using the original weights in the same archive.
-
-Italian and Czech v2 models are separate downloads. To try one with
-[ferrolex's multilingual ranker](https://github.com/sebastian-software/ferrolex/pull/397),
-place the matching `*.errors-v2.tsv` and `*.freq.tsv` beside the dictionary.
-The [independent tests](reviews/multilingual-ranking.md) explain why these
-weights are excluded from dictionary archives.
-
-### Synthetic pilots
-
-[French, Polish, Russian, Spanish and Turkish](reviews/calibration.md) passed
-a second screen on previously unused examples. Slovak retains its original
-[experimental weights](reviews/catalog-pilots.md) because no new eligible
-examples were available. All six models are separate downloads. No dictionary
-ZIP enables these models by default.
-
-To try a pilot, place the matching files beside the dictionary. For example,
-use `es.errors-v2.tsv` and `es.freq.tsv` with `es_ES.aff` and `es_ES.dic`.
-Use a [Ferrolex build with synthetic pilot support](https://github.com/sebastian-software/ferrolex/pull/402).
-Keep the frequency headers and [model credits](models/NOTICE.md). The pilots
-only reorder existing suggestions and ignore context pairs.

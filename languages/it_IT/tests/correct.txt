@@ -313,3 +313,5 @@ hackerarlo
 reinserisce
 riacquisire
 riacquisirlo
+l'event
+percularlo

@@ -91,7 +91,7 @@ Both dictionaries accept only literal additions in this build.
 ## Quality by locale
 
 We tested all 39 dictionary pairs with `@ferrolex/node` 0.7.0. The updated
-dictionaries accepted **4,915 expected spellings** and rejected **2,997 errors**.
+dictionaries accepted **4,922 expected spellings** and rejected **3,000 errors**.
 Of 1,827 typo pairs, **1,709 (93.5%)** had the intended correction first and
 **1,804 (98.7%)** had it anywhere in the list. Finnish and Korean each hit
 the 250 ms deadline once. Counts may vary with system load.
@@ -126,16 +126,16 @@ The updated dictionaries recognized 40,341 of 43,319 word occurrences, up
 | `el_GR` | 15 | 16 | 4702 → 4702 | 14 | 14 | 14 | 0 |
 | `en_GB` | 214 | 129 | 4950 → 4955 | 66 | 64 | 64 | 0 |
 | `en_US` | 225 | 149 | 4959 → 4963 | 91 | 91 | 91 | 0 |
-| `es_ES` | 349 | 181 | 4874 → 4886 | 123 | 115 | 120 | 0 |
+| `es_ES` | 353 | 181 | 4874 → 4886 | 123 | 115 | 120 | 0 |
 | `et_EE` | 81 | 20 | — | 16 | 16 | 16 | 0 |
 | `fa_IR` | 13 | 14 | 4550 → 4551 | 13 | 9 | 13 | 0 |
 | `fi_FI` | 50 | 20 | 4860 → 4865 | 16 | 15 | 16 | 1 |
-| `fr_FR` | 400 | 242 | 4943 → 4943 | 131 | 126 | 131 | 0 |
+| `fr_FR` | 401 | 244 | 4943 → 4943 | 131 | 126 | 131 | 0 |
 | `hi_IN` | 25 | 16 | 4752 → 4766 | 14 | 7 | 11 | 0 |
 | `hr_HR` | 34 | 20 | — | 16 | 15 | 16 | 0 |
 | `hu_HU` | 10 | 16 | 4780 → 4780 | 14 | 14 | 14 | 0 |
 | `id_ID` | 11 | 16 | 4387 → 4390 | 14 | 12 | 14 | 0 |
-| `it_IT` | 382 | 235 | 4858 → 4887 | 151 | 149 | 150 | 0 |
+| `it_IT` | 384 | 236 | 4858 → 4887 | 151 | 149 | 150 | 0 |
 | `ko_KR` | 39 | 16 | 3892 → 3893 | 14 | 12 | 13 | 1 |
 | `lb_LU` | 4 | 4 | — | 2 | 1 | 2 | 0 |
 | `lt_LT` | 43 | 20 | 4931 → 4931 | 16 | 13 | 16 | 0 |

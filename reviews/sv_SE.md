@@ -63,21 +63,21 @@ Use full local Git clones of yeager/hunspell-sv and LibreOffice/dictionaries.
 Run the following from the yeager checkout. It compares exact dictionary lines,
 including flags, and discards the Hunspell count header.
 
-```python
-from subprocess import check_output
-
-def entries(repo, revision, path):
-    data = check_output(["git", "-C", repo, "show", revision + ":" + path])
-    return set(data.decode("utf-8").splitlines()[1:])
-
-def swedish(revision):
-    return entries(".", revision, "sv_SE.dic")
-
-added = swedish("198fdf5") - swedish("198fdf5^")
-current = swedish("be3019cda05ae52822f6554e6e368cfb09979147")
-office = entries("../dictionaries", "79195b017e6d70151337856c59e7d13d311d6630",
-                 "sv_SE/dictionaries/sv_SE.dic")
-print(len(added), len(added & current), len(added & office))
+```bash
+node --input-type=module <<'JS'
+import { execFileSync } from "node:child_process";
+function entries(repo, revision, path) {
+  const data = execFileSync("git", ["-C", repo, "show", revision + ":" + path],
+    { encoding: "utf8", maxBuffer: 64 * 1024 ** 2 });
+  return new Set(data.trimEnd().split(/\r?\n/).slice(1));
+}
+const swedish = revision => entries(".", revision, "sv_SE.dic");
+const added = swedish("198fdf5").difference(swedish("198fdf5^"));
+const current = swedish("be3019cda05ae52822f6554e6e368cfb09979147");
+const office = entries("../dictionaries", "79195b017e6d70151337856c59e7d13d311d6630",
+  "sv_SE/dictionaries/sv_SE.dic");
+console.log(added.size, added.intersection(current).size, added.intersection(office).size);
+JS
 ```
 
 Of 18,052 added lines, 18,050 remain in each snapshot. That count measures

@@ -90,89 +90,78 @@ Both dictionaries accept only literal additions in this build.
 
 ## Quality by locale
 
-The table below uses the frozen v0.4.0 fixtures. See the [fixture review](reviews/catalog-fixtures.md)
-for the revised cases and their scores.
+We tested all 39 dictionary pairs with `@ferrolex/node` 0.7.0. The updated
+dictionaries accepted **4,922 expected spellings** and rejected **3,000 errors**.
+Of 1,827 typo pairs, **1,709 (93.5%)** had the intended correction first and
+**1,804 (98.7%)** had it anywhere in the list. Finnish and Korean each hit
+the 250 ms deadline once. Counts may vary with system load.
 
-We ran `@ferrolex/node` **0.7.0** on all 39 dictionary pairs without optional
-ranking files. Compared with 0.5.0 on the same 1,827 typos, first-place hits
-rose from **1,624 to 1,693** (88.9% to 92.7%). The target appeared anywhere
-in the list 39 more times. See the [per-locale comparison](reviews/ferrolex-0.7.0.md)
-for both versions and the separate measurements with ranking data.
+The table measures dictionary order without ranking files. The pinned
+binding cannot evaluate v2 ranking. See the [ranking policy](#ranking-policy)
+for the selection evidence. The [older engine comparison](reviews/ferrolex-0.7.0.md)
+uses earlier fixtures. The [fixture review](reviews/catalog-fixtures.md) changed
+the difficulty of the sample. Differences across these reports cannot establish
+a gain in engine quality.
 
-We checked the v0.4.0 dictionaries in three ways. Each answers a different question.
+**Common words** compares the original and updated dictionaries on the first
+5,000 eligible wordfreq entries for each supported locale. The additions
+raised recognition from 166,828 to 167,082 of 175,000, with no losses.
+A dash indicates missing sample data. Regional variants share some cases.
+Some fixtures are synthetic and small samples do not predict daily usage.
 
-- **Spelling.** The dictionaries accepted all 4,897 expected spellings and rejected
-  all 3,017 errors in the test sets. The counts include typo pairs and their targets.
-  We count distinct spellings once per locale. Regional variants share some tests.
-- **Common words.** For 35 locales we checked 5,000 tokens each from wordfreq 3.1.1.
-  The original dictionaries recognized 166,828 of 175,000 tokens. The packages
-  recognized 167,082, gaining 254 and losing none. A dash means no sample was
-  available. Names, tokenization and regional usage affect these counts. We used
-  some of the same words to find gaps, so this sample cannot measure accuracy
-  on unseen writing.
-- **Corrections.** On 1,827 typo pairs, ferrolex ranked the intended correction
-  first 1,693 times and native Hunspell 1,682 times. The target appeared anywhere
-  in their lists 1,802 and 1,786 times respectively. Ferrolex led on first place
-  in 11 locales, Hunspell in six, with 22 ties. No ferrolex search hit the 250 ms limit.
+**Technical prose** covers [ten articles on photosynthesis](reviews/articles.md).
+The updated dictionaries recognized 40,341 of 43,319 word occurrences, up
+269 over the originals. This measures recognition in a single subject area.
 
-**How to read the table.** Valid and invalid count test cases. Common words shows
-recognition before and after our changes. The last two columns count first-place
-hits out of the same typo pairs. A score of 2 out of 2 tells us very little about
-everyday use. The 21 locales added in v0.3.0 have 307 pairs, including 252 synthetic
-swaps, deletions and duplications at grapheme boundaries.
-
-| Locale | Valid | Invalid | Common words / 5,000 | Typos | ferrolex first | Hunspell first |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `ar` | 19 | 16 | 4887 → 4887 | 14 | 10 | 10 |
-| `bg_BG` | 45 | 20 | 4848 → 4854 | 16 | 14 | 14 |
-| `bn_BD` | 22 | 16 | 4681 → 4769 | 14 | 7 | 7 |
-| `cs_CZ` | 8 | 5 | 4930 → 4930 | 3 | 3 | 3 |
-| `da_DK` | 8 | 16 | 4933 → 4933 | 14 | 11 | 11 |
-| `de_AT` | 500 | 320 | 4791 → 4812 | 173 | 160 | 161 |
-| `de_CH` | 510 | 328 | 4859 → 4880 | 174 | 165 | 164 |
-| `de_DE` | 327 | 224 | 4791 → 4812 | 123 | 116 | 116 |
-| `el_GR` | 15 | 16 | 4702 → 4702 | 14 | 14 | 14 |
-| `en_GB` | 213 | 129 | 4950 → 4955 | 66 | 63 | 63 |
-| `en_US` | 225 | 149 | 4959 → 4963 | 91 | 91 | 90 |
-| `es_ES` | 347 | 184 | 4874 → 4886 | 123 | 114 | 113 |
-| `et_EE` | 81 | 20 | — | 16 | 16 | 15 |
-| `fa_IR` | 13 | 14 | 4550 → 4551 | 13 | 9 | 10 |
-| `fi_FI` | 50 | 20 | 4860 → 4865 | 16 | 15 | 12 |
-| `fr_FR` | 400 | 242 | 4943 → 4943 | 131 | 126 | 125 |
-| `hi_IN` | 25 | 16 | 4752 → 4766 | 14 | 7 | 7 |
-| `hr_HR` | 34 | 20 | — | 16 | 14 | 14 |
-| `hu_HU` | 10 | 16 | 4780 → 4780 | 14 | 14 | 14 |
-| `id_ID` | 11 | 16 | 4387 → 4390 | 14 | 12 | 13 |
-| `it_IT` | 382 | 236 | 4858 → 4887 | 151 | 148 | 147 |
-| `ko_KR` | 39 | 16 | 3892 → 3893 | 14 | 10 | 8 |
-| `lb_LU` | 4 | 4 | — | 2 | 1 | 1 |
-| `lt_LT` | 43 | 20 | 4931 → 4931 | 16 | 13 | 14 |
-| `lv_LV` | 25 | 20 | 4913 → 4913 | 16 | 13 | 13 |
-| `nb_NO` | 8 | 4 | 4873 → 4874 | 2 | 2 | 2 |
-| `nl_NL` | 440 | 308 | 4924 → 4924 | 181 | 164 | 159 |
-| `nn_NO` | 4 | 4 | — | 2 | 1 | 1 |
-| `pl_PL` | 498 | 247 | 4929 → 4932 | 131 | 124 | 123 |
-| `pt_BR` | 324 | 228 | 4951 → 4951 | 147 | 145 | 146 |
-| `pt_PT` | 21 | 16 | 4737 → 4737 | 14 | 10 | 10 |
-| `ro_RO` | 31 | 18 | 4865 → 4865 | 14 | 12 | 14 |
-| `ru_RU` | 34 | 16 | 4936 → 4936 | 14 | 12 | 12 |
-| `sk_SK` | 9 | 5 | 4914 → 4914 | 3 | 3 | 3 |
-| `sl_SI` | 42 | 20 | 4946 → 4946 | 16 | 13 | 12 |
-| `sv_SE` | 63 | 24 | 4881 → 4881 | 14 | 14 | 14 |
-| `tr_TR` | 27 | 12 | 4843 → 4847 | 3 | 3 | 3 |
-| `uk_UA` | 10 | 16 | 4880 → 4881 | 14 | 13 | 13 |
-| `vi_VN` | 30 | 16 | 3078 → 3092 | 14 | 11 | 11 |
+| Locale | Valid | Invalid | Common words / 5,000 | Typos | First | Anywhere | Timeouts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `ar` | 19 | 16 | 4887 → 4887 | 14 | 11 | 14 | 0 |
+| `bg_BG` | 45 | 20 | 4848 → 4854 | 16 | 14 | 16 | 0 |
+| `bn_BD` | 22 | 16 | 4681 → 4769 | 14 | 7 | 11 | 0 |
+| `cs_CZ` | 8 | 5 | 4930 → 4930 | 3 | 3 | 3 | 0 |
+| `da_DK` | 8 | 16 | 4933 → 4933 | 14 | 11 | 14 | 0 |
+| `de_AT` | 501 | 315 | 4791 → 4812 | 173 | 163 | 170 | 0 |
+| `de_CH` | 511 | 323 | 4859 → 4880 | 174 | 166 | 172 | 0 |
+| `de_DE` | 328 | 219 | 4791 → 4812 | 123 | 116 | 121 | 0 |
+| `el_GR` | 15 | 16 | 4702 → 4702 | 14 | 14 | 14 | 0 |
+| `en_GB` | 214 | 129 | 4950 → 4955 | 66 | 64 | 64 | 0 |
+| `en_US` | 225 | 149 | 4959 → 4963 | 91 | 91 | 91 | 0 |
+| `es_ES` | 353 | 181 | 4874 → 4886 | 123 | 115 | 120 | 0 |
+| `et_EE` | 81 | 20 | — | 16 | 16 | 16 | 0 |
+| `fa_IR` | 13 | 14 | 4550 → 4551 | 13 | 9 | 13 | 0 |
+| `fi_FI` | 50 | 20 | 4860 → 4865 | 16 | 15 | 16 | 1 |
+| `fr_FR` | 401 | 244 | 4943 → 4943 | 131 | 126 | 131 | 0 |
+| `hi_IN` | 25 | 16 | 4752 → 4766 | 14 | 7 | 11 | 0 |
+| `hr_HR` | 34 | 20 | — | 16 | 15 | 16 | 0 |
+| `hu_HU` | 10 | 16 | 4780 → 4780 | 14 | 14 | 14 | 0 |
+| `id_ID` | 11 | 16 | 4387 → 4390 | 14 | 12 | 14 | 0 |
+| `it_IT` | 384 | 236 | 4858 → 4887 | 151 | 149 | 150 | 0 |
+| `ko_KR` | 39 | 16 | 3892 → 3893 | 14 | 12 | 13 | 1 |
+| `lb_LU` | 4 | 4 | — | 2 | 1 | 2 | 0 |
+| `lt_LT` | 43 | 20 | 4931 → 4931 | 16 | 13 | 16 | 0 |
+| `lv_LV` | 25 | 20 | 4913 → 4913 | 16 | 13 | 16 | 0 |
+| `nb_NO` | 8 | 4 | 4873 → 4874 | 2 | 2 | 2 | 0 |
+| `nl_NL` | 440 | 307 | 4924 → 4924 | 181 | 166 | 179 | 0 |
+| `nn_NO` | 4 | 4 | — | 2 | 1 | 2 | 0 |
+| `pl_PL` | 498 | 248 | 4929 → 4932 | 131 | 124 | 131 | 0 |
+| `pt_BR` | 324 | 228 | 4951 → 4951 | 147 | 145 | 147 | 0 |
+| `pt_PT` | 21 | 16 | 4737 → 4737 | 14 | 10 | 14 | 0 |
+| `ro_RO` | 31 | 18 | 4865 → 4865 | 14 | 12 | 14 | 0 |
+| `ru_RU` | 34 | 16 | 4936 → 4936 | 14 | 12 | 14 | 0 |
+| `sk_SK` | 9 | 5 | 4914 → 4914 | 3 | 3 | 3 | 0 |
+| `sl_SI` | 42 | 20 | 4946 → 4946 | 16 | 14 | 16 | 0 |
+| `sv_SE` | 75 | 23 | 4881 → 4881 | 14 | 14 | 14 | 0 |
+| `tr_TR` | 27 | 12 | 4843 → 4847 | 3 | 3 | 3 | 0 |
+| `uk_UA` | 10 | 16 | 4880 → 4881 | 14 | 14 | 14 | 0 |
+| `vi_VN` | 30 | 16 | 3078 → 3092 | 14 | 12 | 13 | 0 |
 
 ### Reproducing the results
 
 Run `pnpm quality` for the spelling tests and `pnpm quality --frequent` for
-common words (requires uv). The [sampling notes](reviews/quality-2026-12-29.md)
+common words (requires curl and tar). The [sampling notes](reviews/quality-2026-12-29.md)
 describe normalization and capitalization. That report records the earlier test set.
 
-The ferrolex column uses the default 250 ms budget. No search on a built
-dictionary timed out. The [native Hunspell comparison](https://github.com/sebastian-software/ferrolex/blob/03d7cc80036f4eb4817ba513de69bd7b89abc979/docs/catalog-quality.md)
-uses [5c3bd546](https://github.com/hunspell/hunspell/commit/5c3bd54650936e0546b843f0d99be7fe8033a3a8).
-We retained those scores because the pairs and test inputs are unchanged.
+Run `pnpm articles` for the separate technical prose sample.
 
 ### Ranking policy
 
@@ -196,8 +185,7 @@ the three contextual bundles scored 983 first places compared with 782
 in the published plain baseline. On our 387 dictionary regression cases
 they scored 360 first places versus 367 plain, but found the target
 anywhere 385 times versus 381. We kept the contextual models for the
-broader typing-error coverage. The per-locale table above remains a
-historical comparison without ranking.
+broader typing-error coverage. Those regression figures predate the latest fixture review.
 
 The manifest records the model filename, its license and whether the ZIP
 includes context in each file's `ranking` field. A null value means plain
@@ -265,7 +253,7 @@ See the [language directories](languages) for examples and notes on each diction
 - Other words were written for this repository, most of them by an AI model. In French, Italian,
   Dutch, Polish, and Portuguese these are nearly all, because the originals already have the frequent words of Wikidata.
 
-Native speakers can [review part of a list](https://github.com/sebastian-software/ferrolex-words/issues/18)
+See the [language review](reviews/language-check.md). You can [report a spelling problem](https://github.com/sebastian-software/ferrolex-words/issues/new)
 or [help with Arabic, Indonesian, Korean, Persian, or Vietnamese](https://github.com/sebastian-software/ferrolex-words/issues/19).
 See the [review instructions](CONTRIBUTING.md#review-a-language).
 
@@ -281,8 +269,8 @@ pnpm quality        # compare each original with its updated build
 pnpm quality --bundled  # compare loader behavior with the pinned Node version (0.7.0 lacks v2)
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
-pnpm typos de_DE    # list possible hidden typos for review (requires uv)
-pnpm package        # build release ZIPs and manifest.json (requires Python 3 and curl)
+pnpm typos de_DE    # list possible hidden typos for review (requires curl and tar)
+pnpm package        # build release ZIPs and manifest.json (requires Node 24 and curl)
 ```
 
 `pnpm quality fi_FI et_EE` limits the comparison to selected locales. The
@@ -329,15 +317,15 @@ Applications can load the tables on demand. Use zero for missing pairs.
 Check the effect on your own text before enabling context, since raw counts
 depend on the corpus size and domain.
 
-To refresh, download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
-as `.cache/<code>.bz2` using the three-letter codes in [the generator](scripts/frequencies.py).
-Run `python3 scripts/frequencies.py .cache es fr it` for a subset or
-`python3 scripts/frequencies.py .cache` for the whole catalog. The source URLs
+To refresh, install bzip2 and download the [Tatoeba detailed exports](https://tatoeba.org/en/downloads)
+as `.cache/<code>.bz2` using the three-letter codes in [the generator](scripts/frequencies.ts).
+Run `node scripts/frequencies.ts .cache es fr it` for a subset or
+`node scripts/frequencies.ts .cache` for the whole catalog. The source URLs
 are rolling exports. Compare the source hashes and Unicode versions in the headers
 when reproducing a snapshot. Packaging uses the checked-in tables offline.
 
 For a separate ranking experiment, run
-`node scripts/frequency-cases.mjs > .cache/frequent.tsv` with Node 24 and uv.
+`node scripts/frequency-cases.mjs > .cache/frequent.tsv` with Node 24, curl and tar.
 It selects 100 common accepted words per Romance language from wordfreq 3.1.1,
 excludes existing typo pairs and introduces a swap, deletion or duplication.
 The sample favors frequent targets by design. Keep it separate from the

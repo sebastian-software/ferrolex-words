@@ -1,3 +1,4 @@
+import { tokens } from "./wordfreq.ts";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
@@ -21,13 +22,9 @@ test("the quality report compares identical Estonian cases before and after the 
 });
 
 test("frequency samples keep combining marks and restore Greek final sigma", () => {
-  const script = `
-from sample import tokens
-assert list(tokens("hi", ["नाक", "जाकर", "123", "a-b"])) == ["नाक", "जाकर"]
-assert list(tokens("bn", ["গাড়ি", "গাড়ি"])) == ["গাড়ি"]
-assert list(tokens("el", ["τησ", "της", "όπωσ", "κόσμος"])) == ["της", "όπως", "κόσμος"]
-`;
-  execFileSync("python3", ["-B", "-c", script], { cwd: import.meta.dirname });
+  assert.deepEqual(tokens("hi", ["नाक", "जाकर", "123", "a-b"]), ["नाक", "जाकर"]);
+  assert.deepEqual(tokens("bn", ["গাড়ি", "গাড়ি"]), ["গাড়ি"]);
+  assert.deepEqual(tokens("el", ["τησ", "της", "όπωσ", "κόσμος"]), ["της", "όπως", "κόσμος"]);
 });
 
 test("bundled ranking uses the same US English cases and leaves plain builds separate", () => {
@@ -60,4 +57,11 @@ test("rebuilding a locale never mixes old and current models", async (t) => {
       ranking.model, code + ".freq.tsv", ...(ranking.context ? [code + ".pairs.tsv"] : []),
     ] : []);
   }
+});
+
+test("article coverage counts prose and excludes notes, navigation and tables", async () => {
+  const { paragraphs } = await import("./articles.ts");
+  const html = '<p>outside</p><div class="mw-parser-output"><p>A <b>leaf</b><sup>citation</sup> grows.</p>' +
+    '<nav><p>menu</p></nav><table><tr><td><p>numbers</p></td></tr></table><p>caffe\u0300</p></div>';
+  assert.equal(paragraphs(html), "A leaf grows. caffè");
 });

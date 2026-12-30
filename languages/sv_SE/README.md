@@ -22,17 +22,17 @@ See the [source review](../../reviews/sv_SE.md) and [credits](original/SALDOM.tx
 ## Rebuild the base dictionary
 
 Normal builds use the checked-in conversion. To reproduce it from the university’s
-2017 XML file, run these commands from the repository root with Python 3.
+2017 XML file, run these commands from the repository root with Node 24.
 
 ```sh
 mkdir -p .cache
 curl -fL https://svn.spraakbanken.gu.se/sb-arkiv/pub/lmf/saldom/saldom.xml -o .cache/saldom.xml
-python3 languages/sv_SE/import.py .cache/saldom.xml
+node languages/sv_SE/import.ts .cache/saldom.xml
 git diff --exit-code -- languages/sv_SE/original/sv_SE.dic
 pnpm check sv_SE
 ```
 
-The importer verifies the SHA-256 in `language.json` before parsing the XML.
+The importer verifies the SHA-256 in `language.json` before writing the dictionary.
 It takes written forms from WordForm elements, skipping compound stems,
 numbered parts of phrases and strings other than letters and internal hyphens.
 It sorts the 868,821 distinct forms by Unicode code point. The small Hunspell

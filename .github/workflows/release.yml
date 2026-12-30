@@ -53,7 +53,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm package
-      - run: python3 scripts/check-release.py
+      - run: node scripts/check-release.ts
       - run: gh release upload "$TAG" dist/release/* --clobber
         env:
           GH_TOKEN: ${{ github.token }}

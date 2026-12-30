@@ -1,15 +1,7 @@
 // A deliberately frequency-biased sample for the frequency_rank example.
-import { execFileSync } from 'node:child_process';
+import { buckets } from "./wordfreq.ts";
 import { SpellChecker } from '@ferrolex/node';
 import { readLanguage, buildLanguage } from './languages.mjs';
-
-const sample = `
-import json, sys
-from itertools import islice
-from wordfreq import iter_wordlist
-words = (w for w in iter_wordlist(sys.argv[1]) if w.isalpha() and 6 <= len(w) <= 12)
-print(json.dumps(list(islice(words, 3000))))
-`;
 
 for (const locale of ['es_ES', 'fr_FR', 'it_IT']) {
   const language = readLanguage(locale);
@@ -17,9 +9,7 @@ for (const locale of ['es_ES', 'fr_FR', 'it_IT']) {
   const checker = SpellChecker.fromHunspell(aff, dic, { tolerant: !!language.original.tolerant });
   const used = new Set([...language.tests.typos.flat(), ...language.tests.wrong]);
   const segmenter = new Intl.Segmenter(locale.replace('_', '-'));
-  const words = JSON.parse(execFileSync('uv', [
-    'run', '--no-project', '--with', 'wordfreq==3.1.1', 'python', '-c', sample, locale.slice(0, 2),
-  ], { encoding: 'utf8' }));
+  const words = buckets(locale.slice(0, 2)).flat().filter(word => /^\p{L}{6,12}$/u.test(word)).slice(0, 3000);
   let count = 0;
   for (const word of words) {
     if (used.has(word) || !checker.check(word)) continue;

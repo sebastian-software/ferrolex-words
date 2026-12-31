@@ -88,3 +88,77 @@ suggestion and with the full returned list.
 The [common word sample](../README.md#quality-by-locale) and
 [technical prose sample](articles.md) reproduced the previous counts for
 every locale. Both measure word recognition separately from suggestions.
+
+## Why first hits changed
+
+Across the catalog, 17 targets lost first place and nine gained it. All 17
+remained in the list. Six cases occur in both German suites, leaving 11
+distinct losses. The table below combines those duplicates because their
+ranks agree. The Austrian suite also has four losses of its own.
+
+The [first stage](https://github.com/sebastian-software/ferrolex/blob/ferrolex-v0.8.0/crates/ferrolex-hunspell/src/ranking.rs#L514-L546)
+sorts expanded candidates by edit cost, prior order, word boundaries and
+frequency. The [v2 model](https://github.com/sebastian-software/ferrolex/blob/ferrolex-v0.8.0/crates/ferrolex-suggest/src/learned.rs#L165-L260)
+then scores the first 24, using frequency again. Ten of the 17 losses
+already appear after the first sort. The other seven occur in v2.
+
+| Input | Target | Packaged winner | After first sort | Final rank | Final without v2 log count |
+| --- | --- | --- | ---: | ---: | ---: |
+| Gascht | Gatsch | Gesicht | 46 | 46 | 46 |
+| Gescheiterl | Gscheiterl | Gescheitert | 3 | 7 | 4 |
+| Pickrel | Pickerl | Pickel | 1 | 2 | 1 |
+| Watshcen | Watschen | Waschen | 1 | 2 | 1 |
+| Burgre | Burger | Bürger | 1 | 2 | 1 |
+| Hastag | Hashtag | Hastig | 3 | 5 | 4 |
+| Traige | Triage | Trage | 2 | 4 | 1 |
+| Ukrainekrige | Ukrainekriege | Ukrainekrieg | 2 | 2 | 2 |
+| YouTubre | YouTuber | YouTube | 2 | 2 | 1 |
+| gednert | gendert | geändert | 1 | 4 | 1 |
+| esprots | esports | sports | 1 | 3 | 1 |
+
+For example, the table records 196 occurrences of `Bürger` and nine of
+`Burger`. Removing only the v2 log-count term restores `Burger` in both
+locales. By contrast, `Gatsch` starts at rank 46, outside the v2 shortlist.
+Flattening the counts in the first stage as well moves it to 15. Neither
+`Ukrainekriege` nor `Ukrainekrieg` has a count, and their order survives
+all frequency controls. Missing counts mean the word has no entry in the
+sample, which omits singletons.
+
+### Controlled runs
+
+Only the three locales with expanded search are included here. Each row
+starts from the shipped model unless stated otherwise. The recovery column
+counts the original losses restored, including repeated regional cases.
+Totals also reflect new losses and gains.
+
+| Configuration | Recovered / 17 | First / 387 | Synthetic first / 1,080 |
+| --- | ---: | ---: | ---: |
+| Plain dictionary | 17 | 370 | 782 |
+| Shipped model | 0 | 360 | 983 |
+| Preserve first sort | 7 | 365 | 961 |
+| Remove v2 log count | 11 | 371 | 954 |
+| Remove v2 missing-count penalty | 3 | 363 | 982 |
+| Remove both v2 terms | 11 | 373 | 932 |
+| Also set every recorded count to two | 12 | 374 | 914 |
+
+Keep the shipped weights. Removing the log-count term costs 29 synthetic
+first hits. The smaller missing-count change warrants a separate test on
+fresh examples of regional spellings, newer words and inflections before
+changing the model. For targets outside the shortlist, test whether keeping
+the original first suggestion in the pool helps. These cases are now
+diagnostic data and should stay separate from future validation.
+
+Run the following from the repository root with the frozen suite linked
+above. Omit the path to run only the dictionary cases.
+
+```sh
+node scripts/ranking-diagnostics.mjs /path/to/misspellings-blind.tsv
+```
+
+The script uses temporary copies, isolated words and unlimited suggestion
+time. The plain and packaged totals matched the timed runs for these three
+locales. The first-sort control sets the reciprocal-position coefficient
+to 10,000 and clears all other learned weights to preserve shortlist order.
+The flat-count control retains vocabulary membership. Standard output gives
+the ranks of each loss. Standard error shows the locale, configuration,
+dictionary first hits and synthetic first hits.

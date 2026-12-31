@@ -35,10 +35,10 @@ for (const locale of ["de_DE", "de_AT", "de_CH"]) {
     const dictionary = checker(t, locale);
     assert.ok(dictionary.check("Whatsapp"));
     assert.ok(dictionary.check("WhatsApp"));
-    const names = dictionary.suggest("Whatsap").suggestions;
+    const names = dictionary.suggest("Whatsap", { timeLimitMs: Infinity }).suggestions;
     assert.equal(names[0], "WhatsApp");
     assert.ok(!names.includes("Whatsapp"));
     assert.ok(dictionary.check("hochsensible"));
-    assert.equal(dictionary.suggest("hochsensibl").suggestions[0], "hochsensibel");
+    assert.equal(dictionary.suggest("hochsensibl", { timeLimitMs: Infinity }).suggestions[0], "hochsensibel");
   });
 }

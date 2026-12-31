@@ -4,6 +4,7 @@ ABGB/m
 abgepascht/A
 abpaschen/IXY
 Absam/Sm
+Abstellkammerl/NSm
 abzupaschen
 Achensee/Sm
 Achterl/NSm
@@ -100,6 +101,9 @@ Bamperletsch/Sm
 Bankerl/NSm
 bankerl/NSmoz
 Bankomat/PSm
+Bankomatbehebung/Pm
+Bankomatbeleg/EPSTm
+Bankomatgebühr/Pm
 Bankomatkassa/m
 Bankomatkasse/Nm
 Bärnbach/Sm
@@ -191,6 +195,7 @@ Burgi/S
 Buschenschank/Pijm
 Busserl/NSm
 busserl/NSmoz
+Buttersemmerl/NSm
 BVAEB/m
 BVT/m
 BZÖ
@@ -226,6 +231,7 @@ Dolm/EPSm
 Dönerstand/STm
 Dönerstände/Nm
 Dorfstadl/NSm
+Dörrzwetschke/Nm
 Doskozil/Sm
 Drahdiwaberl/Sm
 Drautaler/FNSm
@@ -308,6 +314,7 @@ FinanzOnline/m
 Finanzprokuratur/Pm
 Fischerl/NSm
 Fisolengulasch/Sm
+Fisolensalat/EPSm
 fixangestellt/A
 Fixanstellung/Pm
 Fixstarter/FNSm
@@ -379,6 +386,7 @@ Gemeindevorständin/m
 Gemeindevorständinnen/m
 gemotschkert/A
 Gemüsestandl/NSm
+Genierer/Sm
 gepackelt/A
 Gepäcks/hij
 gepeckt/A
@@ -609,6 +617,7 @@ Jännerhälfte/Nm
 Jännerwoche/Nm
 Jaukerl/NSm
 Jausen/hij
+Jausenbrettl/NSm
 jausnen/DIXY
 Jelinek/S
 Jenbach/Sm
@@ -633,6 +642,7 @@ Justizwachebeamtinnen/m
 Käferbohnensalat/EPSm
 Kahlenberg/Sm
 Kalbsbutzerl/NSm
+Kammerl/NSm
 Kamptal/Sm
 Kamptaler/FNSm
 Kanari/Sm
@@ -713,6 +723,7 @@ Klobasse/Nm
 Klumpert/Sm
 Knittelfeld/Sm
 Knittelfelder/FNSm
+Knödelbrot/STm
 Knofl/Sm
 knotzen/DIXY
 Knotzerei/Pm
@@ -782,6 +793,7 @@ Langenlois/m
 Langenzersdorf/Sm
 Laßnitz/m
 Laudon/S
+Laugenstangerl/NSm
 Laurenz
 Lauterach/Sm
 Lebensmitteldiskonter/NSm
@@ -863,6 +875,7 @@ Marillen/hij
 Marktstandl/NSm
 Marmorgugelhupf/EPSm
 Maronibrater/FNSm
+Maronistand/STm
 Maronistandl/NSm
 Martinigansl/NSm
 Maschkerer/FNSm
@@ -894,6 +907,7 @@ Millirahmstrudel/NSm
 Mindestsicherungs/hij
 Mistelbach/Sm
 Mistelbacher/FNSm
+Mistküberl/NSm
 Mistkübler/FNSm
 Mistplätze/Nm
 Mittersill/Sm
@@ -1018,6 +1032,8 @@ Packelei/Pm
 packeln/DIXY
 Packerl/NSm
 packerl/NSmoz
+Packerlwein/EPSTm
+Palatschinkenessen/Sm
 Palawatsch/m
 Pallawatsch/m
 Palmbuschen/m
@@ -1076,6 +1092,7 @@ Pflasterl/NSm
 Pflegschafts/hij
 Pichler/S
 Pickerl/hij
+pickig/A
 Pickzettel/NSm
 Pignolien/m
 Pimperl/hij
@@ -1102,6 +1119,8 @@ Popscherl/NSm
 Popschi/Sm
 Postenschacher/Sm
 Postkasterl/NSm
+Postlerin/m
+Postlerinnen/m
 Potitze/Nm
 Powidl/hij
 pracken/DIXY
@@ -1202,6 +1221,7 @@ Saualpe/m
 Schachterl/NSm
 Schalerl/NSm
 Schallenberg/Sm
+Schanigartensaison/Pm
 Schas/m
 schasaugert/An
 Schastrommel/Nm
@@ -1254,6 +1274,7 @@ Schiweltcup/Sm
 Schiwoche/Nm
 Schladminger/FNSm
 Schlapfe/Nm
+Schlecker/NSm
 Schlutzkrapfen/m
 Schmähführer/FNSm
 schmähstad/A
@@ -1262,9 +1283,12 @@ Schmattes/m
 Schmerzengeld/STm
 Schmerzengelder/m
 Schmerzengeldern/m
+Schnackerl/NSm
+Schnackerlstoßen/Sm
 schnapsen/DIXY
 Schnapsen/Sm
 Schnapserl/NSm
+Schneidbrettl/NSm
 Schnittlauchsauce/Nm
 Schnittlauchsoße/Nm
 Schnitzel/hij
@@ -1371,6 +1395,7 @@ Stockerl/hij
 stockerl/NSmoz
 Stöckl/NSm
 stöckl/NSmoz
+Stopptafel/Nm
 Störgeher/FNSm
 Strache/Sm
 Strankerl/NSm
@@ -1588,6 +1613,7 @@ Zniachtl/NSm
 zuagroast/A
 Zuagroaste/NRm
 Zuckergoscherl/NSm
+zuckerhältig/A
 Zuckerl/NSijm
 zuckerl/NSmoz
 zuckerlrosa

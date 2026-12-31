@@ -38,5 +38,8 @@ has some of them, but with gaps: it knows "rausgehen" and "herunterladen", but n
 Strongly vulgar words have the flag `n`: the dictionary accepts them, but never suggests them. The
 original does the same with its own.
 
+The original also has this flag for "na", so nobody got "na gut" for "nagut" or "na ja" for "naja". `removed.dic` takes
+this entry out, and `words.dic` has the word without the flag.
+
 Some of our nouns have the flag `F`, which also makes forms such as "GamerIn". The official spelling
 does not have them, but the original does the same for its own words.

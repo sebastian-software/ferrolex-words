@@ -1,0 +1,4 @@
+# Entries of the original that we leave out, one per line.
+# "na" has the flag for words that are never suggested, but "na gut" and "na ja" are normal German.
+# words.dic has it without the flag.
+na/n

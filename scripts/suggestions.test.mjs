@@ -18,6 +18,15 @@ test("British English suggests shadowban", (t) => {
   assert.ok(dictionary.suggest("shdowban").suggestions.includes("shadowban"));
 });
 
+test("all German dictionaries suggest phrases with na", (t) => {
+  for (const locale of ["de_DE", "de_AT", "de_CH"]) {
+    const dictionary = checker(t, locale);
+    for (const [typo, phrase] of [["nagut", "na gut"], ["naklar", "na klar"], ["Nadann", "Na dann"]]) {
+      assert.ok(dictionary.suggest(typo).suggestions.includes(phrase), `${locale}: ${typo}`);
+    }
+  }
+});
+
 test("US English accepts profane abbreviations without suggesting them", (t) => {
   const dictionary = checker(t, "en_US");
   for (const word of ["wtf", "stfu", "lmfao", "omfg"]) {

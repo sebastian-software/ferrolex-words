@@ -37,6 +37,6 @@ accept each of them.
 
 The original has "Paradeiser" and "Schmäh" twice, once with the flag `n` for words that are never suggested, and
 "Ländle" and "Koloniakübel" only with that flag. In Austria these are normal words, so `removed.dic` takes the entries
-with the flag out.
+with the flag out. It does the same with "na", see [German](../de_DE/README.md#good-to-know).
 
 Strongly vulgar words of ours have the flag `n`: the dictionary accepts them, but never suggests them.

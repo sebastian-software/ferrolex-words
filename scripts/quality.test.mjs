@@ -65,3 +65,21 @@ test("article coverage counts prose and excludes notes, navigation and tables", 
     '<nav><p>menu</p></nav><table><tr><td><p>numbers</p></td></tr></table><p>caffe\u0300</p></div>';
   assert.equal(paragraphs(html), "A leaf grows. caffè");
 });
+
+test("the pinned binding applies the Spanish v2 model", async (t) => {
+  const { mkdtempSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { SpellChecker } = await import("@ferrolex/node");
+  const { buildLanguage, copyRankingFiles, readLanguage } = await import("./languages.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "ferrolex-v2-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const { aff, dic } = buildLanguage(readLanguage("es_ES"), dir);
+  const suggest = () => SpellChecker.fromHunspell(aff, dic)
+    .suggest("retuiter", { timeLimitMs: Infinity }).suggestions;
+  const plain = suggest();
+  copyRankingFiles("es_ES", dir);
+  const ranked = suggest();
+  assert.equal(ranked[0], "retuitear");
+  assert.notDeepEqual(ranked, plain);
+});

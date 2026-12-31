@@ -40,3 +40,36 @@ The original has "Paradeiser" and "Schmäh" twice, once with the flag `n` for wo
 with the flag out.
 
 Strongly vulgar words of ours have the flag `n`: the dictionary accepts them, but never suggests them.
+
+## Austrian frequency data
+
+The Austrian bundle includes 67,921 forms in `de.freq.tsv`. The 66,505 German
+Tatoeba counts stay unchanged, as do the German context pairs. The remaining
+1,416 forms come from [ParlaMint-AT](https://github.com/acdh-oeaw/parlamint-static/tree/097e6eb333bc24d0986600786290c183c0d9af5c).
+See Erjavec, Tomaž et al. (2024), [ParlaMint 4.1](https://hdl.handle.net/11356/1912),
+CLARIN.SI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+We count the sittings in which each regional dictionary form occurs in speech.
+The vocabulary includes our Austrian additions and entries specific to the
+Austrian original, with inflections. We normalize tokens as for German and
+keep a form if it occurs in at least two of the 1,221 sittings from 1996 to
+2022. The [supplement](../../frequencies/de_AT.sittings.tsv) records those
+counts, including forms already known to Tatoeba.
+
+Parliamentary speech favors politics and public administration. To limit
+that bias, the bundle uses `1 + floor(log2(sittings))` as a ranking weight
+for missing forms. For example, 18 sittings mentioning `Hendl` give it a
+weight of 5. This is a measure of breadth across debates. It cannot tell
+us how often people use a word in everyday conversation.
+
+To rebuild from the repository root with Node 24, extract the pinned XML
+editions into an empty directory. The script checks the SHA-256 digest of
+the XML files in filename order before writing the supplement.
+
+```sh
+mkdir -p .cache/at
+curl -fsSL https://codeload.github.com/acdh-oeaw/parlamint-static/tar.gz/097e6eb333bc24d0986600786290c183c0d9af5c -o .cache/at.tar.gz
+tar -xzf .cache/at.tar.gz -C .cache/at --strip-components=3 parlamint-static-097e6eb333bc24d0986600786290c183c0d9af5c/data/editions
+node scripts/austrian-frequency.mjs .cache/at
+node scripts/build.mjs de_AT
+```

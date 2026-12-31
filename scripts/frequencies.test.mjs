@@ -1,3 +1,5 @@
+import { speechWords } from "./austrian-frequency.mjs";
+import { austrianTable } from "./regional.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { count, tokens } from "./frequencies.ts";
@@ -44,4 +46,18 @@ test("ZIPs have fixed timestamps, order and permissions", (t) => {
     createHash("sha256").update(readFileSync(path)).digest("hex"),
     "e2d73992ff440881dac8b6b0b2f9fcbda1314aba27dc81e1e904fb430412fb7a",
   );
+});
+
+test("a sitting counts speech once and excludes speaker notes", () => {
+  const xml = "<u><note>Wien</note><seg>Hendl, Hendl!</seg><seg>Hendl und Beisl</seg></u>";
+  assert.deepEqual([...speechWords(xml, new Set(["wien", "hendl", "beisl"]))], ["hendl", "beisl"]);
+});
+
+test("regional evidence fills gaps and keeps the base count and pair digest", () => {
+  const base = "# Source SHA-256: abc\ngatsch\t42\n";
+  const supplement = "# Source credit\nbeisl\t7\ngatsch\t9\nhendl\t18\n";
+  const table = austrianTable(base, supplement);
+  assert.ok(table.startsWith("# Source SHA-256: abc\n# Source credit\n"));
+  assert.ok(table.endsWith("beisl\t3\ngatsch\t42\nhendl\t5\n"));
+  assert.throws(() => austrianTable(base, "a\t2\na\t3\n"));
 });

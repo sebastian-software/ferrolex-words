@@ -9,6 +9,8 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
+import { austrianTable } from "./regional.ts";
+
 const root = join(import.meta.dirname, "..");
 
 /** The locales in the arguments of the program, or all of them. */
@@ -200,7 +202,13 @@ export function copyRankingFiles(locale, directory) {
   copyFileSync(join(root, "models", model), join(directory, model));
   for (const kind of context ? ["freq", "pairs"] : ["freq"]) {
     const name = `${code}.${kind}.tsv`;
-    copyFileSync(join(root, "frequencies", name), join(directory, name));
+    const source = join(root, "frequencies", name);
+    if (locale === "de_AT" && kind === "freq") {
+      const supplement = readFileSync(join(root, "frequencies", "de_AT.sittings.tsv"), "utf8");
+      writeFileSync(join(directory, name), austrianTable(readFileSync(source, "utf8"), supplement));
+    } else {
+      copyFileSync(source, join(directory, name));
+    }
   }
   copyFileSync(join(root, "models", "NOTICE.md"), join(directory, "RANKING.md"));
   return { model, context, license: context ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR" };

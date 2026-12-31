@@ -44,3 +44,15 @@ no rule files or example lists.
 [Calibration and fresh examples](https://github.com/sebastian-software/ferrolex/blob/34ce1ca708c4e65e76efce0901360a468bfd4c67/docs/multilingual-ranking.md#calibration-and-fresh-examples).
 
 [Training and evaluation instructions](https://github.com/sebastian-software/ferrolex/blob/4befa2fcf1afec1f734980241839425e77b26a03/docs/multilingual-ranking.md#synthetic-screening-across-the-remaining-31-languages).
+
+## Regional weights
+
+Sebastian Software GmbH and contributors adapted the English v2 weights for
+British English, adjusting the balance of rank, frequency and edits. The
+British version retains the English credits above and CC BY-SA 4.0.
+
+For Portugal and Brazil we set separate rank weights by hand and reduced
+the cost of missing accents and cedillas. We evaluated the weights with
+synthetic errors using the shared Portuguese Tatoeba counts. Both tables
+are available under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
+See the Portuguese frequency file for contributor credits.

@@ -196,10 +196,11 @@ export function copyRankingFiles(locale, directory) {
   for (const name of ["RANKING.md", ...["errors", "errors-v2", "freq", "pairs"].map(kind => `${code}.${kind}.tsv`)]) {
     rmSync(join(directory, name), { force: true });
   }
-  const context = ["en_US", "de_DE", "de_AT"].includes(locale);
-  if (!context && !["es_ES", "fr_FR", "pl_PL", "ru_RU", "tr_TR"].includes(locale)) return null;
+  const context = ["en_US", "en_GB", "de_DE", "de_AT", "es_ES", "fr_FR", "pt_PT", "pt_BR"].includes(locale);
+  if (!context && !["pl_PL", "ru_RU", "tr_TR"].includes(locale)) return null;
   const model = code + ".errors-v2.tsv";
-  copyFileSync(join(root, "models", model), join(directory, model));
+  const sourceModel = ["en_GB", "pt_PT", "pt_BR"].includes(locale) ? locale + ".errors-v2.tsv" : model;
+  copyFileSync(join(root, "models", sourceModel), join(directory, model));
   for (const kind of context ? ["freq", "pairs"] : ["freq"]) {
     const name = `${code}.${kind}.tsv`;
     const source = join(root, "frequencies", name);
@@ -211,5 +212,5 @@ export function copyRankingFiles(locale, directory) {
     }
   }
   copyFileSync(join(root, "models", "NOTICE.md"), join(directory, "RANKING.md"));
-  return { model, context, license: context ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR" };
+  return { model, context, license: ["en", "de"].includes(code) ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR" };
 }

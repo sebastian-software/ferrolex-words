@@ -8,7 +8,7 @@ programs that read Hunspell files, brought up to date.
 · [Quality by locale](#quality-by-locale) · [Ranking policy](#ranking-policy)
 
 The current build provides **one ZIP per locale**. Use the complete
-archive. Eight dictionaries include the ranking files selected for that
+archive. Eleven dictionaries include the ranking files selected for that
 locale. The other 31 rely on dictionary order. The download above points
 to the earlier v0.5.0 release.
 
@@ -90,13 +90,13 @@ Both dictionaries accept only literal additions in this build.
 
 ## Quality by locale
 
-We tested all 39 dictionaries as shipped with `@ferrolex/node` 0.8.0.
+The table below records the earlier 39-dictionary run with `@ferrolex/node` 0.8.0.
 They accepted **4,922 expected spellings** and rejected **3,000 errors**.
 Of 1,827 typo pairs, **1,700 (93.0%)** had the intended correction first and
 **1,806 (98.9%)** had it anywhere in the list. Seven searches reached the
 250 ms deadline. Counts may vary with system load.
 
-The table uses the [ranking policy](#ranking-policy) for each locale.
+The [five-locale follow-up](reviews/core-context.md) reports results with the new ranking policy and separates two suppressed British spellings.
 On the same fixtures, 0.7.0 and plain 0.8.0 both returned 1,708 first hits
 and 1,803 hits anywhere. The [engine comparison](reviews/ferrolex-0.8.0.md)
 lists the changes and results on a separate synthetic test set.
@@ -168,18 +168,20 @@ directory and keep its files together. No extra model download is needed.
 
 | Locales | Included ranking |
 | --- | --- |
-| de_AT, de_DE, en_US | Expanded candidate search, v2 weights, frequencies and context pairs |
-| es_ES, fr_FR, pl_PL, ru_RU, tr_TR | Calibrated v2 ordering of existing suggestions and frequencies |
-| Remaining 31 locales | Original suggestion order |
+| de_AT, de_DE, en_US, en_GB | Expanded candidate search, v2 weights, frequencies and context pairs |
+| es_ES, pt_PT, pt_BR | Bounded root and inflection search, v2 weights, frequencies and context pairs |
+| fr_FR | Existing candidates, v2 weights, frequencies and context pairs |
+| pl_PL, ru_RU, tr_TR | Calibrated v2 ordering of existing suggestions and frequencies |
+| Remaining 28 locales | Original suggestion order |
 
-The five calibrated models passed [checks on fresh corrections](reviews/calibration.md).
+The original five calibrated models passed [checks on fresh corrections](reviews/calibration.md).
 In the packaged dictionaries they returned 302 first-place hits on the 510
 selection cases, versus 278 plain. These cases influenced selection. Slovak
 lacked fresh confirmation, Italian lost first-place hits and Czech had
 only three independent dictionary examples. All three keep plain order.
 
 On the [1,080 synthetic cases](reviews/ferrolex-0.8.0.md#synthetic-typing-errors),
-the three contextual bundles scored 983 first hits versus 782 plain.
+the original three contextual bundles scored 983 first hits versus 782 plain.
 On the 387 dictionary regression cases for those locales they scored 360
 first hits versus 370 plain, but found the target anywhere 385 times
 versus 382. Both tests use isolated words without sentence context.
@@ -187,9 +189,7 @@ versus 382. Both tests use isolated words without sentence context.
 The manifest records the model filename, its license and whether the ZIP
 includes context in each file's `ranking` field. A null value means plain
 ordering. The legacy `models` array is empty. Older clients that only
-understand v1 weights will use plain ordering. Use a Ferrolex build with
-[calibrated bundle support](https://github.com/sebastian-software/ferrolex/pull/404)
-for all eight dictionaries. Keep [model credits](models/NOTICE.md) with
+understand v1 weights will use plain ordering. The five new context bundles require the [updated Rust engine](reviews/core-context.md) for full support. Keep [model credits](models/NOTICE.md) with
 the tables.
 
 ## What is in a language

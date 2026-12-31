@@ -193,23 +193,24 @@ for (const item of manifest.files as FileRecord[]) {
       (n) => n === "RANKING.md" || /\.(freq|pairs)\.tsv$|\.errors/.test(n),
     )
     .sort();
-  const context = ["en_US", "de_DE", "de_AT"].includes(locale);
+  const context = ["en_US", "en_GB", "de_DE", "de_AT", "es_ES", "fr_FR", "pt_PT", "pt_BR"].includes(locale);
   if (
     !context &&
-    !["es_ES", "fr_FR", "pl_PL", "ru_RU", "tr_TR"].includes(locale)
+    !["pl_PL", "ru_RU", "tr_TR"].includes(locale)
   ) {
     assert.equal(item.ranking, null);
     assert.deepEqual(actual, []);
     continue;
   }
   const model = code + ".errors-v2.tsv";
+  const sourceModel = ["en_GB", "pt_PT", "pt_BR"].includes(locale) ? locale + ".errors-v2.tsv" : model;
   assert.deepEqual(item.ranking, {
     model,
     context,
-    license: context ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR",
+    license: ["en", "de"].includes(code) ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR",
   });
   const expected: Record<string, string> = {
-    [model]: "models/" + model,
+    [model]: "models/" + sourceModel,
     "RANKING.md": "models/NOTICE.md",
     [code + ".freq.tsv"]: output + code + ".freq.tsv",
   };

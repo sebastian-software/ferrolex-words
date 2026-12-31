@@ -1,0 +1,102 @@
+# Original examples by Sebastian Software GmbH and contributors. Same license as words.dic.
+# Domain, typo, sentence with the expected spelling in brackets.
+home	serpilière	Passe un coup de [serpillière] dans la cuisine.
+home	wassinge	Dans le Nord, ma mère passe la [wassingue] le samedi.
+home	réfrigirateur	Il reste du lait dans le [réfrigérateur].
+home	canappé	Le chat dort encore sur le [canapé].
+home	oreillier	Je préfère un [oreiller] plus ferme.
+home	armoir	Range les draps dans l'[armoire] du couloir.
+home	tirroirs	J'ai vidé tous les [tiroirs] de la commode.
+home	robient	Le [robinet] de la salle de bains fuit.
+home	vaiselle	C'est ton tour de faire la [vaisselle].
+home	poubele	N'oublie pas de sortir la [poubelle] ce soir.
+home	balait	Passe le [balai] sous la table.
+home	rideuax	Tire les [rideaux], il fait trop clair.
+home	fauteuills	Les deux [fauteuils] viennent de chez mamie.
+home	étagére	Pose les livres sur l'[étagère] du haut.
+home	cramaillère	On pend la [crémaillère] samedi prochain.
+home	moquete	La [moquette] de la chambre est tachée.
+home	couloire	La salle de bains est au bout du [couloir].
+home	ampule	Il faut changer l'[ampoule] de la cave.
+home	clencehs	Les [clenches] des portes sont à changer.
+home	repasées	Tes chemises sont déjà [repassées].
+home	propes	Les draps [propres] sont dans le placard.
+home	nétoyer	Il faudrait [nettoyer] le four avant dimanche.
+home	ranjé	Est-ce que tu as [rangé] ta chambre ?
+home	chaufage	On a rallumé le [chauffage] hier soir.
+home	ouvrete	La fenêtre est restée [ouverte] toute la nuit.
+food	chocolatinne	À Toulouse, je prends une [chocolatine] au petit matin.
+food	baguete	Prends une [baguette] bien cuite en rentrant.
+food	courgetes	J'ai fait revenir les [courgettes] à la poêle.
+food	cassoullet	À Castelnaudary, on a mangé un bon [cassoulet].
+food	choucroutte	En Alsace, on nous a servi une [choucroute] énorme.
+food	quennelles	À Lyon, on mange des [quenelles] de brochet.
+food	pisaladière	À Nice, on a goûté une part de [pissaladière].
+food	galetes	En Bretagne, on mange des [galettes] de sarrasin.
+food	flammekuehce	À Strasbourg, on a partagé une [flammekueche] aux oignons.
+food	pannisses	À Marseille, on a mangé des [panisses] au bord de l'eau.
+food	roblochon	Il faut un [reblochon] entier pour la tartiflette.
+food	dégeuner	On va [déjeuner] chez ma sœur dimanche.
+food	séche	Cette brioche est un peu [sèche] aujourd'hui.
+food	cuitte	La viande est trop [cuite] pour moi.
+food	haricaux	Je prépare des [haricots] verts avec le rôti.
+food	apéritf	Les voisins viennent prendre l'[apéritif] à sept heures.
+food	yaourst	Il n'y a plus de [yaourts] nature.
+food	confitrue	J'ai fait de la [confiture] d'abricots.
+food	saucison	Coupe quelques tranches de [saucisson] pour les invités.
+food	beure	Ajoute une noix de [beurre] dans la poêle.
+food	épiçée	La sauce est trop [épicée] pour les enfants.
+food	champingons	On a ramassé des [champignons] dans la forêt.
+food	fromgae	Il reste un morceau de [fromage] de chèvre.
+food	cuillière	Ajoute une [cuillère] de miel dans le thé.
+food	grattin	Je fais un [gratin] de pommes de terre.
+errands	boulangrie	La [boulangerie] ferme à midi le dimanche.
+errands	pharmacei	Je passe à la [pharmacie] après le travail.
+errands	supermarchée	Le [supermarché] est ouvert jusqu'à neuf heures.
+errands	ordonance	Le médecin m'a donné une [ordonnance] pour ma toux.
+errands	mèrie	Il faut retirer le dossier à la [mairie].
+errands	guicet	Il y a la queue au [guichet] de la gare.
+errands	billetteire	La [billetterie] ouvre une heure avant le concert.
+errands	tiquet	Tu as gardé le [ticket] de caisse ?
+errands	chéque	Est-ce que je peux payer par [chèque] ?
+errands	carefour	Tournez à gauche au prochain [carrefour].
+errands	cordonier	J'ai déposé mes bottes chez le [cordonnier].
+errands	coifeuse	Ma [coiffeuse] est en vacances cette semaine.
+errands	quincallerie	J'ai trouvé les vis à la [quincaillerie] du quartier.
+errands	remboursser	Le magasin a refusé de me [rembourser].
+errands	soldès	Les articles [soldés] ne sont ni repris ni échangés.
+errands	achetté	J'ai [acheté] un cadeau pour ta mère.
+errands	éssayage	Les cabines d'[essayage] sont au fond du magasin.
+errands	presing	Mon manteau est encore au [pressing].
+errands	traboulles	À Lyon, on visite les [traboules] du vieux quartier.
+errands	stationement	Le [stationnement] est payant dans cette rue.
+errands	embouteilages	Il y a toujours des [embouteillages] à cette heure.
+errands	livraision	La [livraison] est prévue demain matin.
+errands	correpondance	J'ai raté ma [correspondance] à cause du retard.
+errands	factirce	La [factrice] a laissé un avis de passage.
+errands	courrses	Je fais les [courses] le vendredi soir.
+conversation	merçi	Un grand [merci] pour ton aide.
+conversation	malhereusement	Je ne peux [malheureusement] pas venir demain.
+conversation	apellerai	Je vous [appellerai] dès mon retour.
+conversation	faisez	Vous [faites] quoi samedi soir ?
+conversation	croivent	Mes parents ne me [croient] jamais.
+conversation	viendera	Ma cousine [viendra] avec ses enfants.
+conversation	contentte	Elle est très [contente] de son nouveau travail.
+conversation	dèsolée	Je suis vraiment [désolée], j'avais oublié.
+conversation	pitchuon	Viens ici, [pitchoun], on va à la plage.
+conversation	fadda	Il est complètement [fada], ton cousin.
+conversation	peuchére	Il a encore raté son train, [peuchère] !
+conversation	drahce	À Lille, on a pris une bonne [drache] en sortant.
+conversation	goens	À Lyon, les [gones] jouent sur la place.
+conversation	gourmende	Ma petite sœur est très [gourmande].
+conversation	parmis	Il y a un médecin [parmi] nous ?
+conversation	language	Surveille un peu ton [langage] devant les petits.
+conversation	annivairsaire	On fête son [anniversaire] samedi soir.
+conversation	mecredi	On se voit [mercredi] après l'école.
+conversation	bizzare	Je trouve ça un peu [bizarre] quand même.
+conversation	inquiete	Ta mère est [inquiète] quand tu ne réponds pas.
+conversation	nouveles	Tu as des [nouvelles] de Paul ?
+conversation	plutot	Je prendrais [plutôt] un café.
+conversation	conaissez	Est-ce que vous [connaissez] mes voisins ?
+conversation	chevals	Les enfants adorent regarder les [chevaux].
+conversation	bonjoru	Dis [bonjour] à la dame.

@@ -284,8 +284,8 @@ See [LICENSE.md](LICENSE.md) for the terms of each dictionary.
 ## Word frequency data
 
 For analysis, the current build also produces one `<language>.freq.tsv` and one
-`<language>.pairs.tsv` for each of the 35 language codes. Regional variants
-share counts. The manifest records file sizes and SHA-256 digests under
+`<language>.pairs.tsv` for each of the 35 language codes. Regional variants share the standalone tables. The [Austrian bundle](languages/de_AT/README.md#austrian-frequency-data)
+also fills gaps from parliamentary debates. The manifest records file sizes and SHA-256 digests under
 `frequencies` and `pairs`. The [coverage report](reviews/multilingual-ranking.md)
 lists table sizes and ranking results for all 39 dictionaries.
 

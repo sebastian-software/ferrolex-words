@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { unzipSync } from "fflate";
+import { austrianTable } from "./regional.ts";
 import { compare } from "./frequencies.ts";
 
 type FileRecord = {
@@ -214,6 +215,12 @@ for (const item of manifest.files as FileRecord[]) {
   };
   if (context) expected[code + ".pairs.tsv"] = output + code + ".pairs.tsv";
   assert.deepEqual(actual, Object.keys(expected).sort());
-  for (const [name, path] of Object.entries(expected)) match(name, path);
+  for (const [name, path] of Object.entries(expected)) {
+    if (locale === "de_AT" && name === "de.freq.tsv") {
+      const base = readFileSync(path, "utf8");
+      const supplement = readFileSync("frequencies/de_AT.sittings.tsv", "utf8");
+      assert.equal(read(name).toString(), austrianTable(base, supplement));
+    } else match(name, path);
+  }
   validateWeights(read(model).toString(), code);
 }

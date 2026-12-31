@@ -40,3 +40,7 @@ original does the same with its own.
 
 Some of our nouns have the flag `F`, which also makes forms such as "GamerIn". The official spelling
 does not have them, but the original does the same for its own words.
+
+The German, Austrian and Swiss dictionaries accept both "Whatsapp" and "WhatsApp" and suggest
+only the brand spelling "WhatsApp". They also allow suggestions for "hochsensibel" and its
+inflected forms. The upstream entry suppresses these suggestions with the flag `n`.

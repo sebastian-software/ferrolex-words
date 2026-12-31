@@ -41,11 +41,34 @@ with the flag out.
 
 Strongly vulgar words of ours have the flag `n`: the dictionary accepts them, but never suggests them.
 
+## Everyday language
+
+The [everyday test](tests/everyday.tsv) covers home life, food, errands and
+conversation. Each of the 40 original examples marks one expected correction
+in brackets. The checker receives the typo and its immediate neighbors.
+Run `node --test scripts/everyday.test.mjs` with the packaged ranking data.
+
+With `@ferrolex/node` 0.8.0 the first suggestion improved from 15 to 38 of
+40 compared with commit `1fc8131`. The two remaining targets, `Mistküberl`
+and `pickige`, both rank second. We selected the examples to cover gaps
+and kept them separate from the main catalog. They measure regression
+coverage, not how often these errors occur in conversation.
+
+We checked 139 German sentences with Austrian or Viennese tags from
+[Tatoeba](https://tatoeba.org/en/downloads). They already belong to the
+German frequency export. We used them to spot gaps and counted no sentence
+twice. The test sentences are new. Usage references include Duden for
+[Genierer](https://www.duden.de/rechtschreibung/Genierer) and
+[pickig](https://www.duden.de/rechtschreibung/pickig), the
+[Österreichisches Wörterbuch](https://www.oebv.at/flippingbook/9783209107695/teil2/120/)
+for `Stopptafel` and the [Austrian health portal](https://www.gesundheit.gv.at/leben/ernaehrung/info/kohlenhydrate.html)
+for `zuckerhältig`.
+
 ## Austrian frequency data
 
-The Austrian bundle includes 67,921 forms in `de.freq.tsv`. The 66,505 German
+The Austrian bundle includes 67,933 forms in `de.freq.tsv`. The 66,505 German
 Tatoeba counts stay unchanged, as do the German context pairs. The remaining
-1,416 forms come from [ParlaMint-AT](https://github.com/acdh-oeaw/parlamint-static/tree/097e6eb333bc24d0986600786290c183c0d9af5c).
+1,428 forms come from [ParlaMint-AT](https://github.com/acdh-oeaw/parlamint-static/tree/097e6eb333bc24d0986600786290c183c0d9af5c).
 See Erjavec, Tomaž et al. (2024), [ParlaMint 4.1](https://hdl.handle.net/11356/1912),
 CLARIN.SI, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

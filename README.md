@@ -90,18 +90,16 @@ Both dictionaries accept only literal additions in this build.
 
 ## Quality by locale
 
-We tested all 39 dictionary pairs with `@ferrolex/node` 0.7.0. The updated
-dictionaries accepted **4,922 expected spellings** and rejected **3,000 errors**.
-Of 1,827 typo pairs, **1,709 (93.5%)** had the intended correction first and
-**1,804 (98.7%)** had it anywhere in the list. Finnish and Korean each hit
-the 250 ms deadline once. Counts may vary with system load.
+We tested all 39 dictionaries as shipped with `@ferrolex/node` 0.8.0.
+They accepted **4,922 expected spellings** and rejected **3,000 errors**.
+Of 1,827 typo pairs, **1,700 (93.0%)** had the intended correction first and
+**1,806 (98.9%)** had it anywhere in the list. Seven searches reached the
+250 ms deadline. Counts may vary with system load.
 
-The table measures dictionary order without ranking files. The pinned
-binding cannot evaluate v2 ranking. See the [ranking policy](#ranking-policy)
-for the selection evidence. The [older engine comparison](reviews/ferrolex-0.7.0.md)
-uses earlier fixtures. The [fixture review](reviews/catalog-fixtures.md) changed
-the difficulty of the sample. Differences across these reports cannot establish
-a gain in engine quality.
+The table uses the [ranking policy](#ranking-policy) for each locale.
+On the same fixtures, 0.7.0 and plain 0.8.0 both returned 1,708 first hits
+and 1,803 hits anywhere. The [engine comparison](reviews/ferrolex-0.8.0.md)
+lists the changes and results on a separate synthetic test set.
 
 **Common words** compares the original and updated dictionaries on the first
 5,000 eligible wordfreq entries for each supported locale. The additions
@@ -120,44 +118,44 @@ The updated dictionaries recognized 40,341 of 43,319 word occurrences, up
 | `bn_BD` | 22 | 16 | 4681 → 4769 | 14 | 7 | 11 | 0 |
 | `cs_CZ` | 8 | 5 | 4930 → 4930 | 3 | 3 | 3 | 0 |
 | `da_DK` | 8 | 16 | 4933 → 4933 | 14 | 11 | 14 | 0 |
-| `de_AT` | 501 | 315 | 4791 → 4812 | 173 | 163 | 170 | 0 |
+| `de_AT` | 501 | 315 | 4791 → 4812 | 173 | 157 | 172 | 0 |
 | `de_CH` | 511 | 323 | 4859 → 4880 | 174 | 166 | 172 | 0 |
-| `de_DE` | 328 | 219 | 4791 → 4812 | 123 | 116 | 121 | 0 |
-| `el_GR` | 15 | 16 | 4702 → 4702 | 14 | 14 | 14 | 0 |
+| `de_DE` | 328 | 219 | 4791 → 4812 | 123 | 113 | 122 | 0 |
+| `el_GR` | 15 | 16 | 4702 → 4702 | 14 | 14 | 14 | 1 |
 | `en_GB` | 214 | 129 | 4950 → 4955 | 66 | 64 | 64 | 0 |
-| `en_US` | 225 | 149 | 4959 → 4963 | 91 | 91 | 91 | 0 |
-| `es_ES` | 353 | 181 | 4874 → 4886 | 123 | 115 | 120 | 0 |
+| `en_US` | 225 | 149 | 4959 → 4963 | 91 | 90 | 91 | 0 |
+| `es_ES` | 353 | 181 | 4874 → 4886 | 123 | 116 | 120 | 0 |
 | `et_EE` | 81 | 20 | — | 16 | 16 | 16 | 0 |
 | `fa_IR` | 13 | 14 | 4550 → 4551 | 13 | 9 | 13 | 0 |
-| `fi_FI` | 50 | 20 | 4860 → 4865 | 16 | 15 | 16 | 1 |
+| `fi_FI` | 50 | 20 | 4860 → 4865 | 16 | 15 | 16 | 2 |
 | `fr_FR` | 401 | 244 | 4943 → 4943 | 131 | 126 | 131 | 0 |
 | `hi_IN` | 25 | 16 | 4752 → 4766 | 14 | 7 | 11 | 0 |
 | `hr_HR` | 34 | 20 | — | 16 | 15 | 16 | 0 |
 | `hu_HU` | 10 | 16 | 4780 → 4780 | 14 | 14 | 14 | 0 |
 | `id_ID` | 11 | 16 | 4387 → 4390 | 14 | 12 | 14 | 0 |
 | `it_IT` | 384 | 236 | 4858 → 4887 | 151 | 149 | 150 | 0 |
-| `ko_KR` | 39 | 16 | 3892 → 3893 | 14 | 12 | 13 | 1 |
+| `ko_KR` | 39 | 16 | 3892 → 3893 | 14 | 11 | 12 | 2 |
 | `lb_LU` | 4 | 4 | — | 2 | 1 | 2 | 0 |
 | `lt_LT` | 43 | 20 | 4931 → 4931 | 16 | 13 | 16 | 0 |
 | `lv_LV` | 25 | 20 | 4913 → 4913 | 16 | 13 | 16 | 0 |
 | `nb_NO` | 8 | 4 | 4873 → 4874 | 2 | 2 | 2 | 0 |
 | `nl_NL` | 440 | 307 | 4924 → 4924 | 181 | 166 | 179 | 0 |
-| `nn_NO` | 4 | 4 | — | 2 | 1 | 2 | 0 |
+| `nn_NO` | 4 | 4 | — | 2 | 1 | 2 | 1 |
 | `pl_PL` | 498 | 248 | 4929 → 4932 | 131 | 124 | 131 | 0 |
 | `pt_BR` | 324 | 228 | 4951 → 4951 | 147 | 145 | 147 | 0 |
 | `pt_PT` | 21 | 16 | 4737 → 4737 | 14 | 10 | 14 | 0 |
 | `ro_RO` | 31 | 18 | 4865 → 4865 | 14 | 12 | 14 | 0 |
-| `ru_RU` | 34 | 16 | 4936 → 4936 | 14 | 12 | 14 | 0 |
+| `ru_RU` | 34 | 16 | 4936 → 4936 | 14 | 13 | 14 | 0 |
 | `sk_SK` | 9 | 5 | 4914 → 4914 | 3 | 3 | 3 | 0 |
 | `sl_SI` | 42 | 20 | 4946 → 4946 | 16 | 14 | 16 | 0 |
-| `sv_SE` | 75 | 23 | 4881 → 4881 | 14 | 14 | 14 | 0 |
+| `sv_SE` | 75 | 23 | 4881 → 4881 | 14 | 14 | 14 | 1 |
 | `tr_TR` | 27 | 12 | 4843 → 4847 | 3 | 3 | 3 | 0 |
 | `uk_UA` | 10 | 16 | 4880 → 4881 | 14 | 14 | 14 | 0 |
 | `vi_VN` | 30 | 16 | 3078 → 3092 | 14 | 12 | 13 | 0 |
 
 ### Reproducing the results
 
-Run `pnpm quality` for the spelling tests and `pnpm quality --frequent` for
+Run `pnpm quality --bundled` for the spelling tests (use the bundled row when available) and `pnpm quality --frequent` for
 common words (requires curl and tar). The [sampling notes](reviews/quality-2026-12-29.md)
 describe normalization and capitalization. That report records the earlier test set.
 
@@ -180,12 +178,11 @@ selection cases, versus 278 plain. These cases influenced selection. Slovak
 lacked fresh confirmation, Italian lost first-place hits and Czech had
 only three independent dictionary examples. All three keep plain order.
 
-In the 1,080-case [blind synthetic suite](https://github.com/sebastian-software/ferrolex/blob/main/tests/data/misspellings-blind.tsv),
-the three contextual bundles scored 983 first places compared with 782
-in the published plain baseline. On our 387 dictionary regression cases
-they scored 360 first places versus 367 plain, but found the target
-anywhere 385 times versus 381. We kept the contextual models for the
-broader typing-error coverage. Those regression figures predate the latest fixture review.
+On the [1,080 synthetic cases](reviews/ferrolex-0.8.0.md#synthetic-typing-errors),
+the three contextual bundles scored 983 first hits versus 782 plain.
+On the 387 dictionary regression cases for those locales they scored 360
+first hits versus 370 plain, but found the target anywhere 385 times
+versus 382. Both tests use isolated words without sentence context.
 
 The manifest records the model filename, its license and whether the ZIP
 includes context in each file's `ranking` field. A null value means plain
@@ -266,7 +263,7 @@ pnpm install
 pnpm check          # build the dictionaries and run all tests
 pnpm check de_DE    # the same for one language
 pnpm quality        # compare each original with its updated build
-pnpm quality --bundled  # compare loader behavior with the pinned Node version (0.7.0 lacks v2)
+pnpm quality --bundled  # compare plain and packaged suggestion order
 pnpm forms de_DE    # print all forms of our words
 pnpm build          # write the dictionaries to dist
 pnpm typos de_DE    # list possible hidden typos for review (requires curl and tar)

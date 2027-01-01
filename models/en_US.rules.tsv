@@ -1,0 +1,5 @@
+ferrolex-rules-v1	en_US
+option	full-search
+option	initial-swap
+option	split-penalty
+calibration	0.25	100

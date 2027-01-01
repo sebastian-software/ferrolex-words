@@ -164,13 +164,14 @@ Run `pnpm articles` for the separate technical prose sample.
 ### Ranking policy
 
 The build makes one choice per locale. Extract the ZIP into a clean
-directory and keep its files together. No extra model download is needed.
+directory and keep its files together. No extra model download is needed. The eight contextual bundles include
+[locale-specific spelling rules](models/README.md) for compatible engines.
 
 | Locales | Included ranking |
 | --- | --- |
 | de_AT, de_DE, en_US, en_GB | Expanded candidate search, v2 weights, frequencies and context pairs |
 | es_ES, pt_PT, pt_BR | Bounded root and inflection search, v2 weights, frequencies and context pairs |
-| fr_FR | Existing candidates, v2 weights, frequencies and context pairs |
+| fr_FR | Checked ending alternatives, v2 weights, frequencies and context pairs |
 | pl_PL, ru_RU, tr_TR | Calibrated v2 ordering of existing suggestions and frequencies |
 | Remaining 28 locales | Original suggestion order |
 

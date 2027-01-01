@@ -1,0 +1,22 @@
+ferrolex-rules-v1	fr_FR
+generate	als	aux
+generate	aux	ots
+generate	quet	cket
+generate	quets	ckets
+score	5	left=*	fold=accent
+score	2	left=les,des,ces,mes,ses	word=s
+score	2	left=le,la,un,une,du,au	!word=s
+score	5	suffix=e:	!left=les,des,ces,mes,ses	longer=s
+score	22	suffix=als:aux
+score	22	suffix=quet:cket
+score	22	suffix=quets:ckets
+score	22	left=les,des,ces	suffix=aux:ots
+score	12	edit=u:ou	count=10	count=leader
+score	12	edit=é:è	count=10
+score	12	edit=è:é	!input=èe	count=2
+score	10	left=le	suffix=ait:ai
+score	7	suffix=is:i
+score	6	left=*	!left=tu	swap=6	count=10	count=leader
+score	6	left=tu	!input=es	swap=6	count=10	count=leader
+score	6	left=tu	input=es	word=es	swap=6	count=10	count=leader
+late	12	pair=10	!input=èe	edit=è:ai

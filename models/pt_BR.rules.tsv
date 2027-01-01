@@ -1,0 +1,24 @@
+ferrolex-rules-v1	pt_BR
+option	expand
+calibration	0.75	10
+keep	fold=accent
+score	5	fold=accent
+score	10	left=*	fold=accent
+score	1	left=a,uma,as,umas	word=a,as
+score	1	left=o,um,os,uns	word=o,os
+score	2	left=os,as,uns,umas	word=s
+score	2	left=o,a,um,uma,do,da	!word=s
+score	6	left=*	swap=6
+score	6	left=*	prefix=x:ch
+score	6	left=*	prefix=ch:x
+score	6	left=*	edit=ss:ç
+score	4	input=s	!left=o,a,um,uma,do,da	shorter=s
+late	5	left=*	edit=t:nt	guard=10
+late	7	left=*	edit=er:eir	guard=10
+late	10	left=*	suffix=u:l	guard=10
+late	10	left=*	edit=h:nh	guard=10
+late	10	left=*	edit=f:sf	guard=10
+late	10	left=o,um,do,no,pelo	suffix=:r	guard=10
+late	10	left=o,a,um,uma,do,da,no,na,pelo,pela	edit=aji:ági	guard=10
+late	10	left=o,a,um,uma,do,da,no,na,pelo,pela	edit=aje:áge	guard=10
+late	14	left=o,a,um,uma,do,da,no,na,pelo,pela	word=ê,ô	fold=double

@@ -108,6 +108,7 @@ export function buildLanguage(language, directory = join(root, "dist", language.
     `Changed on ${changed}:`,
     `the encoding is UTF-8, and the word list has ${words.length + forbidden.length} more entries.`,
     ...(forbidden.length ? [`Forbidden spellings: ${forbidden.join(", ")}`] : []),
+    ...(language.replacements ? ["Additional suggestion replacements: " + language.replacements.join(", ")] : []),
     ...(original.preserveAffix ? ["The original affix file is unchanged."] : []),
     ...(locale === "bn_BD" ? ["Input conversion accepts decomposed Bengali letters with nukta."] : []),
     ...(original.tolerant ? ["Use tolerant import for this dictionary."] : []),
@@ -123,6 +124,15 @@ export function buildLanguage(language, directory = join(root, "dist", language.
   ];
 
   let affixText = (language.tolerantAff ?? language.aff).replace(/^SET .*$/m, "SET UTF-8");
+  if (language.replacements) {
+    const header = /^REP (\d+)$/m;
+    const rows = language.replacements;
+    if (!header.test(affixText) || original.preserveAffix || !rows.every(row => /^\S+ \S+$/u.test(row))) {
+      throw new Error("Invalid REP overlay for " + locale);
+    }
+    affixText = affixText.replace(header, (_, count) =>
+      ["REP " + (Number(count) + rows.length), ...rows.map(row => "REP " + row)].join("\n"));
+  }
   if (locale === "bn_BD") {
     // NFC decomposes these Bengali letters, but the dictionary uses single code points.
     const conversions = "ICONV 1\nICONV য় য়";
@@ -193,11 +203,12 @@ function entries(text) {
 export function copyRankingFiles(locale, directory) {
   const code = locale.slice(0, 2);
   // A reused build directory can contain a previous release's ranking files.
-  for (const name of ["RANKING.md", ...["errors", "errors-v2", "freq", "pairs"].map(kind => `${code}.${kind}.tsv`)]) {
+  for (const name of ["RANKING.md", ...["errors", "errors-v2", "freq", "pairs", "rules"].map(kind => `${code}.${kind}.tsv`)]) {
     rmSync(join(directory, name), { force: true });
   }
   const context = ["en_US", "en_GB", "de_DE", "de_AT", "es_ES", "fr_FR", "pt_PT", "pt_BR"].includes(locale);
   if (!context && !["pl_PL", "ru_RU", "tr_TR"].includes(locale)) return null;
+  if (context) copyFileSync(join(root, "models", locale + ".rules.tsv"), join(directory, code + ".rules.tsv"));
   const model = code + ".errors-v2.tsv";
   const sourceModel = ["en_GB", "pt_PT", "pt_BR"].includes(locale) ? locale + ".errors-v2.tsv" : model;
   copyFileSync(join(root, "models", sourceModel), join(directory, model));

@@ -190,7 +190,7 @@ for (const item of manifest.files as FileRecord[]) {
 
   const actual = Object.keys(zip)
     .filter(
-      (n) => n === "RANKING.md" || /\.(freq|pairs)\.tsv$|\.errors/.test(n),
+      (n) => n === "RANKING.md" || /\.(freq|pairs|rules)\.tsv$|\.errors/.test(n),
     )
     .sort();
   const context = ["en_US", "en_GB", "de_DE", "de_AT", "es_ES", "fr_FR", "pt_PT", "pt_BR"].includes(locale);
@@ -214,6 +214,27 @@ for (const item of manifest.files as FileRecord[]) {
     "RANKING.md": "models/NOTICE.md",
     [code + ".freq.tsv"]: output + code + ".freq.tsv",
   };
+  if (context) {
+    const name = code + ".rules.tsv";
+    expected[name] = "models/" + locale + ".rules.tsv";
+    const table = read(name);
+    assert(table.length <= 16384, locale);
+    const [header, ...lines] = table.toString().split(/\r?\n/);
+    assert.equal(header, "ferrolex-rules-v1\t" + locale);
+    const rules = lines.filter(line => line && !line.startsWith("#"));
+    assert(rules.length > 0 && rules.length <= 64, locale);
+    assert(rules.filter(row => row.startsWith("generate\t")).length <= 8);
+    for (const row of rules) {
+      assert(Buffer.byteLength(row) <= 512, row);
+      const [action, value, ...conditions] = row.split("\t");
+      assert(value && ["option", "keep", "calibration", "generate", "score", "late"].includes(action), row);
+      if (action === "score" || action === "late") {
+        assert(Math.abs(Number(value)) <= 32, row);
+        assert(conditions.length > 0 && conditions.length <= 8, row);
+        assert(conditions.every(test => /^!?[a-z-]+=\S+$/.test(test)), row);
+      }
+    }
+  }
   if (context) expected[code + ".pairs.tsv"] = output + code + ".pairs.tsv";
   assert.deepEqual(actual, Object.keys(expected).sort());
   for (const [name, path] of Object.entries(expected)) {

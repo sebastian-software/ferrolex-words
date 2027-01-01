@@ -56,3 +56,10 @@ the cost of missing accents and cedillas. We evaluated the weights with
 synthetic errors using the shared Portuguese Tatoeba counts. Both tables
 are available under [CC BY 2.0 France](https://creativecommons.org/licenses/by/2.0/fr/).
 See the Portuguese frequency file for contributor credits.
+
+## Dictionary ranking rules
+
+Sebastian Software GmbH and contributors wrote the rules in the
+`*.rules.tsv` tables. Each table carries the same license as its matching
+error weights above. The Spanish Hunspell replacement belongs to the
+dictionary changes covered by the Spanish dictionary notice.

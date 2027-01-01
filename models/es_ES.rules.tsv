@@ -1,0 +1,23 @@
+ferrolex-rules-v1	es_ES
+option	expand
+generate	dució	dujo
+generate	ducieron	dujeron
+keep	fold=v:b
+score	5	left=*	fold=accent
+score	1	left=la,una,las,unas	word=a,as
+score	1	left=el,un,los,unos	word=o,os
+score	2	left=las,los,unas,unos	word=s
+score	2	left=el,la,un,una	!word=s
+score	16	suffix=sion:ción
+score	6	left=he,has,ha,hemos,habéis,han	word=ado,ido
+score	22	left=*	suffix=dució:dujo
+score	22	left=*	suffix=ducieron:dujeron
+score	13	left=*	edit=ge:je
+score	13	left=*	edit=gi:gui
+score	13	left=*	edit=ls:lz
+score	12	left=las,los,unas,unos	suffix=nas:anas
+score	12	left=las,los,unas,unos	suffix=nes:ones
+score	10	left=he,has,ha,hemos,habéis,han	suffix=ao:ado
+score	13	left=*	fold=v:b	count=2
+score	6	left=*	swap=6	count=10	count=leader
+late	14	pair=10	has=accent	fold=v:b

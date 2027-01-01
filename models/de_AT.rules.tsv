@@ -1,0 +1,9 @@
+ferrolex-rules-v1	de_AT
+option	full-search
+option	initial-swap
+option	noun-evidence
+calibration	0.75	10
+option	regional
+score	2	initial=upper	left=das,ein,mein,dein,sein,ihr,unser,euer	suffix=rl:erl	inflection=ns
+score	2	initial=upper	left-ending=es	suffix=rl:erl	inflection=ns
+score	2	initial=lower	left=die,der,das,eine,diese,jene	right=upper	suffix=ge:ige	inflection=mnrs

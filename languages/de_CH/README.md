@@ -38,6 +38,7 @@ Switzerland that we have them anyway.
 Many places have two names, and both are there: "Delsberg" and "Delémont", "Genf" and "Genève".
 
 The original has "Neat" and "Suva" only with the flag `n` for words that are never suggested. In Switzerland these are
-normal words, so `removed.dic` takes these entries out, and `words.dic` has them without the flag.
+normal words, so `removed.dic` takes these entries out, and `words.dic` has them without the flag. It does the same with
+"na", see [German](../de_DE/README.md#good-to-know).
 
 Strongly vulgar words of ours have the flag `n`: the dictionary accepts them, but never suggests them.

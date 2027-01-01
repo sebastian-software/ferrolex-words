@@ -3,6 +3,8 @@
 # words.dic has them without it.
 Neat/nm
 Suva/nm
+# "na" is also normal in Germany, so the words of de_DE have it without the flag.
+na/n
 
 # Restore suggestions for this adjective via hochsensibel/A in de_DE.
 hochsensibel/nA

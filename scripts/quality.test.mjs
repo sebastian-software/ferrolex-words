@@ -48,13 +48,13 @@ test("rebuilding a locale never mixes old and current models", async (t) => {
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const locale of ["sk_SK", "fr_FR", "en_US"]) {
     const code = locale.slice(0, 2);
-    for (const kind of ["errors", "errors-v2", "freq", "pairs"]) {
+    for (const kind of ["errors", "errors-v2", "freq", "pairs", "rules"]) {
       writeFileSync(join(dir, `${code}.${kind}.tsv`), "stale");
     }
     const ranking = copyRankingFiles(locale, dir);
     const files = readdirSync(dir).filter(name => name.startsWith(code + "."));
     assert.deepEqual(files.sort(), ranking ? [
-      ranking.model, code + ".freq.tsv", ...(ranking.context ? [code + ".pairs.tsv"] : []),
+      ranking.model, code + ".freq.tsv", ...(ranking.context ? [code + ".pairs.tsv", code + ".rules.tsv"] : []),
     ] : []);
   }
 });
@@ -82,4 +82,19 @@ test("the pinned binding applies the Spanish v2 model", async (t) => {
   const ranked = suggest();
   assert.equal(ranked[0], "retuitear");
   assert.notDeepEqual(ranked, plain);
+});
+
+test("the Spanish REP overlay suggests both singular and plural forms", async (t) => {
+  const { mkdtempSync, rmSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { SpellChecker } = await import("@ferrolex/node");
+  const { buildLanguage, readLanguage } = await import("./languages.mjs");
+  const dir = mkdtempSync(join(tmpdir(), "ferrolex-rep-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const { aff, dic } = buildLanguage(readLanguage("es_ES"), dir);
+  const checker = SpellChecker.fromHunspell(aff, dic);
+  for (const suffix of ["", "s"]) {
+    assert.ok(checker.suggest("cocreta" + suffix).suggestions.includes("croqueta" + suffix));
+  }
 });

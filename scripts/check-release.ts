@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { unzipSync } from "fflate";
+import { austrianTable } from "./regional.ts";
 import { compare } from "./frequencies.ts";
 
 type FileRecord = {
@@ -192,28 +193,35 @@ for (const item of manifest.files as FileRecord[]) {
       (n) => n === "RANKING.md" || /\.(freq|pairs)\.tsv$|\.errors/.test(n),
     )
     .sort();
-  const context = ["en_US", "de_DE", "de_AT"].includes(locale);
+  const context = ["en_US", "en_GB", "de_DE", "de_AT", "es_ES", "fr_FR", "pt_PT", "pt_BR"].includes(locale);
   if (
     !context &&
-    !["es_ES", "fr_FR", "pl_PL", "ru_RU", "tr_TR"].includes(locale)
+    !["pl_PL", "ru_RU", "tr_TR"].includes(locale)
   ) {
     assert.equal(item.ranking, null);
     assert.deepEqual(actual, []);
     continue;
   }
   const model = code + ".errors-v2.tsv";
+  const sourceModel = ["en_GB", "pt_PT", "pt_BR"].includes(locale) ? locale + ".errors-v2.tsv" : model;
   assert.deepEqual(item.ranking, {
     model,
     context,
-    license: context ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR",
+    license: ["en", "de"].includes(code) ? "CC-BY-SA-4.0" : "CC-BY-2.0-FR",
   });
   const expected: Record<string, string> = {
-    [model]: "models/" + model,
+    [model]: "models/" + sourceModel,
     "RANKING.md": "models/NOTICE.md",
     [code + ".freq.tsv"]: output + code + ".freq.tsv",
   };
   if (context) expected[code + ".pairs.tsv"] = output + code + ".pairs.tsv";
   assert.deepEqual(actual, Object.keys(expected).sort());
-  for (const [name, path] of Object.entries(expected)) match(name, path);
+  for (const [name, path] of Object.entries(expected)) {
+    if (locale === "de_AT" && name === "de.freq.tsv") {
+      const base = readFileSync(path, "utf8");
+      const supplement = readFileSync("frequencies/de_AT.sittings.tsv", "utf8");
+      assert.equal(read(name).toString(), austrianTable(base, supplement));
+    } else match(name, path);
+  }
   validateWeights(read(model).toString(), code);
 }

@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.6.0...v0.7.0) (2027-01-01)
+
+
+### Features
+
+* **de_AT:** cover everyday vocabulary and test corrections in context ([#48](https://github.com/sebastian-software/ferrolex-words/issues/48)) ([9fcbe74](https://github.com/sebastian-software/ferrolex-words/commit/9fcbe74b2575e8d9ef81062892a13bb41ade8577))
+* **de_AT:** supplement missing German frequencies from Austrian parliamentary speech ([#47](https://github.com/sebastian-software/ferrolex-words/issues/47)) ([1fc8131](https://github.com/sebastian-software/ferrolex-words/commit/1fc813127b940e649f1cbe165fd27ede2c826a3b))
+* package locale-specific ranking rules and Spanish Hunspell replacements ([#51](https://github.com/sebastian-software/ferrolex-words/issues/51)) ([8498e2f](https://github.com/sebastian-software/ferrolex-words/commit/8498e2f78391e8b90746de1ad5b91d2735e11958))
+* ship context data and test everyday suggestions for five locales ([#49](https://github.com/sebastian-software/ferrolex-words/issues/49)) ([b099a31](https://github.com/sebastian-software/ferrolex-words/commit/b099a31948f990dbf90af72e424075dabdb16009))
+
+
+### Bug Fixes
+
+* **de:** suggest WhatsApp and restore hochsensibel with its inflections ([#45](https://github.com/sebastian-software/ferrolex-words/issues/45)) ([077dcfb](https://github.com/sebastian-software/ferrolex-words/commit/077dcfb1496f0e3e0ee683267e715ae10696992d))
+* suggest "na gut" and "na ja" in German ([#44](https://github.com/sebastian-software/ferrolex-words/issues/44)) ([29d4f87](https://github.com/sebastian-software/ferrolex-words/commit/29d4f873d196e83550fec82e69e4fcece4ba99a2))
+
 ## [0.6.0](https://github.com/sebastian-software/ferrolex-words/compare/v0.5.0...v0.6.0) (2026-12-30)
 
 
